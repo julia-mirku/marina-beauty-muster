@@ -148,7 +148,7 @@ section{scroll-margin-top:80px}
 
 
 /* drag before / after */
-.cmp{position:relative;margin-bottom:var(--space-xl);border-radius:var(--radius-card);overflow:hidden;aspect-ratio:900/446;background:var(--color-paper-2);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--p:50%}
+.cmp{position:relative;border-radius:var(--radius-card);overflow:hidden;aspect-ratio:900/446;background:var(--color-paper-2);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--p:50%}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .cmp-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .cmp .cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--color-ink);pointer-events:none}
@@ -156,8 +156,12 @@ section{scroll-margin-top:80px}
 .cmp .cmp-h svg{width:26px;height:26px}
 .cmp .cmp-l{position:absolute;bottom:16px;background:var(--color-paper);border-radius:var(--radius-pill);padding:8px 14px;font-size:14px;pointer-events:none}
 .cmp .l1{left:16px}.cmp .l2{right:16px}
-.cmp-cap{display:flex;justify-content:space-between;gap:var(--space-m);flex-wrap:wrap;margin:calc(var(--space-xl) * -1 + var(--space-s)) 0 var(--space-xl);color:var(--color-muted);font-size:15px}
-.cmp-cap b{color:var(--color-ink);font-weight:500}
+.cmpgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-xl);align-items:stretch;margin-bottom:var(--space-2xl)}
+.cmp-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-block:var(--space-xs)}
+.cmp-side .meta{margin-bottom:0}
+.cmp-side h3{font-size:40px}
+.cmp-side p{margin:var(--space-s) 0 var(--space-l);color:var(--color-ink-2);font-size:18px}
+.tabrow{margin-bottom:var(--space-l)}
 
 /* hero head: letters arrive once on load */
 .js .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(0.18em);animation:ch-in var(--dur-long) var(--ease-out) forwards;animation-delay:calc(var(--i) * 32ms + 120ms)}
@@ -279,7 +283,7 @@ footer .small a{text-decoration:underline}
   .offer{width:100%;max-width:420px}
 }
 @media (max-width:900px){
-  .stage,.split,.mapgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-l)}
+  .cmpgrid,.stage,.split,.mapgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-l)}
   .pgrid{grid-template-columns:minmax(0,1fr)}
   .wax{grid-template-columns:minmax(0,1fr)}
   .lcards{grid-template-columns:minmax(0,1fr)}
@@ -315,7 +319,7 @@ footer .small a{text-decoration:underline}
   .ticks{grid-template-columns:minmax(0,1fr)}
   .cmp{aspect-ratio:4/3}
   .cmp img{object-position:22% 50%}
-  .cmp-cap{margin-top:calc(var(--space-xl) * -1 + var(--space-s))}
+  .cmpgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-m);margin-bottom:var(--space-xl)}
   .sum .total{font-size:54px}
   .book .btn{flex:1 1 40%}
   .rev .box{min-height:380px}
@@ -373,6 +377,24 @@ footer .small a{text-decoration:underline}
   <div class="wrap">
     <div class="ba__head reveal">
       <h2><span lang="de">Echte Kundinnen, echte Ergebnisse</span><span lang="en">Real clients, real results</span></h2>
+    </div>
+    <div class="cmpgrid reveal">
+      <div class="cmp" id="cmp">
+        <img src="img/brauen-nachher.webp" alt="" width="900" height="446" loading="lazy">
+        <div class="cmp-b"><img src="img/brauen-vorher.webp" alt="" width="900" height="446" loading="lazy"></div>
+        <div class="cmp-line"></div>
+        <div class="cmp-h" id="cmpH" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Vorher und Nachher vergleichen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <span class="cmp-l l1"><span lang="de">Vorher</span><span lang="en">Before</span></span>
+        <span class="cmp-l l2"><span lang="de">Nachher</span><span lang="en">After</span></span>
+      </div>
+      <div class="cmp-side">
+        <h3><span lang="de">Augenbrauen, Powder</span><span lang="en">Eyebrows, powder</span></h3>
+        <p><span lang="de">Dieselbe Kundin vorher und nachher. Ziehen Sie die Linie nach links oder rechts.</span><span lang="en">The same client before and after. Drag the line left or right.</span></p>
+        <div class="meta"><span><b>CHF 200</b><span lang="de">Powder / Ombré</span><span lang="en">powder / ombré</span></span></div>
+        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin anfragen</span><span lang="en">Book now</span></a>
+      </div>
+    </div>
+    <div class="tabrow reveal">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-ba="lips" aria-selected="true"><span lang="de">Lippen</span><span lang="en">Lips</span></button>
         <button class="tab" role="tab" data-ba="brows" aria-selected="false"><span lang="de">Brauen</span><span lang="en">Brows</span></button>
@@ -381,15 +403,6 @@ footer .small a{text-decoration:underline}
         <button class="tab" role="tab" data-ba="lami" aria-selected="false"><span lang="de">Laminierung</span><span lang="en">Lamination</span></button>
       </div>
     </div>
-    <div class="cmp reveal" id="cmp">
-      <img src="img/brauen-nachher.webp" alt="" width="900" height="446" loading="lazy">
-      <div class="cmp-b"><img src="img/brauen-vorher.webp" alt="" width="900" height="446" loading="lazy"></div>
-      <div class="cmp-line"></div>
-      <div class="cmp-h" id="cmpH" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Vorher und Nachher vergleichen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
-      <span class="cmp-l l1"><span lang="de">Vorher</span><span lang="en">Before</span></span>
-      <span class="cmp-l l2"><span lang="de">Nachher</span><span lang="en">After</span></span>
-    </div>
-    <p class="cmp-cap reveal"><span><b><span lang="de">Augenbrauen, Powder</span><span lang="en">Eyebrows, powder</span></b> <span lang="de">bei derselben Kundin, vorher und nachher</span><span lang="en">on the same client, before and after</span></span><span><span lang="de">Ziehen Sie die Linie nach links oder rechts</span><span lang="en">Drag the line left or right</span></span></p>
     <div class="stage reveal">
       <div class="txt" id="baTxt"></div>
       <div class="pic">
