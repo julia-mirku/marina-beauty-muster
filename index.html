@@ -98,6 +98,10 @@ nav.main a:hover::after{transform:scaleX(1)}
 .tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .ba .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:40px;align-items:stretch}
 .ba .txt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:8px 0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:10px}
+.steps li{counter-increment:st;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:16px;transition:transform .2s}
+.steps li:hover{transform:translateX(4px)}
+.steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--berry);display:grid;place-items:center;font:400 16px/1 Gloock,serif}
 .ba .txt .num{font:400 clamp(90px,10vw,150px)/.8 Gloock,serif;color:var(--rose)}
 .ba .txt h3{font-size:clamp(30px,3vw,40px);margin:10px 0 16px}
 .ba .txt p{color:var(--muted);margin:0 0 14px}
@@ -261,6 +265,10 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
   .lcard .go{display:none}
   .book{padding:26px 22px}
   .sum .total{font-size:54px}
+  .hero .kick{font-size:11px;letter-spacing:.06em}
+  .city{padding:0 15px;min-height:44px}
+  .city i{display:none}
+  .cities{gap:8px}
 }
 </style>
 </head>
@@ -513,21 +521,21 @@ document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('clic
 /* before / after */
 var BA={
  lips:{imgs:['ba-lippen-1','ba-lippen-2','ba-lippen-3'],
-  de:{h:'Lippen-PMU',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['3 Zonen','CHF 400 statt 450']]},
-  en:{h:'Lip PMU',p:'Aquarelle or full lips: the shade is always chosen individually, to suit your wishes and your natural lip colour.',m:[['CHF 200','per zone'],['3 zones','CHF 400 instead of 450']]}},
+  de:{st:["Beratung: Farbton passend zu Ihren Wünschen und Ihrer Lippenfarbe", "Behandlung mit Pigmenten von Swiss Color oder Perma Blend", "Heilung: Die Farbe wird sanfter und wirkt natürlich"],h:'Lippen-PMU',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['3 Zonen','CHF 400 statt 450']]},
+  en:{st:["Consultation: a shade that suits your wishes and lip colour", "Treatment with Swiss Color or Perma Blend pigments", "Healing: the colour softens and looks natural"],h:'Lip PMU',p:'Aquarelle or full lips: the shade is always chosen individually, to suit your wishes and your natural lip colour.',m:[['CHF 200','per zone'],['3 zones','CHF 400 instead of 450']]}},
  brows:{imgs:['ba-brauen'],
-  de:{h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
-  en:{h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
+  de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an", "Technik: Powder oder Ombré, weich schattiert", "Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
+  en:{st:["Shape: I fit the brows to your face", "Technique: powder or ombré, softly shaded", "Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
  liner:{imgs:['ba-lidstrich'],
-  de:{h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
-  en:{h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
+  de:{st:["Feiner Strich direkt im Wimpernkranz", "Wimpern wirken dichter, der Blick offener", "Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
+  en:{st:["A fine line right in the lash line", "Lashes look fuller, eyes look more open", "No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
  skin:{imgs:['ba-haut-1','ba-haut-2','ba-haut-3'],
-  de:{h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
-  en:{h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}}
+  de:{st:["Reinigung bereitet die Haut optimal vor", "Peeling oder Microneedling erneuert das Hautbild", "Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
+  en:{st:["Cleansing prepares the skin", "A peel or microneedling renews the skin", "A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}}
 };
 var baK='lips',baI=0,bimg=document.getElementById('baImg');
 function renderBA(){var d=BA[baK],t=d[L_()];
-  document.getElementById('baTxt').innerHTML='<div><div class="num">0'+(Object.keys(BA).indexOf(baK)+1)+'</div><h3>'+t.h+'</h3><p>'+t.p+'</p></div><div><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+(L_()==='de'?'Beratung anfragen':'Ask for advice')+'</a></div></div>';
+  document.getElementById('baTxt').innerHTML='<div><div class="num">0'+(Object.keys(BA).indexOf(baK)+1)+'</div><h3>'+t.h+'</h3><p>'+t.p+'</p></div><ol class="steps">'+t.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+(L_()==='de'?'Beratung anfragen':'Ask for advice')+'</a></div></div>';
   bimg.alt=t.h+(L_()==='de'?' vorher und nachher':' before and after');
   bimg.src='img/'+d.imgs[baI]+'.webp';
   document.getElementById('baCount').textContent=(baI+1)+' / '+d.imgs.length;
