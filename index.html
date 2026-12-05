@@ -5,283 +5,303 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
-<title>Marina Beauty · Zürich · Schwyz · Lugano</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Marina Beauty – Permanent Make-up in Zürich, Schwyz und Lugano</title>
+<meta name="description" content="Permanent Make-up, Laminierung und Gesichtsbehandlungen bei Marina in Zürich, Schwyz und Lugano.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=melodrama@500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/scene-morgen.webp" fetchpriority="high">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
+/* Hallmark · custom direction "Morgen am See": deep lake-teal ground, first-light ink, one apricot dawn accent · Melodrama + Switzer · photos lead */
+/* Critique: the last draft was powder paper + serif + white cards, the AI template; this one is built from her promise (wake up beautiful) and her three lakeside studios, scenes carry the colour */
 :root{
-  --bg:#f8f1ed; --bg2:#f3e6e1; --card:#fffaf7; --ink:#2b1f25; --muted:#6f5e65; --line:#e6d5cf;
-  --berry:#9b2f4f; --berry-d:#7c2340; --rose:#efd9d6; --nude:#e7c9bd; --plum:#3b2630;
-  --r:22px; --shadow:0 18px 40px -22px rgba(80,30,45,.35);
-  color-scheme:light;
+  --color-paper:oklch(0.27 0.036 212);
+  --color-paper-2:oklch(0.31 0.04 210);
+  --color-paper-3:oklch(0.36 0.045 208);
+  --color-ink:oklch(0.955 0.018 78);
+  --color-ink-2:oklch(0.87 0.022 78);
+  --color-muted:oklch(0.78 0.03 200);
+  --color-rule:oklch(0.955 0.018 78 / 0.12);
+  --color-accent:oklch(0.83 0.105 62);
+  --color-accent-hover:oklch(0.88 0.09 66);
+  --color-accent-ink:oklch(0.25 0.04 212);
+  --color-focus:oklch(0.9 0.12 80);
+  --color-scrim:oklch(0.22 0.035 212 / 0.62);
+  --color-scrim-soft:oklch(0.22 0.035 212 / 0.38);
+  --color-pin-off:oklch(0.36 0.045 208);
+  --color-map-label:oklch(0.98 0.01 80);
+  --color-map-ink:oklch(0.27 0.036 212);
+  --font-display:"Melodrama",ui-serif,Georgia,serif;
+  --font-body:"Switzer",ui-sans-serif,system-ui,sans-serif;
+  --radius-card:18px;
+  --radius-ctl:12px;
+  --radius-pill:999px;
+  --shadow-card:0 18px 40px -26px oklch(0.15 0.03 212 / 0.7);
+  --display-weight:500;
+  --tracking-display:-0.01em;
+  --dur-micro:120ms;
+  --dur-short:220ms;
+  --dur-long:420ms;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --space-xs:8px;--space-s:12px;--space-m:20px;--space-l:32px;--space-xl:48px;--space-2xl:80px;--space-3xl:112px;
+  --wrap:1200px;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;font-synthesis:none}
 img{max-width:100%;display:block}
 a{color:inherit}
-html[data-l=de] [lang=en], html[data-l=en] [lang=de]{display:none!important}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,54px)}
-h3{font-size:26px}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-.kick{font:600 13px/1 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--berry)}
-.lead{font-size:19px;color:var(--muted);max-width:56ch}
-b,strong{font-weight:700;color:var(--ink)}
-section{padding:92px 0}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;border:2px solid var(--berry);cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
-.btn.solid{background:var(--berry);color:#fff}
-.btn.solid:hover{background:var(--berry-d);border-color:var(--berry-d);transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn.ghost{background:transparent;color:var(--berry)}
-.btn.ghost:hover{background:var(--rose);transform:translateY(-2px)}
-.btn svg{width:20px;height:20px;flex:none}
+html[data-l=de] [lang=en],html[data-l=en] [lang=de]{display:none!important}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);line-height:1.04;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(46px,6.4vw,92px)}
+h2{font-size:clamp(36px,4.6vw,62px)}
+h3{font-size:28px;line-height:1.1}
+p{margin:0}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:6px}
+.sub{color:var(--color-muted)}
+.lead{font-size:19px;color:var(--color-ink-2);max-width:34em}
 
 /* draft bar */
-.draft{background:var(--plum);color:#f5e7ea;font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
-.draft a{color:#fff}
+.draft{background:var(--color-paper-2);color:var(--color-ink-2);font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
+.draft b a{color:var(--color-ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--radius-pill);font:500 16px/1 var(--font-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.solid{background:var(--color-accent);color:var(--color-accent-ink)}
+.btn.solid:hover{background:var(--color-accent-hover)}
+.btn.ghost{border-color:oklch(0.955 0.018 78 / 0.4);color:var(--color-ink)}
+.btn.ghost:hover{border-color:var(--color-ink);background:oklch(0.955 0.018 78 / 0.08)}
 
 /* header */
-header.top{position:sticky;top:0;z-index:50;background:rgba(248,241,237,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
-header.top.hide{transform:translateY(-100%)}
-header.top.shadow{box-shadow:0 8px 24px -18px rgba(60,20,35,.5)}
-.hbar{display:flex;align-items:center;gap:22px;height:74px}
-.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
-.logo b{font:400 27px/1 Gloock,serif;font-weight:400}
-.logo small{font:600 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:5px}
-nav.main{display:flex;gap:22px;margin-left:auto}
-nav.main a{text-decoration:none;font-weight:500;color:var(--muted);position:relative;padding:6px 0}
-nav.main a:hover{color:var(--berry)}
-nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--berry);transform:scaleX(0);transition:transform .25s}
-nav.main a:hover::after{transform:scaleX(1)}
-.ig{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:background .2s,transform .2s}
-.ig:hover{background:var(--rose);transform:translateY(-1px)}
-.ig svg{width:20px;height:20px;color:var(--berry)}
-.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-.langs button{border:0;background:transparent;font:600 13px/1 Figtree,system-ui,sans-serif;padding:10px 12px;cursor:pointer;color:var(--muted)}
-.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
-.hbar .btn{min-height:44px;padding:0 18px;font-size:15px}
+.top{position:sticky;top:0;z-index:50;background:var(--color-paper)}
+.hbar{display:flex;align-items:center;gap:var(--space-m);min-height:72px}
+.logo{font:600 27px/1 var(--font-display);text-decoration:none;letter-spacing:var(--tracking-display);margin-right:auto;white-space:nowrap}
+nav.main{display:flex;gap:26px;font-size:15px}
+nav.main a{text-decoration:none;color:var(--color-ink-2);transition:color var(--dur-short) var(--ease-out)}
+nav.main a:hover{color:var(--color-ink)}
+.ig{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;color:var(--color-ink);min-height:44px;padding:0 4px}
+.ig svg{width:22px;height:22px}
+.langs{display:flex;border:1px solid var(--color-rule);border-radius:var(--radius-pill);padding:3px}
+.langs button{font:500 13px/1 var(--font-body);color:var(--color-muted);background:none;border:0;border-radius:var(--radius-pill);min-width:40px;height:34px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}
+.langs button[aria-pressed=true]{background:var(--color-ink);color:var(--color-accent-ink)}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
 
-/* hero */
-.hero{padding:56px 0 84px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
-.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.hero h1{font-size:clamp(44px,6vw,80px);margin:18px 0 20px}
-.hero h1 em{font-style:normal;color:var(--berry)}
-.cities{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
-.cities span.l{width:100%;font-weight:600;font-size:15px;color:var(--muted)}
-.city{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 16px/1 Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
-.city:hover{border-color:var(--berry);transform:translateY(-1px)}
-.city[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
-.city i{font-style:normal;font-weight:500;opacity:.7;font-size:14px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
-.facts div{display:flex;flex-direction:column}
-.facts b{font:400 32px/1 Gloock,serif}
-.facts span{font-size:14px;color:var(--muted);margin-top:4px}
-.hpic{position:relative;justify-self:end;width:min(470px,100%)}
-.hpic .ph{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:762/1016;background:var(--nude);z-index:1}
-.hpic::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1.5px solid var(--berry);border-radius:28px;opacity:.55}
-.hpic .ph img{width:100%;height:100%;object-fit:cover}
-.offer{position:absolute;z-index:2;left:-46px;bottom:38px;background:var(--card);border-radius:18px;padding:16px 18px 16px 18px;box-shadow:var(--shadow);max-width:270px;transition:transform .25s}
-.offer:hover{transform:translateY(-4px) rotate(-1deg)}
-.offer .tag{display:inline-block;font:700 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--berry);padding:6px 9px;border-radius:999px}
-.offer p{margin:9px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
-.offer p b{font:400 24px/1.1 Gloock,serif;color:var(--ink);display:block}
-.offer s{color:var(--muted)}
+/* hero: one scene, edge to edge */
+.hero{position:relative;min-height:clamp(620px,calc(100svh - 110px),880px);display:flex;align-items:flex-end;isolation:isolate}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-scrim-soft)}
+.hero__in{padding-block:var(--space-2xl) var(--space-xl);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-xl);align-items:end}
+.hero__txt{max-width:640px}
+.hero h1{text-shadow:0 2px 30px oklch(0.2 0.03 212 / 0.5)}
+.hero .lead{margin-top:var(--space-m);color:var(--color-ink);text-shadow:0 1px 16px oklch(0.2 0.03 212 / 0.6)}
+.cities{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--space-l)}
+.cities .l{font-size:15px;color:var(--color-ink);margin-right:6px}
+.city{font:500 15px/1 var(--font-body);color:var(--color-ink);background:var(--color-scrim);border:1px solid oklch(0.955 0.018 78 / 0.3);border-radius:var(--radius-pill);min-height:44px;padding:0 18px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.city:hover{border-color:var(--color-ink)}
+.city[aria-pressed=true]{background:var(--color-ink);color:var(--color-accent-ink);border-color:var(--color-ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--space-m)}
+.cta .btn.ghost{background:var(--color-scrim)}
+.offer{display:block;width:300px;background:var(--color-paper);border-radius:var(--radius-card);padding:22px 24px;text-decoration:none;box-shadow:var(--shadow-card);transition:background-color var(--dur-short) var(--ease-out)}
+.offer:hover{background:var(--color-paper-2)}
+.offer .t{font-size:15px;color:var(--color-accent)}
+.offer .p{font:500 34px/1.05 var(--font-display);margin:8px 0 6px}
+.offer .p s{font:400 18px var(--font-body);color:var(--color-muted);margin-left:6px}
+.offer .d{font-size:15px;color:var(--color-ink-2);line-height:1.45}
 
-/* before after */
-.ba .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 15px/1 Figtree,system-ui,sans-serif;cursor:pointer;color:var(--ink);transition:all .2s}
-.tab:hover{border-color:var(--berry)}
-.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.ba .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:40px;align-items:stretch}
-.ba .txt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:8px 0}
-.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:10px}
-.steps li{counter-increment:st;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:16px;transition:transform .2s}
-.steps li:hover{transform:translateX(4px)}
-.steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--berry);display:grid;place-items:center;font:400 16px/1 Gloock,serif}
-.ba .txt .num{font:400 clamp(90px,10vw,150px)/.8 Gloock,serif;color:var(--rose)}
-.ba .txt h3{font-size:clamp(30px,3vw,40px);margin:10px 0 16px}
-.ba .txt p{color:var(--muted);margin:0 0 14px}
-.ba .meta{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 22px}
-.ba .meta span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--muted)}
-.ba .meta b{display:block;font:400 22px/1.1 Gloock,serif}
-.ba .pic{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--nude);aspect-ratio:4/5}
-.ba .pic img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.ba .nav{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;align-items:center}
-.ba .nav button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,250,247,.94);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transition:transform .2s}
-.ba .nav button:hover{transform:scale(1.07)}
-.ba .nav button:disabled{opacity:.4;cursor:default;transform:none}
-.ba .nav .count{background:rgba(255,250,247,.94);border-radius:999px;padding:8px 12px;font:600 14px/1 Figtree,system-ui,sans-serif}
+/* sections */
+section{scroll-margin-top:80px}
+.sec{padding-block:var(--space-3xl)}
+.shead{max-width:760px;margin-bottom:var(--space-xl)}
+.shead p{margin-top:var(--space-s);color:var(--color-ink-2);font-size:18px}
+
+/* before / after */
+.ba__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-l);flex-wrap:wrap;margin-bottom:var(--space-xl)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:500 15px/1 var(--font-body);color:var(--color-ink-2);background:none;border:1px solid var(--color-rule);border-radius:var(--radius-pill);min-height:44px;padding:0 18px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.tab:hover{border-color:oklch(0.955 0.018 78 / 0.5);color:var(--color-ink)}
+.tab[aria-selected=true]{background:var(--color-ink);color:var(--color-accent-ink);border-color:var(--color-ink)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-xl);align-items:stretch}
+.stage .txt{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-xl)}
+.stage .txt h3{font-size:44px}
+.stage .txt p{margin-top:var(--space-s);color:var(--color-ink-2);font-size:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{padding-left:22px;position:relative;color:var(--color-ink-2)}
+.steps li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:1.5px;background:var(--color-accent)}
+.meta{display:flex;gap:var(--space-l);flex-wrap:wrap;margin-bottom:var(--space-m)}
+.meta span{display:flex;flex-direction:column;font-size:14px;color:var(--color-muted)}
+.meta b{font:500 26px/1.1 var(--font-display);color:var(--color-ink);font-variant-numeric:lining-nums tabular-nums}
+.pic{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2);aspect-ratio:900/1128}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pnav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--color-paper);border-radius:var(--radius-pill);padding:5px}
+.pnav button{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--color-ink);cursor:pointer;display:grid;place-items:center;transition:background-color var(--dur-short) var(--ease-out)}
+.pnav button:hover:not(:disabled){background:var(--color-paper-3)}
+.pnav button:disabled{opacity:.35;cursor:default}
+.pnav .count{font-size:14px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
 
 /* prices */
-.prices{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-.pcard{background:var(--card);border-radius:var(--r);padding:28px 26px;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.pcard h3{margin-bottom:6px}
-.pcard .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
-.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:baseline}
-.row:last-child{border-bottom:0}
-.row span{color:var(--ink)}
-.row span small{display:block;color:var(--muted);font-size:14px}
-.row b{white-space:nowrap;font-weight:700;color:var(--berry)}
-.row.hl{background:var(--rose);margin:4px -12px;padding:11px 12px;border-radius:12px;border-bottom:0}
-.row.hl b s{color:var(--muted);font-weight:500;margin-right:6px}
-.pcard .note{margin-top:auto;padding-top:16px;font-size:14px;color:var(--muted)}
-
-.wax{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:22px}
-.wax .pcard{padding:28px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:500 16px/1.1 Figtree,system-ui,sans-serif;cursor:pointer;color:var(--ink);transition:all .18s}
-.chip em{font-style:normal;color:var(--muted);font-size:14px}
-.chip:hover{border-color:var(--berry)}
-.chip[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
-.chip[aria-pressed=true] em{color:#f7dbe2}
-.sum{display:flex;flex-direction:column;justify-content:center;background:var(--plum);color:#f6e9ec;border:0}
-.sum .kick{color:#f2b8c7}
-.sum .total{font:400 64px/1 Gloock,serif;color:#fff;margin:14px 0 6px}
-.sum .was{font-size:16px;min-height:24px;color:#e6c9d0}
-.sum .save{display:inline-block;margin-top:10px;background:#f2b8c7;color:var(--plum);font-weight:700;border-radius:999px;padding:7px 14px;font-size:15px;opacity:0;transform:translateY(6px);transition:all .3s}
-.sum .save.on{opacity:1;transform:none}
-.sum .hint{font-size:14px;color:#d9bfc6;margin-top:18px}
-.more{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.more p{margin:0;flex:1 1 380px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-m);align-items:stretch}
+.pcard{background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-l);display:flex;flex-direction:column}
+.pcard h3{font-size:32px}
+.pcard .sub{margin:6px 0 var(--space-m);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-s);padding-block:9px}
+.row small{display:block;color:var(--color-muted);font-size:14px}
+.row b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.hl{margin-top:var(--space-s);background:var(--color-paper-3);border-radius:var(--radius-ctl);padding:14px 16px;margin-inline:-16px}
+.row.hl b{color:var(--color-accent)}
+.row s{color:var(--color-muted);font-weight:400;margin-right:8px}
+.pcard .note{margin-top:auto;padding-top:var(--space-m);font-size:15px;color:var(--color-muted);line-height:1.5}
+.pcard .note b{color:var(--color-ink-2);font-weight:500}
+.wax{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-m);margin-top:var(--space-m);align-items:stretch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-m)}
+.chip{font:500 15px/1 var(--font-body);color:var(--color-ink);background:none;border:1px solid var(--color-rule);border-radius:var(--radius-pill);min-height:44px;padding:0 16px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.chip em{font-style:normal;color:var(--color-muted);margin-left:6px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:oklch(0.955 0.018 78 / 0.5)}
+.chip[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
+.chip[aria-pressed=true] em{color:var(--color-accent-ink)}
+.sum{justify-content:center}
+.sum .lab{font-size:15px;color:var(--color-muted)}
+.sum .total{font:500 64px/1 var(--font-display);margin:10px 0;font-variant-numeric:lining-nums tabular-nums}
+.sum .was{font-size:15px;color:var(--color-ink-2);min-height:1.5em}
+.sum .was s{color:var(--color-muted)}
+.sum .save{display:inline-block;margin-top:6px;color:var(--color-accent);font-weight:500;min-height:1.5em}
+.sum .hint{margin-top:var(--space-s);font-size:15px;color:var(--color-muted)}
+.more{display:flex;justify-content:space-between;align-items:center;gap:var(--space-l);margin-top:var(--space-m);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-m) var(--space-l)}
+.more p{color:var(--color-ink-2);max-width:52em}
+.more b{color:var(--color-ink);font-weight:500}
 
 /* about */
-.about .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:stretch}
-.about .ph{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);min-height:420px}
-.about .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl);align-items:stretch}
+.ph{border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2)}
+.ph img{width:100%;height:100%;object-fit:cover}
 .about .txt{display:flex;flex-direction:column;justify-content:center}
-.about blockquote{margin:22px 0;font:400 clamp(26px,2.6vw,34px)/1.25 Gloock,serif;color:var(--ink)}
-.about blockquote::before{content:"“";color:var(--berry)}
-.about blockquote::after{content:"”";color:var(--berry)}
-.ticks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
-.ticks div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:transform .2s}
-.ticks div:hover{transform:translateY(-3px)}
-.ticks b{display:block;font:400 20px/1.2 Gloock,serif;margin-bottom:4px}
-.ticks span{font-size:15px;color:var(--muted)}
+.about blockquote{margin:var(--space-l) 0 var(--space-m);font:500 clamp(26px,2.6vw,34px)/1.2 var(--font-display);color:var(--color-ink)}
+.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-m) var(--space-l);margin-top:var(--space-l)}
+.ticks b{display:block;font-weight:500;margin-bottom:4px}
+.ticks span{color:var(--color-muted);font-size:15px;line-height:1.5}
+
+/* reviews: scene behind */
+.rev{position:relative;isolation:isolate;padding-block:var(--space-3xl)}
+.rev__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.rev::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-scrim)}
+.rev .box{max-width:860px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l)}
+.rev q{display:block;font:500 clamp(26px,2.8vw,38px)/1.25 var(--font-display);quotes:"„" "“"}
+html[data-l=en] .rev q{quotes:"“" "”"}
+.rev .who{margin-top:var(--space-m);color:var(--color-ink-2)}
+.rev .orig{font-size:14px;color:var(--color-muted);margin-top:4px}
+.ctrl{display:flex;align-items:center;gap:6px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid oklch(0.955 0.018 78 / 0.4);background:var(--color-scrim);color:var(--color-ink);cursor:pointer;display:grid;place-items:center;transition:border-color var(--dur-short) var(--ease-out)}
+.ctrl button:hover:not(:disabled){border-color:var(--color-ink)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl span{min-width:56px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
 
 /* healing */
-.heal{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
-.heal .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
-.heal .ph{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);position:relative;min-height:420px}
-.heal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .heal .txt{display:flex;flex-direction:column;justify-content:center}
-.slider{margin:26px 0 8px}
-.slider input{width:100%;accent-color:var(--berry);height:30px;cursor:pointer}
-.slider .marks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600}
-.stagebox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px;min-height:118px}
-.stagebox b{font:400 22px/1.2 Gloock,serif;display:block;margin-bottom:6px}
-.stagebox p{margin:0;color:var(--muted)}
-
-/* reviews */
-.rev .box{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:44px 48px}
-.rev q{display:block;font:400 clamp(24px,2.4vw,32px)/1.32 Gloock,serif;quotes:"„" "“"}
-html[data-l=en] .rev q{quotes:"“" "”"}
-.rev .who{margin-top:18px;color:var(--muted);font-weight:600}
-.rev .ctrl{display:flex;flex-direction:column;align-items:center;gap:10px}
-.rev .ctrl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s}
-.rev .ctrl button:hover{border-color:var(--berry);transform:scale(1.05)}
-.rev .ctrl button:disabled{opacity:.35;cursor:default;transform:none}
-.rev .ctrl span{font:600 14px/1 Figtree,system-ui,sans-serif;color:var(--muted)}
-.rev .orig{font-size:14px;color:var(--muted);margin-top:8px}
+.slider{margin-top:var(--space-l)}
+.slider input{width:100%;accent-color:var(--color-accent);height:32px;cursor:pointer}
+.marks{display:flex;justify-content:space-between;font-size:14px;color:var(--color-muted)}
+.stagebox{margin-top:var(--space-m);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-m) var(--space-l);min-height:132px}
+.stagebox b{font-weight:500;display:block;margin-bottom:4px}
+.stagebox p{color:var(--color-ink-2)}
 
 /* locations */
-.loc .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:40px;align-items:stretch}
-.lcards{display:flex;flex-direction:column;gap:14px}
-.lcard{flex:1;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px 22px;cursor:pointer;font:inherit;color:inherit;transition:all .22s;display:flex;gap:16px;align-items:center}
-.lcard:hover{border-color:var(--berry);transform:translateX(3px)}
-.lcard[aria-pressed=true]{border-color:var(--berry);box-shadow:var(--shadow);background:#fff}
-.lcard .n{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font:400 20px/1 Gloock,serif;background:var(--rose);color:var(--berry)}
-.lcard[aria-pressed=true] .n{background:var(--berry);color:#fff}
-.lcard b{font:400 24px/1.1 Gloock,serif;display:block}
-.lcard span{color:var(--muted);font-size:15px}
-.lcard .go{margin-left:auto;font-weight:600;font-size:14px;color:var(--berry);text-decoration:none;white-space:nowrap;padding:8px 0}
-.lcard .go:hover{text-decoration:underline}
-.studio{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;box-shadow:var(--shadow);flex:none}
-.studio img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-.studio figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,250,247,.92);color:var(--ink);font-size:14px;font-weight:600;border-radius:999px;padding:7px 14px}
-#map{border-radius:var(--r);overflow:hidden;min-height:440px;box-shadow:var(--shadow);background:var(--rose);z-index:1}
-#map .leaflet-tile-pane{filter:grayscale(.85) sepia(.28) hue-rotate(-28deg) saturate(1.5) brightness(1.06) contrast(.88)}
+.lcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-m)}
+.lcard{position:relative;isolation:isolate;border-radius:var(--radius-card);overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-l);cursor:pointer;border:2px solid transparent;transition:border-color var(--dur-short) var(--ease-out)}
+.lcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-scrim-soft)}
+.lcard[aria-pressed=true]{border-color:var(--color-accent)}
+.lcard h3{font-size:44px;text-shadow:0 2px 20px oklch(0.2 0.03 212 / 0.6)}
+.lcard .ad{margin-top:8px;font-size:16px;line-height:1.45;text-shadow:0 1px 12px oklch(0.2 0.03 212 / 0.8)}
+.lcard .go{display:inline-flex;align-items:center;margin-top:var(--space-m);align-self:flex-start;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);background:var(--color-paper);text-decoration:none;font-size:15px;transition:background-color var(--dur-short) var(--ease-out)}
+.lcard .go:hover{background:var(--color-paper-3)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-m);margin-top:var(--space-m);align-items:stretch}
+#map{height:440px;border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2);z-index:0}
+#map .leaflet-tile-pane{filter:grayscale(.75) contrast(.92) brightness(.97)}
+.studio{position:relative;margin:0;border-radius:var(--radius-card);overflow:hidden;height:440px}
+.studio img{width:100%;height:100%;object-fit:cover}
+.studio figcaption{position:absolute;left:16px;bottom:16px;background:var(--color-paper);border-radius:var(--radius-pill);padding:8px 14px;font-size:14px}
 .pin{position:relative;width:0;height:0}
 .pin .dot{position:absolute;left:-14px;top:-36px;width:28px;height:36px}
-.pin .lab{position:absolute;left:18px;top:-34px;background:#fff;border-radius:10px;padding:6px 10px;font:600 14px/1.15 Figtree,system-ui,sans-serif;color:var(--ink);white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
-.pin .lab small{display:block;font-weight:500;color:var(--muted);font-size:12px}
-.pin.dim .lab{opacity:.75}
-.book{margin-top:28px;background:var(--plum);color:#f6e9ec;border-radius:var(--r);padding:30px 34px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.book p{margin:0;flex:1 1 360px;font-size:18px}
-.book p b{color:#fff;font:400 26px/1.2 Gloock,serif;display:block}
-.book .btn.solid{background:#f2b8c7;border-color:#f2b8c7;color:var(--plum)}
-.book .btn.solid:hover{background:#fff;border-color:#fff}
-.book .btn.ghost{border-color:#f2b8c7;color:#f6e9ec}
-.book .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.pin .lab{position:absolute;left:18px;top:-34px;background:var(--color-map-label);color:var(--color-map-ink);border-radius:10px;padding:6px 10px;font:500 14px/1.15 var(--font-body);white-space:nowrap}
+.pin .lab small{display:block;font-size:12px;opacity:.75}
+.pin.dim .lab{opacity:.8}
+.book{display:flex;align-items:center;gap:var(--space-m);flex-wrap:wrap;margin-top:var(--space-xl);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-l)}
+.book p{margin-right:auto;font-size:18px;color:var(--color-ink-2)}
+.book p b{display:block;font:500 32px/1.1 var(--font-display);color:var(--color-ink);margin-bottom:4px}
 
-footer{background:var(--plum);color:#e7d2d8;padding:44px 0 36px;font-size:15px}
-footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer b{color:#fff;font:400 24px/1 Gloock,serif}
-footer a{color:#fff;text-decoration:none}
-footer a:hover{text-decoration:underline}
-footer .links{display:flex;gap:18px;flex-wrap:wrap}
-footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:6px}
+footer{padding:var(--space-xl) 0 var(--space-2xl);color:var(--color-muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-m) var(--space-l);align-items:center}
+footer .fl{font:600 24px/1 var(--font-display);color:var(--color-ink);margin-right:auto}
+footer .links{display:flex;gap:var(--space-m);flex-wrap:wrap}
+footer a{text-decoration:none;color:var(--color-ink-2)}
+footer a:hover{color:var(--color-ink)}
+footer .small{flex-basis:100%;font-size:14px}
+footer .small a{text-decoration:underline}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* reveal once, only when scripting is on */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
-@media (max-width:1040px){
+@media (max-width:1100px){
   nav.main{display:none}
-  .hbar .ig{margin-left:auto}
-  .pgrid{grid-template-columns:1fr 1fr}
-  .pgrid .pcard:last-child{grid-column:1/-1}
+  .hero__in{grid-template-columns:minmax(0,1fr)}
+  .offer{width:100%;max-width:420px}
 }
-@media (max-width:860px){
-  section{padding:70px 0}
-  .hero .grid,.ba .stage,.about .grid,.heal .grid,.loc .grid,.wax{grid-template-columns:1fr}
-  .hpic{justify-self:center;width:min(420px,100%)}
-  .offer{left:-6px;bottom:22px}
-  .ba .stage{gap:28px}
-  .about .ph{aspect-ratio:4/5;min-height:0}
-  .heal .ph{aspect-ratio:4/5;min-height:0}
-  .hpic::before{inset:14px -10px -14px 14px}
-  #map{min-height:380px}
-  .rev .box{grid-template-columns:1fr;padding:32px 26px}
-  .rev .ctrl{flex-direction:row;justify-content:flex-start}
+@media (max-width:900px){
+  .stage,.split,.mapgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-l)}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .wax{grid-template-columns:minmax(0,1fr)}
+  .lcards{grid-template-columns:minmax(0,1fr)}
+  .lcard{min-height:300px}
+  .about .ph{aspect-ratio:4/5}
+  .heal .ph{aspect-ratio:4/5}
+  .studio{height:320px}
+  #map{height:380px}
+  .sec,.rev{padding-block:var(--space-2xl)}
+  .more{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:620px){
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}.tab{grid-column:span 2;padding:0 8px}.tab:nth-child(n+4){grid-column:span 3}
   body{font-size:16px}
-  .wrap{width:calc(100% - 32px)}
-  .hbar{height:64px;gap:10px}
-  .logo b{font-size:23px}
-  .logo small{display:none}
+  .hbar{gap:10px;min-height:64px}
+  .logo{font-size:23px}
   .ig .n{display:none}
-  .ig{padding:9px}
-  .hbar .btn.solid{display:none}
-  .langs button{padding:9px 10px}
-  .pgrid{grid-template-columns:1fr}
-  .ticks{grid-template-columns:1fr}
-  .hero{padding-top:34px}
-  .facts{gap:20px}
-  .lcard{padding:16px}
-  .lcard .go{display:none}
-  .book{padding:26px 22px}
+  .top .btn{padding:0 14px}
+  .hero{min-height:auto;display:block}
+  .hero__bg{position:relative;height:56svh;min-height:340px;object-position:72% 50%}
+  .hero::before{display:none}
+  .hero__in{padding-block:var(--space-l) var(--space-xl)}
+  .hero h1,.hero .lead{text-shadow:none}
+  .hero .lead{font-size:17px;color:var(--color-ink-2)}
+  .city{padding:0 14px;background:none}
+  .cities .l{flex-basis:100%}
+  .cta .btn{flex:1 1 100%}
+  .cta .btn.ghost{background:none}
+  .stage .txt,.pcard{padding:var(--space-m)}
+  .stage .txt h3{font-size:36px}
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
+  .tab{grid-column:span 2;padding:0 8px}
+  .tab:nth-child(n+4){grid-column:span 3}
+  .ticks{grid-template-columns:minmax(0,1fr)}
   .sum .total{font-size:54px}
-  .hero .kick{font-size:11px;letter-spacing:.06em}
-  .city{padding:0 15px;min-height:44px}
-  .city i{display:none}
-  .cities{gap:8px}
+  .book .btn{flex:1 1 40%}
+  .rev .box{min-height:380px}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We put it online under your own address.</span></div>
 
 <header class="top" id="top">
   <div class="wrap hbar">
-    <a class="logo" href="#start"><b>Marina Beauty</b><small>Zürich · Schwyz · Lugano</small></a>
+    <a class="logo" href="#start">Marina Beauty</a>
     <nav class="main" aria-label="Menü">
       <a href="#ergebnisse"><span lang="de">Ergebnisse</span><span lang="en">Results</span></a>
       <a href="#preise"><span lang="de">Preise</span><span lang="en">Prices</span></a>
@@ -289,7 +309,7 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
       <a href="#standorte"><span lang="de">Standorte</span><span lang="en">Locations</span></a>
     </nav>
     <a class="ig" href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener" aria-label="Instagram marina_beauty_ch">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="n">4.2K</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="n">4.2K</span>
     </a>
     <div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin</span><span lang="en">Book</span></a>
@@ -298,44 +318,34 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
 
 <main id="start">
 <section class="hero">
-  <div class="wrap grid">
-    <div>
-      <div class="kick"><span lang="de">Permanent Make-up · Laminierung · Kosmetik</span><span lang="en">Permanent make-up · Lamination · Skin care</span></div>
-      <h1><span lang="de">Aufwachen und <em>schön</em> sein.</span><span lang="en">Wake up <em>beautiful</em>.</span></h1>
-      <p class="lead"><span lang="de">Ich bin Marina. Ich betone mit Permanent Make-up, Laminierung und Gesichtsbehandlungen Ihre <b>natürliche Schönheit</b>, in drei Studios in der Schweiz.</span><span lang="en">I'm Marina. With permanent make-up, lamination and facial treatments I bring out your <b>natural beauty</b>, in three studios across Switzerland.</span></p>
+  <img class="hero__bg" src="img/scene-morgen.webp" alt="" width="1920" height="1072" fetchpriority="high">
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <h1><span lang="de">Aufwachen und schön sein</span><span lang="en">Wake up beautiful</span></h1>
+      <p class="lead"><span lang="de">Ich bin Marina. Mit Permanent Make-up, Laminierung und Gesichtsbehandlungen betone ich Ihre natürliche Schönheit, in drei Studios in der Schweiz.</span><span lang="en">I'm Marina. With permanent make-up, lamination and facial treatments I bring out your natural beauty, in three studios across Switzerland.</span></p>
       <div class="cities" role="group" aria-label="Studio">
-        <span class="l"><span lang="de">Mein Studio in der Nähe:</span><span lang="en">My studio near you:</span></span>
-        <button type="button" class="city" data-city="zh" aria-pressed="true">Zürich <i>Wollishofen</i></button>
-        <button type="button" class="city" data-city="sz" aria-pressed="false">Schwyz <i>Ibach</i></button>
-        <button type="button" class="city" data-city="lu" aria-pressed="false">Lugano <i>Savosa</i></button>
+        <span class="l"><span lang="de">Mein Studio in Ihrer Nähe:</span><span lang="en">My studio near you:</span></span>
+        <button type="button" class="city" data-city="zh" aria-pressed="true">Zürich</button>
+        <button type="button" class="city" data-city="sz" aria-pressed="false">Schwyz</button>
+        <button type="button" class="city" data-city="lu" aria-pressed="false">Lugano</button>
       </div>
       <div class="cta">
-        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span class="wa-lab"><span lang="de">Termin in Zürich anfragen</span><span lang="en">Book in Zürich</span></span></a>
+        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span class="wa-lab"><span lang="de">Termin in Zürich anfragen</span><span lang="en">Book in Zürich</span></span></a>
         <a class="btn ghost" href="#preise"><span lang="de">Preise ansehen</span><span lang="en">See prices</span></a>
       </div>
-      <div class="facts">
-        <div><b>3</b><span><span lang="de">Studios</span><span lang="en">studios</span></span></div>
-        <div><b>3</b><span><span lang="de">PMU-Zonen</span><span lang="en">PMU zones</span></span></div>
-        <div><b>6–8</b><span><span lang="de">Wochen Wimpernlifting</span><span lang="en">weeks of lash lift</span></span></div>
-      </div>
     </div>
-    <div class="hpic">
-      <div class="ph"><img src="img/kundin-brauen-lippen.webp" alt="Kundin mit Permanent Make-up an Brauen und Lippen" width="762" height="1016"></div>
-      <a class="offer" href="#preise" style="text-decoration:none">
-        <span class="tag"><span lang="de">Weihnachtsaktion</span><span lang="en">Christmas offer</span></span>
-        <p><b><span lang="de">PMU 3 Zonen</span><span lang="en">PMU, 3 zones</span> · 400 CHF</b><span lang="de">Brauen, Wimpernkranz und Lippen, statt <s>450 CHF</s></span><span lang="en">Brows, lash line and lips, instead of <s>450 CHF</s></span></p>
-      </a>
-    </div>
+    <a class="offer" href="#preise">
+      <span class="t"><span lang="de">Weihnachtsaktion</span><span lang="en">Christmas offer</span></span>
+      <span class="p" style="display:block">CHF 400<s>450</s></span>
+      <span class="d" style="display:block"><span lang="de">Permanent Make-up in drei Zonen: Brauen, Wimpernkranz und Lippen</span><span lang="en">Permanent make-up in three zones: brows, lash line and lips</span></span>
+    </a>
   </div>
 </section>
 
-<section class="ba" id="ergebnisse">
+<section class="sec ba" id="ergebnisse">
   <div class="wrap">
-    <div class="head reveal">
-      <div>
-        <div class="kick"><span lang="de">Vorher · Nachher</span><span lang="en">Before · after</span></div>
-        <h2 style="margin-top:14px"><span lang="de">Echte Kundinnen, echte Ergebnisse</span><span lang="en">Real clients, real results</span></h2>
-      </div>
+    <div class="ba__head reveal">
+      <h2><span lang="de">Echte Kundinnen, echte Ergebnisse</span><span lang="en">Real clients, real results</span></h2>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-ba="lips" aria-selected="true"><span lang="de">Lippen</span><span lang="en">Lips</span></button>
         <button class="tab" role="tab" data-ba="brows" aria-selected="false"><span lang="de">Brauen</span><span lang="en">Brows</span></button>
@@ -348,17 +358,16 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
       <div class="txt" id="baTxt"></div>
       <div class="pic">
         <img id="baImg" src="img/ba-lippen-1.webp" alt="" width="900" height="1128">
-        <div class="nav"><button type="button" id="baPrev" aria-label="zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><span class="count" id="baCount">1 / 3</span><button type="button" id="baNext" aria-label="weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="pnav"><button type="button" id="baPrev" aria-label="zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><span class="count" id="baCount">1 / 3</span><button type="button" id="baNext" aria-label="weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="prices" id="preise">
+<section class="sec prices" id="preise">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kick"><span lang="de">Preisliste</span><span lang="en">Price list</span></div>
-      <h2 style="margin-top:14px"><span lang="de">Klare Preise, ohne Überraschung</span><span lang="en">Clear prices, no surprises</span></h2>
+    <div class="shead reveal">
+      <h2><span lang="de">Klare Preise, ohne Überraschung</span><span lang="en">Clear prices, no surprises</span></h2>
     </div>
     <div class="pgrid reveal">
       <div class="pcard">
@@ -367,7 +376,7 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
         <div class="row"><span><span lang="de">Augenbrauen</span><span lang="en">Eyebrows</span><small>Powder / Ombré</small></span><b>CHF 200</b></div>
         <div class="row"><span><span lang="de">Lippen</span><span lang="en">Lips</span><small>Aquarell / Full Lips</small></span><b>CHF 200</b></div>
         <div class="row"><span>Eyeliner</span><b><span lang="de">ab</span><span lang="en">from</span> CHF 200</b></div>
-        <div class="row hl"><span><span lang="de">3 Zonen</span><span lang="en">3 zones</span><small><span lang="de">Lippen, Eyeliner, Brauen · Weihnachtsaktion</span><span lang="en">Lips, eyeliner, brows · Christmas offer</span></small></span><b><s>450</s>CHF 400</b></div>
+        <div class="row hl"><span><span lang="de">3 Zonen</span><span lang="en">3 zones</span><small><span lang="de">Lippen, Eyeliner, Brauen, Weihnachtsaktion</span><span lang="en">Lips, eyeliner, brows, Christmas offer</span></small></span><b><s>450</s>CHF 400</b></div>
       </div>
       <div class="pcard">
         <h3><span lang="de">Gesicht</span><span lang="en">Face</span></h3>
@@ -378,11 +387,11 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
         <div class="row"><span><span lang="de">Peeling + Reinigung + Maske</span><span lang="en">Peel + cleansing + mask</span></span><b>CHF 140</b></div>
         <div class="row"><span><span lang="de">Microneedling + Peeling</span><span lang="en">Microneedling + peel</span></span><b>CHF 160</b></div>
         <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
-        <div class="row hl"><span>Winter-Glow<small><span lang="de">Reinigung, BioRePeel, Maske · Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask · winter offer</span></small></span><b>CHF 110</b></div>
+        <div class="row hl"><span>Winter-Glow<small><span lang="de">Reinigung, BioRePeel, Maske, Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask, winter offer</span></small></span><b>CHF 110</b></div>
         <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span></p>
       </div>
       <div class="pcard">
-        <h3><span lang="de">Blick</span><span lang="en">Eyes &amp; brows</span></h3>
+        <h3><span lang="de">Blick</span><span lang="en">Eyes and brows</span></h3>
         <p class="sub"><span lang="de">Laminierung und Styling</span><span lang="en">Lamination and styling</span></p>
         <div class="row"><span><span lang="de">Wimpernlaminierung</span><span lang="en">Lash lamination</span></span><b>CHF 100</b></div>
         <div class="row"><span><span lang="de">Augenbrauenlaminierung</span><span lang="en">Brow lamination</span></span><b>CHF 80</b></div>
@@ -393,16 +402,15 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
 
     <div class="wax reveal">
       <div class="pcard">
-        <div class="kick">Waxing</div>
-        <h3 style="margin:10px 0 6px"><span lang="de">Stellen Sie Ihr Waxing zusammen</span><span lang="en">Build your waxing</span></h3>
-        <p class="sub"><span lang="de">Tippen Sie die Zonen an. Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the zones. Combo prices are applied automatically.</span></p>
+        <h3><span lang="de">Ihr Waxing, selbst zusammengestellt</span><span lang="en">Build your waxing</span></h3>
+        <p class="sub" style="margin-bottom:0"><span lang="de">Tippen Sie die Zonen an. Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the zones. Combo prices are applied automatically.</span></p>
         <div class="chips" id="wax"></div>
       </div>
       <div class="pcard sum" aria-live="polite">
-        <div class="kick"><span lang="de">Ihr Preis</span><span lang="en">Your price</span></div>
+        <div class="lab"><span lang="de">Ihr Preis</span><span lang="en">Your price</span></div>
         <div class="total" id="waxTotal">CHF 0</div>
         <div class="was" id="waxWas"></div>
-        <div><span class="save" id="waxSave"></span></div>
+        <div class="save" id="waxSave"></div>
         <div class="hint" id="waxHint"></div>
       </div>
     </div>
@@ -414,14 +422,13 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
   </div>
 </section>
 
-<section class="about" id="marina">
-  <div class="wrap grid">
-    <div class="ph reveal"><img src="img/marina.webp" alt="Marina" width="900" height="1126" loading="lazy"></div>
+<section class="sec about" id="marina">
+  <div class="wrap split">
+    <div class="ph reveal"><img src="img/marina.webp" alt="Marina" width="900" height="743" loading="lazy"></div>
     <div class="txt reveal">
-      <div class="kick"><span lang="de">Über mich</span><span lang="en">About me</span></div>
-      <h2 style="margin-top:14px"><span lang="de">Mit viel Liebe zum Detail</span><span lang="en">With love for every detail</span></h2>
-      <blockquote><span lang="de">Mir ist es wichtig, dass sich jede Frau schön, gepflegt und selbstbewusst fühlt.</span><span lang="en">It matters to me that every woman feels beautiful, cared for and confident.</span></blockquote>
-      <p class="lead" style="margin:0 0 22px"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen. So entsteht ein <b>harmonischer Look</b>, der lange hält.</span><span lang="en">We choose shape and colour together, to suit your features. The result is a <b>harmonious look</b> that lasts.</span></p>
+      <h2><span lang="de">Mit viel Liebe zum Detail</span><span lang="en">With love for every detail</span></h2>
+      <blockquote><span lang="de">„Mir ist es wichtig, dass sich jede Frau schön, gepflegt und selbstbewusst fühlt.“</span><span lang="en">“It matters to me that every woman feels beautiful, cared for and confident.”</span></blockquote>
+      <p class="lead"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen. So entsteht ein harmonischer Look, der lange hält.</span><span lang="en">We choose shape and colour together, to suit your features. The result is a harmonious look that lasts.</span></p>
       <div class="ticks">
         <div><b><span lang="de">Hochwertige Pigmente</span><span lang="en">Quality pigments</span></b><span lang="de">Swiss Color und Perma Blend, für ein sicheres und langanhaltendes Ergebnis.</span><span lang="en">Swiss Color and Perma Blend, for a safe and long-lasting result.</span></div>
         <div><b><span lang="de">Farbe nach Mass</span><span lang="en">Made-to-measure colour</span></b><span lang="de">Abgestimmt auf Ihre Wünsche und Ihre natürliche Lippenfarbe.</span><span lang="en">Matched to your wishes and your natural lip colour.</span></div>
@@ -432,12 +439,26 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
   </div>
 </section>
 
-<section class="heal">
-  <div class="wrap grid">
+<section class="rev" aria-label="Bewertungen">
+  <img class="rev__bg" src="img/scene-fenster.webp" alt="" width="1920" height="1072" loading="lazy">
+  <div class="wrap">
+    <div class="box reveal">
+      <div>
+        <h2 style="font-size:clamp(30px,3.4vw,44px);margin-bottom:var(--space-l)"><span lang="de">Was Kundinnen mir schreiben</span><span lang="en">What clients write to me</span></h2>
+        <q id="revQ"></q>
+        <div class="who" id="revWho"></div>
+        <div class="orig" lang="en">Translated from German.</div>
+      </div>
+      <div class="ctrl"><button type="button" id="revPrev" aria-label="zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><span id="revCount">1 / 3</span><button type="button" id="revNext" aria-label="weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec heal">
+  <div class="wrap split">
     <div class="txt reveal">
-      <div class="kick"><span lang="de">Lippen-PMU</span><span lang="en">Lip PMU</span></div>
-      <h2 style="margin-top:14px"><span lang="de">Keine Sorge, wenn es zuerst kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span></h2>
-      <p class="lead" style="margin-top:16px"><span lang="de">Direkt nach der Behandlung wirkt die Farbe intensiver. Während der Heilung wird sie sanfter und ganz natürlich. Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the colour looks more intense. As it heals, it softens and looks completely natural. Move the slider:</span></p>
+      <h2><span lang="de">Keine Sorge, wenn es zuerst kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span></h2>
+      <p class="lead" style="margin-top:var(--space-m)"><span lang="de">Direkt nach der Behandlung wirkt die Farbe der Lippen intensiver. Während der Heilung wird sie sanfter und ganz natürlich. Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the lip colour looks more intense. As it heals, it softens and looks completely natural. Move the slider:</span></p>
       <div class="slider">
         <input type="range" min="0" max="2" step="1" value="0" id="heal" aria-label="Heilung">
         <div class="marks"><span><span lang="de">Direkt danach</span><span lang="en">Right after</span></span><span><span lang="de">Heilung</span><span lang="en">Healing</span></span><span><span lang="de">Abgeheilt</span><span lang="en">Healed</span></span></div>
@@ -448,33 +469,20 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
   </div>
 </section>
 
-<section class="rev">
+<section class="sec loc" id="standorte">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kick"><span lang="de">Bewertungen</span><span lang="en">Reviews</span></div>
-      <h2 style="margin-top:14px"><span lang="de">Was Kundinnen mir schreiben</span><span lang="en">What clients write to me</span></h2>
+    <div class="shead reveal">
+      <h2><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span></h2>
+      <p><span lang="de">Drei Studios, ein Termin per WhatsApp. Wählen Sie den Ort, der für Sie am nächsten liegt.</span><span lang="en">Three studios, one message on WhatsApp. Choose the one closest to you.</span></p>
     </div>
-    <div class="box reveal">
-      <div><q id="revQ"></q><div class="who" id="revWho"></div><div class="orig" lang="en">Translated from German.</div></div>
-      <div class="ctrl"><button type="button" id="revPrev" aria-label="zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><span id="revCount">1 / 3</span><button type="button" id="revNext" aria-label="weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="lcards reveal">
+      <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><img src="img/ort-zuerich.webp" alt="" width="900" height="1200" loading="lazy"><h3>Zürich</h3><p class="ad">Allmendstrasse 90, 8041 Zürich<br><span lang="de">8 Min. zu Fuss ab Bahnhof Manegg</span><span lang="en">8 min walk from Manegg station</span></p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><img src="img/ort-schwyz.webp" alt="" width="900" height="1200" loading="lazy"><h3>Schwyz</h3><p class="ad">Herrengasse 16, 6430 Schwyz<br>&nbsp;</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><img src="img/ort-lugano.webp" alt="" width="900" height="1200" loading="lazy"><h3>Lugano</h3><p class="ad">Via Sole 11, 6942 Savosa<br>&nbsp;</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
     </div>
-  </div>
-</section>
-
-<section class="loc" id="standorte">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kick"><span lang="de">Drei Standorte</span><span lang="en">Three locations</span></div>
-      <h2 style="margin-top:14px"><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span></h2>
-    </div>
-    <div class="grid reveal">
-      <div class="lcards">
-        <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><span class="n">1</span><span><b>Zürich</b><span>Allmendstrasse 90, 8041 Zürich<br><span lang="de">8 Min. zu Fuss ab Bahnhof Manegg</span><span lang="en">8 min walk from Manegg station</span></span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
-        <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><span class="n">2</span><span><b>Schwyz</b><span>Herrengasse 16, 6430 Schwyz</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
-        <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><span class="n">3</span><span><b>Lugano</b><span>Via Sole 11, 6942 Savosa</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
-        <figure class="studio"><img src="img/studio.webp" alt="" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span></figcaption></figure>
-      </div>
+    <div class="mapgrid reveal">
       <div id="map" aria-label="Karte"></div>
+      <figure class="studio"><img src="img/studio.webp" alt="" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span></figcaption></figure>
     </div>
     <div class="book reveal">
       <p><b><span lang="de">Termine nach Vereinbarung</span><span lang="en">Appointments by arrangement</span></b><span lang="de">Schreiben oder rufen Sie an: +41 76 540 70 37</span><span lang="en">Message or call: +41 76 540 70 37</span></p>
@@ -487,13 +495,13 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
 
 <footer>
   <div class="wrap">
-    <div><b>Marina Beauty</b></div>
+    <div class="fl">Marina Beauty</div>
     <div class="links">
       <a href="tel:+41765407037">+41 76 540 70 37</a>
       <a href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/p/Beauty-by-Maryna-CH-61565594343445/" target="_blank" rel="noopener">Facebook</a>
     </div>
-    <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span lang="de">Karte</span><span lang="en">Map</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a>. <span lang="de">Karte</span><span lang="en">Map</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
   </div>
 </footer>
 
@@ -502,55 +510,49 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
 (function(){
 var root=document.documentElement;
 function L_(){return root.dataset.l}
-/* language */
 function setLang(l){root.dataset.l=l;root.lang=l;document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('mb_lang',l)}catch(e){}renderBA();renderRev();renderHeal();renderWax();updateWa();if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
 var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('mb_lang')}catch(e){}
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 
-/* header slides up smoothly */
-var hd=document.getElementById('top'),ly=window.scrollY;
-window.addEventListener('scroll',function(){var y=window.scrollY;hd.classList.toggle('shadow',y>10);if(y>ly&&y>260)hd.classList.add('hide');else hd.classList.remove('hide');ly=y},{passive:true});
-
-/* city */
 var CITY={zh:{de:'Zürich',en:'Zürich',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90'},sz:{de:'Schwyz',en:'Schwyz',ll:[47.0221349,8.6522027],sub:'Herrengasse 16'},lu:{de:'Lugano',en:'Lugano',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa'}};
 var city='zh';try{var c=localStorage.getItem('mb_city');if(CITY[c])city=c}catch(e){}
 function updateWa(){var l=L_(),n=CITY[city][l];
   var msg=l==='de'?'Hallo Marina, ich möchte gerne einen Termin in '+n+' vereinbaren.':'Hello Marina, I would like to book an appointment in '+n+'.';
   document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/41765407037?text='+encodeURIComponent(msg)});
-  document.querySelectorAll('.wa-lab').forEach(function(s){s.innerHTML=l==='de'?'Termin in '+n+' anfragen':'Book in '+n});
+  document.querySelectorAll('.wa-lab').forEach(function(s){s.textContent=l==='de'?'Termin in '+n+' anfragen':'Book in '+n});
 }
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setCity(c,fly){city=c;try{localStorage.setItem('mb_city',c)}catch(e){}
   document.querySelectorAll('[data-city]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.city===c)});
-  updateWa();if(window._map&&fly){_map.flyTo(CITY[c].ll,15,{duration:1.2})}if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
+  updateWa();if(window._map&&fly){reduce?_map.setView(CITY[c].ll,15):_map.flyTo(CITY[c].ll,15,{duration:1.2})}if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
 document.querySelectorAll('.city').forEach(function(b){b.addEventListener('click',function(){setCity(b.dataset.city,true)})});
-document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('.go'))return;setCity(b.dataset.city,true)});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setCity(b.dataset.city,true)}})});
+document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('.go'))return;setCity(b.dataset.city,true)});b.addEventListener('keydown',function(e){if(e.target!==b)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setCity(b.dataset.city,true)}})});
 
-/* before / after */
 var BA={
  lips:{imgs:['ba-lippen-1','ba-lippen-2','ba-lippen-3'],
-  de:{st:["Beratung: Farbton passend zu Ihren Wünschen und Ihrer Lippenfarbe", "Behandlung mit Pigmenten von Swiss Color oder Perma Blend", "Heilung: Die Farbe wird sanfter und wirkt natürlich"],h:'Lippen-PMU',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['3 Zonen','CHF 400 statt 450']]},
-  en:{st:["Consultation: a shade that suits your wishes and lip colour", "Treatment with Swiss Color or Perma Blend pigments", "Healing: the colour softens and looks natural"],h:'Lip PMU',p:'Aquarelle or full lips: the shade is always chosen individually, to suit your wishes and your natural lip colour.',m:[['CHF 200','per zone'],['3 zones','CHF 400 instead of 450']]}},
+  de:{st:["Beratung: Farbton passend zu Ihren Wünschen und Ihrer Lippenfarbe","Behandlung mit Pigmenten von Swiss Color oder Perma Blend","Heilung: Die Farbe wird sanfter und wirkt natürlich"],h:'Lippen',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['CHF 400','3 Zonen statt 450']]},
+  en:{st:["Consultation: a shade that suits your wishes and lip colour","Treatment with Swiss Color or Perma Blend pigments","Healing: the colour softens and looks natural"],h:'Lips',p:'Aquarelle or full lips: the shade is always chosen individually, to suit your wishes and your natural lip colour.',m:[['CHF 200','per zone'],['CHF 400','3 zones instead of 450']]}},
  brows:{imgs:['ba-brauen','ba-brauen-2'],
-  de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an", "Technik: Powder oder Ombré, weich schattiert", "Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
-  en:{st:["Shape: I fit the brows to your face", "Technique: powder or ombré, softly shaded", "Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
+  de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an","Technik: Powder oder Ombré, weich schattiert","Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
+  en:{st:["Shape: I fit the brows to your face","Technique: powder or ombré, softly shaded","Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
  skin:{imgs:['ba-haut-1','ba-haut-2','ba-haut-3','ba-haut-4'],
-  de:{st:["Reinigung bereitet die Haut optimal vor", "Peeling oder Microneedling erneuert das Hautbild", "Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
-  en:{st:["Cleansing prepares the skin", "A peel or microneedling renews the skin", "A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}},
+  de:{st:["Reinigung bereitet die Haut optimal vor","Peeling oder Microneedling erneuert das Hautbild","Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
+  en:{st:["Cleansing prepares the skin","A peel or microneedling renews the skin","A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}},
  liner:{imgs:['ba-lidstrich','ba-lidstrich-2','ba-lidstrich-3'],
-  de:{st:["Feiner Strich direkt im Wimpernkranz", "Wimpern wirken dichter, der Blick offener", "Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
-  en:{st:["A fine line right in the lash line", "Lashes look fuller, eyes look more open", "No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
+  de:{st:["Feiner Strich direkt im Wimpernkranz","Wimpern wirken dichter, der Blick offener","Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
+  en:{st:["A fine line right in the lash line","Lashes look fuller, eyes look more open","No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
  lami:{imgs:['lami-wimpern-1','lami-wimpern-2'],
-  de:{st:["Die Härchen werden sanft vorbereitet", "Lifting und Fixierung in der gewünschten Form", "Das Wimpernlifting hält im Schnitt 6–8 Wochen"],h:'Laminierung',p:'Ihre eigenen Wimpern und Brauen werden in Form gebracht und wirken länger, dichter und gepflegt.',m:[['CHF 100','Wimpern'],['CHF 80','Brauen']]},
-  en:{st:["The hairs are gently prepared", "Lifted and set in the shape you want", "A lash lift lasts 6–8 weeks on average"],h:'Lamination',p:'Your own lashes and brows are shaped so they look longer, fuller and well groomed.',m:[['CHF 100','lashes'],['CHF 80','brows']]}}
+  de:{st:["Die Härchen werden sanft vorbereitet","Lifting und Fixierung in der gewünschten Form","Das Wimpernlifting hält im Schnitt 6–8 Wochen"],h:'Laminierung',p:'Ihre eigenen Wimpern und Brauen werden in Form gebracht und wirken länger, dichter und gepflegt.',m:[['CHF 100','Wimpern'],['CHF 80','Brauen']]},
+  en:{st:["The hairs are gently prepared","Lifted and set in the shape you want","A lash lift lasts 6–8 weeks on average"],h:'Lamination',p:'Your own lashes and brows are shaped so they look longer, fuller and well groomed.',m:[['CHF 100','lashes'],['CHF 80','brows']]}}
 };
 var baK='lips',baI=0,bimg=document.getElementById('baImg');
 function renderBA(){var d=BA[baK],t=d[L_()];
-  document.getElementById('baTxt').innerHTML='<div><div class="num">0'+(Object.keys(BA).indexOf(baK)+1)+'</div><h3>'+t.h+'</h3><p>'+t.p+'</p></div><ol class="steps">'+t.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+(L_()==='de'?'Beratung anfragen':'Ask for advice')+'</a></div></div>';
+  document.getElementById('baTxt').innerHTML='<div><h3>'+t.h+'</h3><p>'+t.p+'</p></div><ul class="steps">'+t.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+(L_()==='de'?'Beratung anfragen':'Ask for advice')+'</a></div>';
   bimg.alt=t.h+(L_()==='de'?' vorher und nachher':' before and after');
   bimg.src='img/'+d.imgs[baI]+'.webp';
   document.getElementById('baCount').textContent=(baI+1)+' / '+d.imgs.length;
   document.getElementById('baPrev').disabled=baI===0;document.getElementById('baNext').disabled=baI===d.imgs.length-1;
-  document.querySelector('.ba .nav').style.display=d.imgs.length>1?'flex':'none';
+  document.querySelector('.pnav').style.display=d.imgs.length>1?'flex':'none';
   updateWa();
 }
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){baK=b.dataset.ba;baI=0;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});renderBA()})});
@@ -558,37 +560,32 @@ document.getElementById('baPrev').onclick=function(){if(baI>0){baI--;renderBA()}
 document.getElementById('baNext').onclick=function(){if(baI<BA[baK].imgs.length-1){baI++;renderBA()}};
 Object.keys(BA).forEach(function(k){BA[k].imgs.forEach(function(s){var i=new Image();i.src='img/'+s+'.webp'})});
 
-/* waxing */
 var WAX=[['ol','Oberlippe','Upper lip',15],['ki','Kinn','Chin',15],['ge','Gesicht komplett','Full face',35],['ac','Achseln','Underarms',30],['ua','Unterarme','Forearms',35],['ar','Arme komplett','Full arms',45],['us','Unterschenkel','Lower legs',45],['be','Beine komplett','Full legs',75],['bk','Bikini klassisch','Classic bikini',45],['br','Brazilian Bikini','Brazilian bikini',65]];
-var sel={};
-var wbox=document.getElementById('wax');
+var sel={},wbox=document.getElementById('wax');
 WAX.forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=w[0];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){sel[w[0]]=!sel[w[0]];
   if(sel[w[0]]){if(w[0]==='be')sel.us=false;if(w[0]==='us')sel.be=false;if(w[0]==='ar')sel.ua=false;if(w[0]==='ua')sel.ar=false;if(w[0]==='br')sel.bk=false;if(w[0]==='bk')sel.br=false;if(w[0]==='ge'){sel.ol=false;sel.ki=false}if(w[0]==='ol'||w[0]==='ki')sel.ge=false}
   renderWax()});wbox.appendChild(b)});
 function renderWax(){var l=L_(),sum=0,price=0,combo='';
   WAX.forEach(function(w){var b=wbox.querySelector('[data-k='+w[0]+']');b.innerHTML=(l==='de'?w[1]:w[2])+' <em>'+w[3]+'</em>';b.setAttribute('aria-pressed',!!sel[w[0]]);if(sel[w[0]])sum+=w[3]});
   price=sum;
-  if(sel.be&&sel.br&&sel.ac){price=sum-75-65-30+150;combo=l==='de'?'Kombi: Beine komplett + Brazilian + Achseln':'Combo: full legs + Brazilian + underarms'}
-  else if(sel.be&&sel.br){price=sum-75-65+130;combo=l==='de'?'Kombi: Beine komplett + Brazilian':'Combo: full legs + Brazilian'}
-  else if(sel.br&&sel.ac){price=sum-65-30+90;combo=l==='de'?'Kombi: Brazilian + Achseln':'Combo: Brazilian + underarms'}
+  if(sel.be&&sel.br&&sel.ac){price=sum-75-65-30+150;combo=l==='de'?'Kombi: Beine komplett, Brazilian und Achseln':'Combo: full legs, Brazilian and underarms'}
+  else if(sel.be&&sel.br){price=sum-75-65+130;combo=l==='de'?'Kombi: Beine komplett und Brazilian':'Combo: full legs and Brazilian'}
+  else if(sel.br&&sel.ac){price=sum-65-30+90;combo=l==='de'?'Kombi: Brazilian und Achseln':'Combo: Brazilian and underarms'}
   document.getElementById('waxTotal').textContent='CHF '+price;
-  document.getElementById('waxWas').innerHTML=combo?combo+' · <s>CHF '+sum+'</s>':'';
-  var s=document.getElementById('waxSave');s.textContent=sum-price>0?(l==='de'?'Sie sparen CHF ':'You save CHF ')+(sum-price):'';s.classList.toggle('on',sum-price>0);
-  var h='';if(!sum)h=l==='de'?'Tipp: Brazilian + Achseln zusammen kosten nur CHF 90.':'Tip: Brazilian + underarms together cost only CHF 90.';
+  document.getElementById('waxWas').innerHTML=combo?combo+', <s>CHF '+sum+'</s>':'';
+  document.getElementById('waxSave').textContent=sum-price>0?(l==='de'?'Sie sparen CHF ':'You save CHF ')+(sum-price):'';
+  var h='';if(!sum)h=l==='de'?'Tipp: Brazilian und Achseln zusammen kosten nur CHF 90.':'Tip: Brazilian and underarms together cost only CHF 90.';
   else if(sel.br&&!sel.ac&&!sel.be)h=l==='de'?'Mit Achseln dazu: nur CHF 25 mehr.':'Add underarms for only CHF 25 more.';
   else if(sel.be&&sel.br&&!sel.ac)h=l==='de'?'Mit Achseln dazu: nur CHF 20 mehr.':'Add underarms for only CHF 20 more.';
   document.getElementById('waxHint').textContent=h;
 }
 
-/* healing */
 var HEAL={de:[['Direkt danach','Die Farbe wirkt kräftig und intensiver als das Endergebnis. Das ist normal.'],['Während der Heilung','Die Farbe wird Tag für Tag sanfter. Bitte nicht kratzen und die Pflegehinweise beachten.'],['Abgeheilt','Ein natürlicher, frischer Farbton, der zu Ihnen passt, jeden Morgen ohne Lippenstift.']],
  en:[['Right after','The colour looks bold and more intense than the final result. That is normal.'],['While healing','The colour gets softer day by day. Please don\'t pick, and follow the aftercare advice.'],['Healed','A natural, fresh shade that suits you, every morning without lipstick.']]};
-var hr=document.getElementById('heal'),himg=document.getElementById('healImg');
-function renderHeal(){var v=+hr.value,t=HEAL[L_()][v];document.getElementById('healBox').innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p>';
-}
+var hr=document.getElementById('heal');
+function renderHeal(){var t=HEAL[L_()][+hr.value];document.getElementById('healBox').innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p>'}
 hr.addEventListener('input',renderHeal);
 
-/* reviews */
 var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sagen kann. Deine Arbeit ist einfach unglaublich wunderschön. Du hast mir die Lippen gemacht. Diesen Wow-Effekt kann ich nicht beschreiben. Marina ist Profi und ich kann sie auf jeden Fall weiterempfehlen.',en:'Hello my dear Marina, I\'m writing to say thank you. Your work is simply incredibly beautiful. You did my lips. I can\'t describe that wow effect. Marina is a professional and I can definitely recommend her.',w:['Kundin, Lippen-PMU','Client, lip PMU']},
  {de:'Vielen, vielen Dank. Ich bin froh, dass ich mich an Sie gewandt habe. Ich bin mit dem Ergebnis sehr zufrieden. Die Haut ist nach allen Behandlungen weich und geschmeidig. Sie sind eine wunderbare Kosmetikerin.',en:'Thank you so much. I\'m glad I came to you. I\'m very happy with the result. My skin is soft and supple after every treatment. You are a wonderful beautician.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments']},
  {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great … I\'m so happy.',w:['Kundin, per WhatsApp','Client, via WhatsApp']}];
@@ -597,19 +594,18 @@ function renderRev(){var r=REV[ri],l=L_();document.getElementById('revQ').textCo
 document.getElementById('revPrev').onclick=function(){if(ri>0){ri--;renderRev()}};
 document.getElementById('revNext').onclick=function(){if(ri<REV.length-1){ri++;renderRev()}};
 
-/* map */
 try{
-  var map=L.map('map',{scrollWheelZoom:false,dragging:!matchMedia('(pointer:coarse)').matches,tap:false,zoomControl:true,attributionControl:true});
+  var cs=getComputedStyle(root),ACC=cs.getPropertyValue('--color-accent').trim(),OFF=cs.getPropertyValue('--color-pin-off').trim(),DOT=cs.getPropertyValue('--color-map-label').trim();
+  var map=L.map('map',{scrollWheelZoom:false,dragging:!matchMedia('(pointer:coarse)').matches,tap:false});
   window._map=map;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  window._pins=Object.keys(CITY).map(function(k,i){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
-    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" fill="'+(on?'#9b2f4f':'#3b2630')+'"/><circle cx="14" cy="14" r="5" fill="#f8f1ed"/></svg><div class="lab">'+(i+1)+' · '+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
+  window._pins=Object.keys(CITY).map(function(k){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
+    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+(on?ACC:OFF)+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
     m.setIcon(m._mk());m.on('click',function(){setCity(k,true)});m.addTo(map);return m});
   map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{padding:[60,60]});
 }catch(e){}
 
-/* reveal */
-var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'}):null;
 document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
 
 setLang(q==='en'||q==='de'?q:(saved||'de'));
