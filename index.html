@@ -94,7 +94,7 @@ nav.main a:hover{color:var(--color-ink)}
 .top .btn{min-height:44px;padding:0 20px;font-size:15px}
 
 /* hero: one scene, edge to edge */
-.hero{position:relative;min-height:clamp(620px,calc(100svh - 110px),880px);display:flex;align-items:flex-end;isolation:isolate}
+.hero{position:relative;min-height:clamp(560px,calc(100svh - 110px),880px);display:flex;align-items:flex-end;isolation:isolate}
 .hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-scrim-soft)}
 .hero__in{padding-block:var(--space-xl) var(--space-l);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-xl);align-items:end}
@@ -128,7 +128,7 @@ section{scroll-margin-top:80px}
 .tab:hover{border-color:oklch(0.955 0.018 78 / 0.5);color:var(--color-ink)}
 .tab[aria-selected=true]{background:var(--color-ink);color:var(--color-accent-ink);border-color:var(--color-ink)}
 .stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-xl);align-items:stretch}
-.stage .txt{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-xl)}
+.stage .txt{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l);padding-block:var(--space-s)}
 .stage .txt h3{font-size:52px}
 .stage .txt p{margin-top:var(--space-m);color:var(--color-ink-2);font-size:20px;line-height:1.55}
 .stage .steps li{font-size:18px}
@@ -175,9 +175,10 @@ section{scroll-margin-top:80px}
 .sum .was s{color:var(--color-muted)}
 .sum .save{display:inline-block;margin-top:6px;color:var(--color-accent);font-weight:500;min-height:1.5em}
 .sum .hint{margin-top:var(--space-s);font-size:15px;color:var(--color-muted)}
-.more{display:flex;justify-content:space-between;align-items:center;gap:var(--space-l);margin-top:var(--space-m);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-m) var(--space-l)}
-.more p{color:var(--color-ink-2);max-width:52em}
-.more b{color:var(--color-ink);font-weight:500}
+.also{margin-top:var(--space-m);background:var(--color-paper-3);border-radius:var(--radius-ctl);padding:var(--space-m)}
+.also p{color:var(--color-ink-2);font-size:15px;line-height:1.5}
+.also b{color:var(--color-ink);font-weight:500}
+.also .btn{margin-top:var(--space-s);min-height:44px}
 
 /* about */
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl);align-items:stretch}
@@ -269,7 +270,6 @@ footer .small a{text-decoration:underline}
   .studio{height:320px}
   #map{height:380px}
   .sec,.rev{padding-block:var(--space-2xl)}
-  .more{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:620px){
   body{font-size:16px}
@@ -287,7 +287,7 @@ footer .small a{text-decoration:underline}
   .cities .l{flex-basis:100%}
   .cta .btn{flex:1 1 100%}
   .cta .btn.ghost{background:none}
-  .stage .txt,.pcard{padding:var(--space-m)}
+  .pcard{padding:var(--space-m)}
   .stage .txt h3{font-size:36px}
   .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
   .tab{grid-column:span 2;padding:0 8px}
@@ -403,6 +403,8 @@ footer .small a{text-decoration:underline}
         <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
         <div class="row hl"><span>Winter-Glow<small><span lang="de">Reinigung, BioRePeel, Maske, Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask, winter offer</span></small></span><b>CHF 110</b></div>
         <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span></p>
+        <div class="also"><p><span lang="de"><b>Ausserdem:</b> Sugaring, Entfernung von Permanent Make-up (Remover), Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause. Preis gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, permanent make-up removal (remover), brow and lash tinting, carboxytherapy and professional KART home care. Just ask for a price on WhatsApp.</span></p>
+          <a class="btn ghost wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Ask for a price</span></a></div>
       </div>
     </div>
 
@@ -421,10 +423,6 @@ footer .small a{text-decoration:underline}
       </div>
     </div>
 
-    <div class="more reveal">
-      <p><span lang="de"><b>Ausserdem:</b> Sugaring, Entfernung von Permanent Make-up (Remover), Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause. Preis gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, permanent make-up removal (remover), brow and lash tinting, carboxytherapy and professional KART home care. Just ask for a price on WhatsApp.</span></p>
-      <a class="btn ghost wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Ask for a price</span></a>
-    </div>
   </div>
 </section>
 
