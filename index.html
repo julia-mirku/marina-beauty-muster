@@ -251,6 +251,7 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
   .rev .ctrl{flex-direction:row;justify-content:flex-start}
 }
 @media (max-width:620px){
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}.tab{grid-column:span 2;padding:0 8px}.tab:nth-child(n+4){grid-column:span 3}
   body{font-size:16px}
   .wrap{width:calc(100% - 32px)}
   .hbar{height:64px;gap:10px}
@@ -338,8 +339,8 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-ba="lips" aria-selected="true"><span lang="de">Lippen</span><span lang="en">Lips</span></button>
         <button class="tab" role="tab" data-ba="brows" aria-selected="false"><span lang="de">Brauen</span><span lang="en">Brows</span></button>
-        <button class="tab" role="tab" data-ba="liner" aria-selected="false"><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span></button>
         <button class="tab" role="tab" data-ba="skin" aria-selected="false"><span lang="de">Haut</span><span lang="en">Skin</span></button>
+        <button class="tab" role="tab" data-ba="liner" aria-selected="false"><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span></button>
         <button class="tab" role="tab" data-ba="lami" aria-selected="false"><span lang="de">Laminierung</span><span lang="en">Lamination</span></button>
       </div>
     </div>
@@ -532,12 +533,12 @@ var BA={
  brows:{imgs:['ba-brauen','ba-brauen-2'],
   de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an", "Technik: Powder oder Ombré, weich schattiert", "Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
   en:{st:["Shape: I fit the brows to your face", "Technique: powder or ombré, softly shaded", "Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
- liner:{imgs:['ba-lidstrich','ba-lidstrich-2','ba-lidstrich-3'],
-  de:{st:["Feiner Strich direkt im Wimpernkranz", "Wimpern wirken dichter, der Blick offener", "Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
-  en:{st:["A fine line right in the lash line", "Lashes look fuller, eyes look more open", "No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
  skin:{imgs:['ba-haut-1','ba-haut-2','ba-haut-3','ba-haut-4'],
   de:{st:["Reinigung bereitet die Haut optimal vor", "Peeling oder Microneedling erneuert das Hautbild", "Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
   en:{st:["Cleansing prepares the skin", "A peel or microneedling renews the skin", "A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}},
+ liner:{imgs:['ba-lidstrich','ba-lidstrich-2','ba-lidstrich-3'],
+  de:{st:["Feiner Strich direkt im Wimpernkranz", "Wimpern wirken dichter, der Blick offener", "Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
+  en:{st:["A fine line right in the lash line", "Lashes look fuller, eyes look more open", "No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
  lami:{imgs:['lami-wimpern-1','lami-wimpern-2'],
   de:{st:["Die Härchen werden sanft vorbereitet", "Lifting und Fixierung in der gewünschten Form", "Das Wimpernlifting hält im Schnitt 6–8 Wochen"],h:'Laminierung',p:'Ihre eigenen Wimpern und Brauen werden in Form gebracht und wirken länger, dichter und gepflegt.',m:[['CHF 100','Wimpern'],['CHF 80','Brauen']]},
   en:{st:["The hairs are gently prepared", "Lifted and set in the shape you want", "A lash lift lasts 6–8 weeks on average"],h:'Lamination',p:'Your own lashes and brows are shaped so they look longer, fuller and well groomed.',m:[['CHF 100','lashes'],['CHF 80','brows']]}}
