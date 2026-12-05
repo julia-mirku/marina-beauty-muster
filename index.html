@@ -447,6 +447,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#10292F url
 .heal{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(54,44,50,.5) 50%,rgba(16,41,47,.62))}
 .loc{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(16,41,47,.68) 60%,rgba(16,41,47,.74))}
 footer{background:linear-gradient(to bottom,rgba(16,41,47,.74),rgba(16,41,47,.8))}
+
+/* 05.12 abends: kompakter Kartenblock, schmaler Footer */
+.mapgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+.mapside{display:flex;flex-direction:column;gap:var(--space-m);min-width:0}
+.mapside .book{margin-top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mapside .book p{flex-basis:100%;margin:0 0 6px}
+.mapside .book .btn{flex:1 1 0;min-width:0}
+.mapside .studio{height:auto;flex:1 1 0;min-height:200px}
+.mapside .studio img{position:absolute;inset:0}
+.mapgrid .mapwrap{height:100%}
+.mapgrid #map{height:100%;min-height:380px}
+.lcard{min-height:300px}
+footer{padding:16px 0 18px;font-size:14px}
+footer .wrap{gap:6px var(--space-l)}
+footer .fl{font-size:20px;margin-right:0}
+footer .small{flex-basis:auto;margin-right:auto;font-size:13px}
+@media (min-width:761px) and (max-width:1200px){.mapgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media (max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mapside .studio{flex:none;height:240px}.mapgrid #map{height:300px;min-height:0}.lcard{min-height:220px}footer .small{flex-basis:100%;order:3}}
 </style>
 </head>
 <body>
@@ -673,13 +691,15 @@ footer{background:linear-gradient(to bottom,rgba(16,41,47,.74),rgba(16,41,47,.8)
       <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><img src="img/ort-lugano.webp" alt="Lugano" width="900" height="1200" loading="lazy"><h3><span lang="de">Lugano (Savosa)</span><span lang="en">Lugano (Savosa)</span><span lang="ru">Лугано (Савоза)</span></h3><p class="ad">Via Sole 11, 6942 Savosa</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
     </div>
     <div class="mapgrid reveal">
+      <div class="mapside">
+      <div class="book">
+          <p><b><span lang="de">Termine nach Vereinbarung</span><span lang="en">By appointment only</span><span lang="ru">Только по записи</span></b><span lang="de">Schreiben oder rufen Sie an: <span class="nw">+41 76 540 70 37</span></span><span lang="en">Message or call: <span class="nw">+41 76 540 70 37</span></span><span lang="ru">Напишите или позвоните: <span class="nw">+41 76 540 70 37</span></span></p>
+          <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href="tel:+41765407037"><span lang="de">Anrufen</span><span lang="en">Call</span><span lang="ru">Позвонить</span></a>
+        </div>
+        <figure class="studio"><img src="img/studio.webp" alt="Behandlungsraum von Marina Beauty" data-alt-de="Behandlungsraum von Marina Beauty" data-alt-en="Treatment room at Marina Beauty" data-alt-ru="Кабинет Marina Beauty" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span><span lang="ru">Студия изнутри</span></figcaption></figure>
+      </div>
       <div class="mapwrap"><div id="map" aria-label="Karte" data-a-de="Karte" data-a-en="Map" data-a-ru="Карта"></div><a class="gmap" id="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">In Google Maps öffnen</span><span lang="en">Open in Google Maps</span><span lang="ru">Открыть в Google Maps</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      <figure class="studio"><img src="img/studio.webp" alt="Behandlungsraum von Marina Beauty" data-alt-de="Behandlungsraum von Marina Beauty" data-alt-en="Treatment room at Marina Beauty" data-alt-ru="Кабинет Marina Beauty" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span><span lang="ru">Студия изнутри</span></figcaption></figure>
-    </div>
-    <div class="book reveal">
-      <p><b><span lang="de">Termine nach Vereinbarung</span><span lang="en">By appointment only</span><span lang="ru">Только по записи</span></b><span lang="de">Schreiben oder rufen Sie an: <span class="nw">+41 76 540 70 37</span></span><span lang="en">Message or call: <span class="nw">+41 76 540 70 37</span></span><span lang="ru">Напишите или позвоните: <span class="nw">+41 76 540 70 37</span></span></p>
-      <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn ghost" href="tel:+41765407037"><span lang="de">Anrufen</span><span lang="en">Call</span><span lang="ru">Позвонить</span></a>
     </div>
   </div>
 </section>
@@ -806,7 +826,7 @@ try{
     m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+''+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+(on?ACC:OFF)+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
     m.setIcon(m._mk());m.on('click',function(e){setCity(k,false);gmOpen(k);if(e.originalEvent)L.DomEvent.stop(e.originalEvent)});m.addTo(map);return m});
   map.on('click',function(){gmOpen(city)});
-  map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{paddingTopLeft:[20,80],paddingBottomRight:[150,20]});
+  map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{paddingTopLeft:[20,70],paddingBottomRight:[150,66]});
 }catch(e){}
 
 
