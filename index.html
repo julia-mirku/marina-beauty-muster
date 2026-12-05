@@ -55,7 +55,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;font-synthesis:none}
 img{max-width:100%;display:block}
 a{color:inherit}
-html[data-l=de] [lang=en],html[data-l=en] [lang=de]{display:none!important}
+html[data-l=de] [lang=en],html[data-l=de] [lang=ru],html[data-l=en] [lang=de],html[data-l=en] [lang=ru],html[data-l=ru] [lang=de],html[data-l=ru] [lang=en]{display:none!important}
 h1,h2,h3{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);line-height:1.04;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 h1{font-size:clamp(44px,5.6vw,84px)}
 h2{font-size:clamp(36px,4.6vw,62px)}
@@ -227,6 +227,7 @@ section{scroll-margin-top:80px}
 .rev .box{max-width:640px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l)}
 .rev q{display:block;font:400 clamp(18px,1.6vw,22px)/1.6 var(--font-body);quotes:"„" "“"}
 html[data-l=en] .rev q{quotes:"“" "”"}
+html[data-l=ru] .rev q{quotes:"«" "»"}
 .dbr{display:none}
 @media (max-width:760px){.dbr{display:inline}}
 #revQ{white-space:pre-line}
@@ -239,7 +240,7 @@ html[data-l=en] .rev q{quotes:"“" "”"}
 .ctrl span{min-width:56px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
 
 /* healing: one soft change of tone */
-.heal{background:oklch(0.295 0.04 210)}
+.heal{}
 .heal .ph{position:relative;min-height:420px}
 .heal .ph img{position:absolute;inset:0}
 .heal .txt{display:flex;flex-direction:column;justify-content:center}
@@ -429,29 +430,43 @@ html.fx .nofx-only{display:none!important}
 .pin .dot,.pin .lab{transition:transform var(--dur-short) var(--ease-out)}
 .pin:hover .dot,.pin:hover .lab{transform:translateY(-3px)}
 /* soft transitions between neighbouring blocks of one palette */
-.about{background:linear-gradient(to bottom,var(--color-paper) 0,#173539 160px)}
-.heal{background:linear-gradient(to bottom,oklch(0.295 0.04 210) 0,oklch(0.295 0.04 210) calc(100% - 180px),var(--color-paper) 100%)}
 @media (prefers-reduced-motion:reduce){.pcard,.offer,.book,.stagebox,.ticks>div,.lcard,.meta span,.about .ph,.gmap,.pin .dot,.pin .lab,.lcard img,.ph img,.studio img,.hero__ph img{transition:none}.lcard:hover img,.studio:hover img,.hero__ph:hover img,.about .ph:hover img{transform:none}}
+
+/* fog backdrop (Higgsfield, atmosphere only) + soft varying veils per block (05.12 Julia: lighter, not one flat background) */
+html{background:#10292F}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#10292F url(img/bg-nebel.webp) center/cover no-repeat}
+@media (max-width:760px){body::before{background-image:url(img/bg-nebel-s.webp)}}
+.draft{background:rgba(23,53,57,.88)}
+.top{background:rgba(16,41,47,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero{background:linear-gradient(to bottom,rgba(16,41,47,.46),rgba(16,41,47,.62))}
+.ba{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(20,52,66,.5) 50%,rgba(16,41,47,.62))}
+.lipfx{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(58,46,54,.5) 50%,rgba(16,41,47,.62))}
+.prices{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(16,41,47,.7) 50%,rgba(16,41,47,.62))}
+.about{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(48,54,52,.52) 50%,rgba(16,41,47,.62))}
+.heal{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(54,44,50,.5) 50%,rgba(16,41,47,.62))}
+.loc{background:linear-gradient(to bottom,rgba(16,41,47,.62),rgba(16,41,47,.68) 60%,rgba(16,41,47,.74))}
+footer{background:linear-gradient(to bottom,rgba(16,41,47,.74),rgba(16,41,47,.8))}
 </style>
 </head>
 <body>
 <script>(function(){var d=document.documentElement;d.classList.add('js');var f=new URLSearchParams(location.search).get('fx'),v=null;try{v=localStorage.getItem('mb_fx')}catch(e){}if(f==='0'||f==='1')v=f;if(v!=='0')d.classList.add('fx')})()</script>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht.<br class="dbr"> Gefällt er Ihnen?<br class="dbr"> Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only.<br class="dbr"> Like it?<br class="dbr"> We'll put it online under your own domain.</span><button type="button" class="fxbtn" id="fxBtn" aria-pressed="true"><span lang="de">Effekte: an</span><span lang="en">Effects: on</span></button></div>
+<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht.<br class="dbr"> Gefällt er Ihnen?<br class="dbr"> Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only.<br class="dbr"> Like it?<br class="dbr"> We'll put it online under your own domain.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра.<br class="dbr"> Нравится?<br class="dbr"> Мы разместим его по вашему собственному адресу.</span><button type="button" class="fxbtn" id="fxBtn" aria-pressed="true"><span lang="de">Effekte: an</span><span lang="en">Effects: on</span><span lang="ru">Эффекты: вкл.</span></button></div>
 
 <header class="top" id="top">
   <div class="wrap hbar">
     <a class="logo" href="#start">Marina Beauty</a>
-    <nav class="main" aria-label="Menü" data-a-de="Menü" data-a-en="Menu">
-      <a href="#ergebnisse"><span lang="de">Ergebnisse</span><span lang="en">Results</span></a>
-      <a href="#preise"><span lang="de">Preise</span><span lang="en">Prices</span></a>
-      <a href="#marina"><span lang="de">Über mich</span><span lang="en">About me</span></a>
-      <a href="#standorte"><span lang="de">Standorte</span><span lang="en">Locations</span></a>
+    <nav class="main" aria-label="Menü" data-a-de="Menü" data-a-en="Menu" data-a-ru="Меню">
+      <a href="#ergebnisse"><span lang="de">Ergebnisse</span><span lang="en">Results</span><span lang="ru">Результаты</span></a>
+      <a href="#preise"><span lang="de">Preise</span><span lang="en">Prices</span><span lang="ru">Цены</span></a>
+      <a href="#marina"><span lang="de">Über mich</span><span lang="en">About me</span><span lang="ru">Обо мне</span></a>
+      <a href="#standorte"><span lang="de">Standorte</span><span lang="en">Locations</span><span lang="ru">Студии</span></a>
     </nav>
     <a class="ig" href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener" aria-label="Instagram marina_beauty_ch">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="n"><span lang="de">4,2K</span><span lang="en">4.2K</span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="n"><span lang="de">4,2K</span><span lang="en">4.2K</span><span lang="ru">4,2 тыс.</span></span>
     </a>
-    <div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-    <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin</span><span lang="en">Book</span></a>
+    <div class="langs" role="group" aria-label="Sprache / Language / Язык"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+    <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin</span><span lang="en">Book</span><span lang="ru">Записаться</span></a>
   </div>
 </header>
 
@@ -459,25 +474,25 @@ html.fx .nofx-only{display:none!important}
 <section class="hero">
   <div class="wrap hero__in">
     <div class="hero__txt">
-      <h1><span lang="de">Schon beim Aufwachen schön</span><span lang="en">Wake up beautiful</span></h1>
-      <p class="lead"><span lang="de">Mit Permanent-Make-up, Laminierung und Gesichtsbehandlungen unterstreiche ich Ihre natürliche Schönheit – in meinen drei Studios in Zürich, Schwyz und Lugano.</span><span lang="en">I bring out your natural beauty with permanent make-up, lamination and facial treatments at my three studios across Switzerland.</span></p>
-      <div class="cities" role="group" aria-label="Studio wählen" data-a-de="Studio wählen" data-a-en="Choose a studio">
-        <span class="l"><span lang="de">Mein Studio in Ihrer Nähe:</span><span lang="en">Choose your nearest studio:</span></span>
-        <button type="button" class="city" data-city="zh" aria-pressed="true">Zürich</button>
-        <button type="button" class="city" data-city="sz" aria-pressed="false">Schwyz</button>
-        <button type="button" class="city" data-city="lu" aria-pressed="false">Lugano</button>
+      <h1><span lang="de">Schon beim Aufwachen schön</span><span lang="en">Wake up beautiful</span><span lang="ru">Красивая уже с утра</span></h1>
+      <p class="lead"><span lang="de">Mit Permanent-Make-up, Laminierung und Gesichtsbehandlungen unterstreiche ich Ihre natürliche Schönheit – in meinen drei Studios in Zürich, Schwyz und Lugano.</span><span lang="en">I bring out your natural beauty with permanent make-up, lamination and facial treatments at my three studios across Switzerland.</span><span lang="ru">С помощью перманентного макияжа, ламинирования и ухода за лицом я подчёркиваю вашу естественную красоту — в трёх моих студиях: в Цюрихе, Швице и Лугано.</span></p>
+      <div class="cities" role="group" aria-label="Studio wählen" data-a-de="Studio wählen" data-a-en="Choose a studio" data-a-ru="Выберите студию">
+        <span class="l"><span lang="de">Mein Studio in Ihrer Nähe:</span><span lang="en">Choose your nearest studio:</span><span lang="ru">Студия рядом с вами:</span></span>
+        <button type="button" class="city" data-city="zh" aria-pressed="true"><span lang="de">Zürich</span><span lang="en">Zürich</span><span lang="ru">Цюрих</span></button>
+        <button type="button" class="city" data-city="sz" aria-pressed="false"><span lang="de">Schwyz</span><span lang="en">Schwyz</span><span lang="ru">Швиц</span></button>
+        <button type="button" class="city" data-city="lu" aria-pressed="false"><span lang="de">Lugano</span><span lang="en">Lugano</span><span lang="ru">Лугано</span></button>
       </div>
       <div class="cta">
-        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span class="wa-lab"><span lang="de">Termin in Zürich anfragen</span><span lang="en">Book in Zürich</span></span></a>
-        <a class="btn ghost" href="#preise"><span lang="de">Preise ansehen</span><span lang="en">See prices</span></a>
+        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span class="wa-lab"><span lang="de">Termin in Zürich anfragen</span><span lang="en">Book in Zürich</span><span lang="ru">Записаться в Цюрихе</span></span></a>
+        <a class="btn ghost" href="#preise"><span lang="de">Preise ansehen</span><span lang="en">See prices</span><span lang="ru">Посмотреть цены</span></a>
       </div>
       <a class="offer" href="#preise">
-        <span class="t"><span lang="de">Weihnachtsaktion</span><span lang="en">Christmas offer</span></span>
+        <span class="t"><span lang="de">Weihnachtsaktion</span><span lang="en">Christmas offer</span><span lang="ru">Рождественская акция</span></span>
         <span class="p" style="display:block">CHF 400<s>450</s></span>
-        <span class="d" style="display:block"><span lang="de">Permanent-Make-up in drei Zonen: Brauen, Wimpernkranz und Lippen</span><span lang="en">Permanent make-up in three zones: brows, lash line and lips</span></span>
+        <span class="d" style="display:block"><span lang="de">Permanent-Make-up in drei Zonen: Brauen, Wimpernkranz und Lippen</span><span lang="en">Permanent make-up in three zones: brows, lash line and lips</span><span lang="ru">Перманентный макияж трёх зон: брови, межресничка и губы</span></span>
       </a>
     </div>
-    <figure class="hero__ph"><img src="img/hero-arbeit.webp" alt="Augenbrauen und Lippen, Arbeit von Marina Beauty" data-alt-de="Augenbrauen und Lippen, Arbeit von Marina Beauty" data-alt-en="Brows and lips, work by Marina Beauty" width="784" height="981" fetchpriority="high"><figcaption><span lang="de">Brauen und Lippen aus dem Studio</span><span lang="en">Brows and lips from the studio</span></figcaption></figure>
+    <figure class="hero__ph"><img src="img/hero-arbeit.webp" alt="Augenbrauen und Lippen, Arbeit von Marina Beauty" data-alt-de="Augenbrauen und Lippen, Arbeit von Marina Beauty" data-alt-en="Brows and lips, work by Marina Beauty" data-alt-ru="Брови и губы, работа Marina Beauty" width="784" height="981" fetchpriority="high"><figcaption><span lang="de">Brauen und Lippen aus dem Studio</span><span lang="en">Brows and lips from the studio</span><span lang="ru">Брови и губы — работы студии</span></figcaption></figure>
   </div>
 </section>
 
@@ -485,38 +500,38 @@ html.fx .nofx-only{display:none!important}
   <div class="wrap">
     <div class="ba__head reveal">
       <svg class="brow fx-only" id="brow" viewBox="0 0 300 76" aria-hidden="true"></svg>
-      <h2><span lang="de">Echte Kundinnen, echte Ergebnisse</span><span lang="en">Real clients, real results</span></h2>
+      <h2><span lang="de">Echte Kundinnen, echte Ergebnisse</span><span lang="en">Real clients, real results</span><span lang="ru">Настоящие клиентки, настоящие результаты</span></h2>
     </div>
     <div class="cmpgrid reveal">
       <div class="cmp" id="cmp">
-        <img src="img/brauen-nachher.webp" alt="Augenbrauen nachher, Powder-Technik" data-alt-de="Augenbrauen nachher, Powder-Technik" data-alt-en="Eyebrows after, powder technique" width="900" height="446" loading="lazy">
-        <div class="cmp-b"><img src="img/brauen-vorher.webp" alt="Augenbrauen vorher" data-alt-de="Augenbrauen vorher" data-alt-en="Eyebrows before" width="900" height="446" loading="lazy"></div>
+        <img src="img/brauen-nachher-hd.webp" alt="Augenbrauen nachher, Powder-Technik" data-alt-de="Augenbrauen nachher, Powder-Technik" data-alt-en="Eyebrows after, powder technique" data-alt-ru="Брови после, пудровая техника" width="900" height="446" loading="lazy">
+        <div class="cmp-b"><img src="img/brauen-vorher-hd.webp" alt="Augenbrauen vorher" data-alt-de="Augenbrauen vorher" data-alt-en="Eyebrows before" data-alt-ru="Брови до" width="900" height="446" loading="lazy"></div>
         <div class="cmp-line"></div>
-        <div class="cmp-h" id="cmpH" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Vorher und Nachher vergleichen" data-a-de="Vorher und Nachher vergleichen" data-a-en="Compare before and after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
-        <span class="cmp-l l1"><span lang="de">Vorher</span><span lang="en">Before</span></span>
-        <span class="cmp-l l2"><span lang="de">Nachher</span><span lang="en">After</span></span>
+        <div class="cmp-h" id="cmpH" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Vorher und Nachher vergleichen" data-a-de="Vorher und Nachher vergleichen" data-a-en="Compare before and after" data-a-ru="Сравнение до и после"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <span class="cmp-l l1"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span>
+        <span class="cmp-l l2"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span>
       </div>
       <div class="cmp-side">
-        <h3><span lang="de">Powder Brows</span><span lang="en">Powder brows</span></h3>
-        <p><span lang="de">Dieselbe Kundin vorher und nachher.<br>Schieben Sie den Regler nach links oder rechts.</span><span lang="en">The same client before and after.<br>Drag the slider left or right.</span></p>
-        <div class="meta"><span><b>CHF 200</b><span lang="de">Powder / Ombré</span><span lang="en">powder / ombré</span></span></div>
-        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin anfragen</span><span lang="en">Book now</span></a>
+        <h3><span lang="de">Powder Brows</span><span lang="en">Powder brows</span><span lang="ru">Пудровые брови</span></h3>
+        <p><span lang="de">Dieselbe Kundin vorher und nachher.<br>Schieben Sie den Regler nach links oder rechts.</span><span lang="en">The same client before and after.<br>Drag the slider left or right.</span><span lang="ru">Одна и та же клиентка до и после.<br>Двигайте ползунок влево или вправо.</span></p>
+        <div class="meta"><span><b>CHF 200</b><span lang="de">Powder / Ombré</span><span lang="en">powder / ombré</span><span lang="ru">пудровые / омбре</span></span></div>
+        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin anfragen</span><span lang="en">Book now</span><span lang="ru">Записаться</span></a>
       </div>
     </div>
     <div class="tabrow reveal">
       <div class="tabs" role="tablist">
-        <button class="tab" role="tab" data-ba="brows" aria-selected="true"><span lang="de">Brauen</span><span lang="en">Brows</span></button>
-        <button class="tab" role="tab" data-ba="lips" aria-selected="false"><span lang="de">Lippen</span><span lang="en">Lips</span></button>
-        <button class="tab" role="tab" data-ba="skin" aria-selected="false"><span lang="de">Haut</span><span lang="en">Skin</span></button>
-        <button class="tab" role="tab" data-ba="liner" aria-selected="false"><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span></button>
-        <button class="tab" role="tab" data-ba="lami" aria-selected="false"><span lang="de">Laminierung</span><span lang="en">Lamination</span></button>
+        <button class="tab" role="tab" data-ba="brows" aria-selected="true"><span lang="de">Brauen</span><span lang="en">Brows</span><span lang="ru">Брови</span></button>
+        <button class="tab" role="tab" data-ba="lips" aria-selected="false"><span lang="de">Lippen</span><span lang="en">Lips</span><span lang="ru">Губы</span></button>
+        <button class="tab" role="tab" data-ba="skin" aria-selected="false"><span lang="de">Haut</span><span lang="en">Skin</span><span lang="ru">Кожа</span></button>
+        <button class="tab" role="tab" data-ba="liner" aria-selected="false"><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span><span lang="ru">Межресничка</span></button>
+        <button class="tab" role="tab" data-ba="lami" aria-selected="false"><span lang="de">Laminierung</span><span lang="en">Lamination</span><span lang="ru">Ламинирование</span></button>
       </div>
     </div>
     <div class="stage reveal">
       <div class="txt" id="baTxt"></div>
       <div class="picwrap">
         <div class="pic" id="baPic"></div>
-        <div class="pnav"><button type="button" id="baPrev" aria-label="zurück" data-a-de="zurück" data-a-en="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><span class="count" id="baCount">1 / 3</span><button type="button" id="baNext" aria-label="weiter" data-a-de="weiter" data-a-en="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="pnav"><button type="button" id="baPrev" aria-label="zurück" data-a-de="zurück" data-a-en="Previous" data-a-ru="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><span class="count" id="baCount">1 / 3</span><button type="button" id="baNext" aria-label="weiter" data-a-de="weiter" data-a-en="Next" data-a-ru="Вперёд"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -525,70 +540,70 @@ html.fx .nofx-only{display:none!important}
 <section class="sec lipfx fx-only" id="lippenfarbe">
   <div class="wrap split">
     <div class="txt reveal">
-      <h2><span lang="de">Farbe, die zu Ihnen passt</span><span lang="en">A shade that suits you</span></h2>
-      <p class="lead"><span lang="de">Scrollen Sie weiter, dann bekommen die Lippen Farbe.<br>Tippen Sie auf einen Farbton, um ihn zu sehen.</span><span lang="en">Keep scrolling and the lips take on colour.<br>Tap a shade to see it.</span></p>
-      <div class="drops" role="group" aria-label="Farbton" data-a-de="Farbton" data-a-en="Shade">
-        <button type="button" class="drop" data-shade="rose" aria-pressed="false"><i style="background:oklch(0.69 0.12 12)"></i>Rosé</button>
-        <button type="button" class="drop" data-shade="berry" aria-pressed="false"><i style="background:oklch(0.52 0.14 5)"></i><span lang="de">Beere</span><span lang="en">Berry</span></button>
-        <button type="button" class="drop" data-shade="coral" aria-pressed="false"><i style="background:oklch(0.69 0.14 35)"></i><span lang="de">Koralle</span><span lang="en">Coral</span></button>
-        <button type="button" class="drop" data-shade="nude" aria-pressed="false"><i style="background:oklch(0.74 0.07 45)"></i>Nude</button>
+      <h2><span lang="de">Farbe, die zu Ihnen passt</span><span lang="en">A shade that suits you</span><span lang="ru">Оттенок, который вам идёт</span></h2>
+      <p class="lead"><span lang="de">Scrollen Sie weiter, dann bekommen die Lippen Farbe.<br>Tippen Sie auf einen Farbton, um ihn zu sehen.</span><span lang="en">Keep scrolling and the lips take on colour.<br>Tap a shade to see it.</span><span lang="ru">Прокрутите дальше, и губы наполнятся цветом.<br>Нажмите на оттенок, чтобы его увидеть.</span></p>
+      <div class="drops" role="group" aria-label="Farbton" data-a-de="Farbton" data-a-en="Shade" data-a-ru="Оттенок">
+        <button type="button" class="drop" data-shade="rose" aria-pressed="false"><i style="background:oklch(0.69 0.12 12)"></i><span lang="de">Rosé</span><span lang="en">Rosé</span><span lang="ru">Розовый</span></button>
+        <button type="button" class="drop" data-shade="berry" aria-pressed="false"><i style="background:oklch(0.52 0.14 5)"></i><span lang="de">Beere</span><span lang="en">Berry</span><span lang="ru">Ягодный</span></button>
+        <button type="button" class="drop" data-shade="coral" aria-pressed="false"><i style="background:oklch(0.69 0.14 35)"></i><span lang="de">Koralle</span><span lang="en">Coral</span><span lang="ru">Коралловый</span></button>
+        <button type="button" class="drop" data-shade="nude" aria-pressed="false"><i style="background:oklch(0.74 0.07 45)"></i><span lang="de">Nude</span><span lang="en">Nude</span><span lang="ru">Нюдовый</span></button>
       </div>
-      <p class="visnote"><span lang="de">Visualisierung, der Ton wird in der Beratung bestimmt.</span><span lang="en">Visualisation only; the shade is chosen together in your consultation.</span></p>
-      <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Farbberatung anfragen</span><span lang="en">Book a colour consultation</span></a>
+      <p class="visnote"><span lang="de">Visualisierung, der Ton wird in der Beratung bestimmt.</span><span lang="en">Visualisation only; the shade is chosen together in your consultation.</span><span lang="ru">Это только визуализация.<br>Оттенок мы подберём вместе на консультации.</span></p>
+      <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Farbberatung anfragen</span><span lang="en">Book a colour consultation</span><span lang="ru">Записаться на подбор цвета</span></a>
     </div>
-    <div class="ph lipph reveal"><img src="img/lips/bare.webp" alt="Lippen ohne Pigment, Visualisierung" data-alt-de="Lippen ohne Pigment, Visualisierung" data-alt-en="Lips without pigment, visualisation" width="900" height="1117" loading="lazy"><img id="lipTop" src="img/lips/rose.webp" alt="" width="900" height="1117" loading="lazy"><span class="vis"><span lang="de">Visualisierung</span><span lang="en">Visualisation</span></span></div>
+    <div class="ph lipph reveal"><img src="img/lips/bare.webp" alt="Lippen ohne Pigment, Visualisierung" data-alt-de="Lippen ohne Pigment, Visualisierung" data-alt-en="Lips without pigment, visualisation" data-alt-ru="Губы без пигмента, визуализация" width="900" height="1117" loading="lazy"><img id="lipTop" src="img/lips/rose.webp" alt="" width="900" height="1117" loading="lazy"><span class="vis"><span lang="de">Visualisierung</span><span lang="en">Visualisation</span><span lang="ru">Визуализация</span></span></div>
   </div>
 </section>
 
 <section class="sec prices" id="preise">
   <div class="wrap">
     <div class="shead reveal">
-      <h2><span lang="de">Klare Preise, keine Überraschungen</span><span lang="en">Clear prices, no surprises</span></h2>
+      <h2><span lang="de">Klare Preise, keine Überraschungen</span><span lang="en">Clear prices, no surprises</span><span lang="ru">Понятные цены без сюрпризов</span></h2>
     </div>
     <div class="pgrid reveal">
       <div class="pcol">
       <div class="pcard">
-        <h3><span lang="de">Permanent-Make-up</span><span lang="en">Permanent make-up</span></h3>
-        <p class="sub"><span lang="de">Pigmente von Swiss Color und Perma Blend</span><span lang="en">Pigments by Swiss Color and Perma Blend</span></p>
-        <div class="row"><span><span lang="de">Augenbrauen</span><span lang="en">Eyebrows</span><small>Powder / Ombré</small></span><b>CHF 200</b></div>
-        <div class="row"><span><span lang="de">Lippen</span><span lang="en">Lips</span><small><span lang="de">Aquarell / Full Lips</span><span lang="en">Aquarelle / full lips</span></small></span><b>CHF 200</b></div>
-        <div class="row"><span><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span><small>Eyeliner</small></span><b><span lang="de">ab</span><span lang="en">from</span> CHF 200</b></div>
-        <div class="row"><span><span lang="de">Entfernung (Remover)</span><span lang="en">Removal (remover)</span></span><b><span lang="de">Preis nach Beratung</span><span lang="en">Price after consultation</span></b></div>
-        <div class="row hl"><span><span lang="de">3 Zonen</span><span lang="en">3 zones</span><small><span lang="de">Brauen, Wimpernkranz, Lippen, Weihnachtsaktion</span><span lang="en">Brows, lash line and lips, Christmas offer</span></small></span><b><s>450</s>CHF 400</b></div>
+        <h3><span lang="de">Permanent-Make-up</span><span lang="en">Permanent make-up</span><span lang="ru">Перманентный макияж</span></h3>
+        <p class="sub"><span lang="de">Pigmente von Swiss Color und Perma Blend</span><span lang="en">Pigments by Swiss Color and Perma Blend</span><span lang="ru">Пигменты Swiss Color и Perma Blend</span></p>
+        <div class="row"><span><span lang="de">Augenbrauen</span><span lang="en">Eyebrows</span><span lang="ru">Брови</span><small><span lang="de">Powder / Ombré</span><span lang="en">Powder / Ombré</span><span lang="ru">пудровые / омбре</span></small></span><b>CHF 200</b></div>
+        <div class="row"><span><span lang="de">Lippen</span><span lang="en">Lips</span><span lang="ru">Губы</span><small><span lang="de">Aquarell / Full Lips</span><span lang="en">Aquarelle / full lips</span><span lang="ru">Акварель / сплошное заполнение</span></small></span><b>CHF 200</b></div>
+        <div class="row"><span><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span><span lang="ru">Межресничка</span><small><span lang="de">Eyeliner</span><span lang="en">Eyeliner</span><span lang="ru">подводка</span></small></span><b><span lang="de">ab</span><span lang="en">from</span><span lang="ru">от</span> CHF 200</b></div>
+        <div class="row"><span><span lang="de">Entfernung (Remover)</span><span lang="en">Removal (remover)</span><span lang="ru">Удаление (ремувер)</span></span><b><span lang="de">Preis nach Beratung</span><span lang="en">Price after consultation</span><span lang="ru">Цена после консультации</span></b></div>
+        <div class="row hl"><span><span lang="de">3 Zonen</span><span lang="en">3 zones</span><span lang="ru">3 зоны</span><small><span lang="de">Brauen, Wimpernkranz, Lippen, Weihnachtsaktion</span><span lang="en">Brows, lash line and lips, Christmas offer</span><span lang="ru">Брови, межресничка и губы, рождественская акция</span></small></span><b><s>450</s>CHF 400</b></div>
       </div>
       <div class="pcard">
-        <h3><span lang="de">Wimpern &amp; Brauen</span><span lang="en">Lashes &amp; brows</span></h3>
-        <p class="sub"><span lang="de">Laminierung und Styling</span><span lang="en">Lamination and styling</span></p>
-        <div class="row"><span><span lang="de">Wimpernlaminierung</span><span lang="en">Lash lamination</span></span><b>CHF 100</b></div>
-        <div class="row"><span><span lang="de">Augenbrauenlaminierung</span><span lang="en">Brow lamination</span></span><b>CHF 80</b></div>
-        <div class="row"><span><span lang="de">Augenbrauen-Styling</span><span lang="en">Brow styling</span></span><b>CHF 50</b></div>
-        <p class="note"><span lang="de">Die Wimpernlaminierung hält im Schnitt <b>6–8 Wochen</b>, je nach Wachstumszyklus Ihrer Wimpern.</span><span lang="en">Lash lamination lasts <b>6–8 weeks</b> on average, depending on your lashes' growth cycle.</span></p>
+        <h3><span lang="de">Wimpern &amp; Brauen</span><span lang="en">Lashes &amp; brows</span><span lang="ru">Ресницы и брови</span></h3>
+        <p class="sub"><span lang="de">Laminierung und Styling</span><span lang="en">Lamination and styling</span><span lang="ru">Ламинирование и оформление</span></p>
+        <div class="row"><span><span lang="de">Wimpernlaminierung</span><span lang="en">Lash lamination</span><span lang="ru">Ламинирование ресниц</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">Augenbrauenlaminierung</span><span lang="en">Brow lamination</span><span lang="ru">Ламинирование бровей</span></span><b>CHF 80</b></div>
+        <div class="row"><span><span lang="de">Augenbrauen-Styling</span><span lang="en">Brow styling</span><span lang="ru">Оформление бровей</span></span><b>CHF 50</b></div>
+        <p class="note"><span lang="de">Die Wimpernlaminierung hält im Schnitt <b>6–8 Wochen</b>, je nach Wachstumszyklus Ihrer Wimpern.</span><span lang="en">Lash lamination lasts <b>6–8 weeks</b> on average, depending on your lashes' growth cycle.</span><span lang="ru">Ламинирование ресниц держится в среднем <b>6–8 недель</b>, в зависимости от цикла роста ресниц.</span></p>
       </div>
       </div>
       <div class="pcard">
-        <h3><span lang="de">Gesicht</span><span lang="en">Face</span></h3>
-        <p class="sub"><span lang="de">Reinigung, Peelings, Microneedling</span><span lang="en">Cleansing, peels, microneedling</span></p>
-        <div class="row"><span><span lang="de">Tiefenreinigung</span><span lang="en">Deep cleansing</span></span><b>CHF 120</b></div>
-        <div class="row"><span><span lang="de">Chemisches Peeling</span><span lang="en">Chemical peel</span></span><b>CHF 100</b></div>
-        <div class="row"><span><span lang="de">PRX-Peeling</span><span lang="en">PRX peel</span></span><b>CHF 100</b></div>
-        <div class="row"><span><span lang="de">Peeling + Reinigung + Maske</span><span lang="en">Peel + cleansing + mask</span></span><b>CHF 140</b></div>
-        <div class="row"><span><span lang="de">Microneedling + Peeling</span><span lang="en">Microneedling + peel</span></span><b>CHF 160</b></div>
-        <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
-        <div class="row hl"><span><span lang="de">Winter-Glow</span><span lang="en">Winter Glow</span><small><span lang="de">Reinigung, BioRePeel, Maske, Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask, winter offer</span></small></span><b>CHF 110</b></div>
-        <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span></p>
-        <div class="also"><p><span lang="de"><b>Ausserdem:</b> Sugaring, Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause.<br>Die Preise nenne ich Ihnen gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, brow and lash tinting, carboxytherapy and professional KART home care.<br>Message me on WhatsApp for a price.</span></p>
-          <a class="btn ghost wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Ask for a price</span></a></div>
+        <h3><span lang="de">Gesicht</span><span lang="en">Face</span><span lang="ru">Лицо</span></h3>
+        <p class="sub"><span lang="de">Reinigung, Peelings, Microneedling</span><span lang="en">Cleansing, peels, microneedling</span><span lang="ru">Чистка, пилинги, микронидлинг</span></p>
+        <div class="row"><span><span lang="de">Tiefenreinigung</span><span lang="en">Deep cleansing</span><span lang="ru">Глубокая чистка</span></span><b>CHF 120</b></div>
+        <div class="row"><span><span lang="de">Chemisches Peeling</span><span lang="en">Chemical peel</span><span lang="ru">Химический пилинг</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">PRX-Peeling</span><span lang="en">PRX peel</span><span lang="ru">PRX-пилинг</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">Peeling + Reinigung + Maske</span><span lang="en">Peel + cleansing + mask</span><span lang="ru">Пилинг + чистка + маска</span></span><b>CHF 140</b></div>
+        <div class="row"><span><span lang="de">Microneedling + Peeling</span><span lang="en">Microneedling + peel</span><span lang="ru">Микронидлинг + пилинг</span></span><b>CHF 160</b></div>
+        <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span><span lang="ru">Микронидлинг + экзосомы</span></span><b>CHF 180</b></div>
+        <div class="row hl"><span><span lang="de">Winter-Glow</span><span lang="en">Winter Glow</span><span lang="ru">Winter Glow</span><small><span lang="de">Reinigung, BioRePeel, Maske, Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask, winter offer</span><span lang="ru">Чистка, BioRePeel, маска, зимнее предложение</span></small></span><b>CHF 110</b></div>
+        <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span><span lang="ru">Пилинги по типу кожи: <b>PRX-T33</b> для омоложения без периода восстановления, <b>BioRePeel</b> для ровного тона, <b>Azelaic 22</b> для проблемной кожи.</span></p>
+        <div class="also"><p><span lang="de"><b>Ausserdem:</b> Sugaring, Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause.<br>Die Preise nenne ich Ihnen gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, brow and lash tinting, carboxytherapy and professional KART home care.<br>Message me on WhatsApp for a price.</span><span lang="ru"><b>Также:</b> шугаринг, окрашивание бровей и ресниц, карбокситерапия и профессиональный домашний уход KART.<br>Цены подскажу в WhatsApp.</span></p>
+          <a class="btn ghost wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Ask for a price</span><span lang="ru">Узнать цену</span></a></div>
       </div>
     </div>
 
     <div class="wax reveal">
       <div class="pcard">
-        <h3><span lang="de">Ihr Waxing, selbst zusammengestellt</span><span lang="en">Build your own waxing package</span></h3>
-        <p class="sub" style="margin-bottom:0"><span lang="de">Tippen Sie die Zonen an.<br>Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the areas you want.<br>Combo prices are applied automatically.</span></p>
+        <h3><span lang="de">Ihr Waxing, selbst zusammengestellt</span><span lang="en">Build your own waxing package</span><span lang="ru">Ваксинг: соберите свой комплект</span></h3>
+        <p class="sub" style="margin-bottom:0"><span lang="de">Tippen Sie die Zonen an.<br>Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the areas you want.<br>Combo prices are applied automatically.</span><span lang="ru">Отметьте нужные зоны.<br>Цена комплекта считается автоматически.</span></p>
         <div class="chips" id="wax"></div>
       </div>
       <div class="pcard sum" aria-live="polite">
-        <div class="lab"><span lang="de">Ihr Preis</span><span lang="en">Your price</span></div>
+        <div class="lab"><span lang="de">Ihr Preis</span><span lang="en">Your price</span><span lang="ru">Ваша цена</span></div>
         <div class="total" id="waxTotal">CHF 90</div>
         <div class="was" id="waxWas"></div>
         <div class="save" id="waxSave"></div>
@@ -603,30 +618,30 @@ html.fx .nofx-only{display:none!important}
   <div class="wrap split">
     <div class="ph reveal"><img src="img/marina.webp" alt="Marina" width="900" height="743" loading="lazy"></div>
     <div class="txt reveal">
-      <h2><span lang="de">Mit viel Liebe zum Detail</span><span lang="en">Love in every detail</span></h2>
-      <blockquote><span lang="de">„Mir ist es wichtig, dass sich jede Frau schön, gepflegt und selbstbewusst fühlt.“</span><span lang="en">“I want every woman to feel beautiful, cared for and confident.”</span></blockquote>
-      <p class="lead"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen.<br>So entsteht ein harmonischer Look, der lange hält.</span><span lang="en">We choose the shape and colour together to suit your features, for a balanced, natural look that lasts.</span></p>
+      <h2><span lang="de">Mit viel Liebe zum Detail</span><span lang="en">Love in every detail</span><span lang="ru">С любовью к каждой детали</span></h2>
+      <blockquote><span lang="de">„Mir ist es wichtig, dass sich jede Frau schön, gepflegt und selbstbewusst fühlt.“</span><span lang="en">“I want every woman to feel beautiful, cared for and confident.”</span><span lang="ru">«Для меня важно, чтобы каждая женщина чувствовала себя красивой, ухоженной и уверенной.»</span></blockquote>
+      <p class="lead"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen.<br>So entsteht ein harmonischer Look, der lange hält.</span><span lang="en">We choose the shape and colour together to suit your features, for a balanced, natural look that lasts.</span><span lang="ru">Форму и цвет мы выбираем вместе, под черты вашего лица.<br>Так получается гармоничный образ, который держится долго.</span></p>
       <div class="ticks">
-        <div><b><span lang="de">Hochwertige Pigmente</span><span lang="en">High-quality pigments</span></b><span lang="de">Swiss Color und Perma Blend – für ein sicheres und lang anhaltendes Ergebnis.</span><span lang="en">Swiss Color and Perma Blend, for a safe and long-lasting result.</span></div>
-        <div><b><span lang="de">Farbe nach Mass</span><span lang="en">Colour matched to you</span></b><span lang="de">Abgestimmt auf Ihre Wünsche und Ihre natürliche Lippenfarbe.</span><span lang="en">Matched to your preferences and your natural lip colour.</span></div>
-        <div><b><span lang="de">Pflege für zu Hause</span><span lang="en">Home care</span></b><span lang="de">Professionelle KART-Kosmetik, ausgewählt für Ihren Hauttyp.</span><span lang="en">Professional KART cosmetics, chosen for your skin type.</span></div>
-        <div><b><span lang="de">Termin per WhatsApp</span><span lang="en">Book on WhatsApp</span></b><span lang="de">Schreiben Sie mir kurz – ich melde mich mit einem passenden Terminvorschlag.</span><span lang="en">Send a short message and I'll reply with a time that suits you.</span></div>
+        <div><b><span lang="de">Hochwertige Pigmente</span><span lang="en">High-quality pigments</span><span lang="ru">Качественные пигменты</span></b><span lang="de">Swiss Color und Perma Blend – für ein sicheres und lang anhaltendes Ergebnis.</span><span lang="en">Swiss Color and Perma Blend, for a safe and long-lasting result.</span><span lang="ru">Swiss Color и Perma Blend — для безопасного и стойкого результата.</span></div>
+        <div><b><span lang="de">Farbe nach Mass</span><span lang="en">Colour matched to you</span><span lang="ru">Цвет под вас</span></b><span lang="de">Abgestimmt auf Ihre Wünsche und Ihre natürliche Lippenfarbe.</span><span lang="en">Matched to your preferences and your natural lip colour.</span><span lang="ru">Подбирается по вашим пожеланиям и естественному цвету губ.</span></div>
+        <div><b><span lang="de">Pflege für zu Hause</span><span lang="en">Home care</span><span lang="ru">Уход дома</span></b><span lang="de">Professionelle KART-Kosmetik, ausgewählt für Ihren Hauttyp.</span><span lang="en">Professional KART cosmetics, chosen for your skin type.</span><span lang="ru">Профессиональная косметика KART, подобранная под ваш тип кожи.</span></div>
+        <div><b><span lang="de">Termin per WhatsApp</span><span lang="en">Book on WhatsApp</span><span lang="ru">Запись через WhatsApp</span></b><span lang="de">Schreiben Sie mir kurz – ich melde mich mit einem passenden Terminvorschlag.</span><span lang="en">Send a short message and I'll reply with a time that suits you.</span><span lang="ru">Напишите мне коротко, и я предложу удобное время.</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="rev" aria-label="Bewertungen" data-a-de="Bewertungen" data-a-en="Reviews">
+<section class="rev" aria-label="Bewertungen" data-a-de="Bewertungen" data-a-en="Reviews" data-a-ru="Отзывы">
   <img class="rev__bg" src="img/scene-fenster.webp" alt="" width="1920" height="1072" loading="lazy" style="object-position:30% 50%">
   <div class="wrap">
     <div class="box reveal">
       <div>
-        <h2 style="font-size:clamp(30px,3.4vw,44px);margin-bottom:var(--space-l)"><span lang="de">Was Kundinnen mir schreiben</span><span lang="en">What my clients say</span></h2>
+        <h2 style="font-size:clamp(30px,3.4vw,44px);margin-bottom:var(--space-l)"><span lang="de">Was Kundinnen mir schreiben</span><span lang="en">What my clients say</span><span lang="ru">Что пишут мои клиентки</span></h2>
         <q id="revQ"></q>
         <div class="who" id="revWho"></div>
-        <div class="orig" lang="en">Translated from German.</div>
+        <div class="orig" lang="en">Translated from German.</div><div class="orig" lang="ru">Перевод с немецкого.</div>
       </div>
-      <div class="ctrl"><button type="button" id="revPrev" aria-label="zurück" data-a-de="zurück" data-a-en="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><span id="revCount">1 / 3</span><button type="button" id="revNext" aria-label="weiter" data-a-de="weiter" data-a-en="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="ctrl"><button type="button" id="revPrev" aria-label="zurück" data-a-de="zurück" data-a-en="Previous" data-a-ru="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><span id="revCount">1 / 3</span><button type="button" id="revNext" aria-label="weiter" data-a-de="weiter" data-a-en="Next" data-a-ru="Вперёд"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -634,37 +649,37 @@ html.fx .nofx-only{display:none!important}
 <section class="sec heal">
   <div class="wrap split">
     <div class="txt reveal">
-      <h2><span lang="de">Keine Sorge, wenn die Farbe anfangs kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span></h2>
-      <p class="lead" style="margin-top:var(--space-m)"><span lang="de">Direkt nach der Behandlung wirkt die Farbe der Lippen intensiver.<br>Während der Heilung wird sie sanfter und ganz natürlich.<br>Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the lip colour looks more intense.<br>As it heals, it softens and looks completely natural.<br>Move the slider:</span></p>
+      <h2><span lang="de">Keine Sorge, wenn die Farbe anfangs kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span><span lang="ru">Не волнуйтесь, если сначала цвет яркий</span></h2>
+      <p class="lead" style="margin-top:var(--space-m)"><span lang="de">Direkt nach der Behandlung wirkt die Farbe der Lippen intensiver.<br>Während der Heilung wird sie sanfter und ganz natürlich.<br>Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the lip colour looks more intense.<br>As it heals, it softens and looks completely natural.<br>Move the slider:</span><span lang="ru">Сразу после процедуры цвет губ выглядит ярче.<br>Во время заживления он становится мягче и совсем естественным.<br>Подвигайте ползунок:</span></p>
       <div class="slider">
-        <input type="range" min="0" max="2" step="1" value="0" id="heal" aria-label="Heilung" data-a-de="Heilung" data-a-en="Healing">
-        <div class="marks"><span><span lang="de">Direkt danach</span><span lang="en">Right after</span></span><span><span lang="de">Heilung</span><span lang="en">Healing</span></span><span><span lang="de">Abgeheilt</span><span lang="en">Healed</span></span></div>
+        <input type="range" min="0" max="2" step="1" value="0" id="heal" aria-label="Heilung" data-a-de="Heilung" data-a-en="Healing" data-a-ru="Заживление">
+        <div class="marks"><span><span lang="de">Direkt danach</span><span lang="en">Right after</span><span lang="ru">Сразу после</span></span><span><span lang="de">Heilung</span><span lang="en">Healing</span><span lang="ru">Заживление</span></span><span><span lang="de">Abgeheilt</span><span lang="en">Healed</span><span lang="ru">Зажило</span></span></div>
       </div>
       <div class="stagebox" id="healBox"></div>
     </div>
-    <div class="ph reveal"><img class="hs fx-only" src="img/lips/fresh.webp" alt="" width="900" height="1117" loading="lazy"><img class="hs fx-only" src="img/lips/healing.webp" alt="" width="900" height="1117" loading="lazy"><img class="hs fx-only" src="img/lips/rose.webp" alt="" width="900" height="1117" loading="lazy"><span class="vis fx-only"><span lang="de">Visualisierung</span><span lang="en">Visualisation</span></span><img class="nofx-only" id="healImg" src="img/lippen-ergebnis.webp" alt="Lippen nach Permanent-Make-up" data-alt-de="Lippen nach Permanent-Make-up" data-alt-en="Lips after permanent make-up" width="900" height="1126" loading="lazy"></div>
+    <div class="ph reveal"><img class="hs fx-only" src="img/lips/fresh.webp" alt="" width="900" height="1117" loading="lazy"><img class="hs fx-only" src="img/lips/healing.webp" alt="" width="900" height="1117" loading="lazy"><img class="hs fx-only" src="img/lips/rose.webp" alt="" width="900" height="1117" loading="lazy"><span class="vis fx-only"><span lang="de">Visualisierung</span><span lang="en">Visualisation</span><span lang="ru">Визуализация</span></span><img class="nofx-only" id="healImg" src="img/lippen-ergebnis.webp" alt="Lippen nach Permanent-Make-up" data-alt-de="Lippen nach Permanent-Make-up" data-alt-en="Lips after permanent make-up" data-alt-ru="Губы после перманентного макияжа" width="900" height="1126" loading="lazy"></div>
   </div>
 </section>
 
 <section class="sec loc" id="standorte">
   <div class="wrap">
     <div class="shead reveal">
-      <h2><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span></h2>
-      <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp.<br>Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp.<br>Choose the studio closest to you.</span></p>
+      <h2><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span><span lang="ru">Цюрих, Швиц или Лугано</span></h2>
+      <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp.<br>Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp.<br>Choose the studio closest to you.</span><span lang="ru">Три студии, один номер для записи: WhatsApp.<br>Выберите студию поближе к вам.</span></p>
     </div>
     <div class="lcards reveal">
-      <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><img src="img/ort-zuerich.webp" alt="Zürich" width="900" height="1200" loading="lazy"><h3>Zürich</h3><p class="ad">Allmendstrasse 90, 8041 Zürich</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
-      <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><img src="img/ort-schwyz.webp" alt="Schwyz" width="900" height="1200" loading="lazy"><h3>Schwyz</h3><p class="ad">Herrengasse 16, 6430 Schwyz</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
-      <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><img src="img/ort-lugano.webp" alt="Lugano" width="900" height="1200" loading="lazy"><h3>Lugano (Savosa)</h3><p class="ad">Via Sole 11, 6942 Savosa</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><img src="img/ort-zuerich.webp" alt="Zürich" width="900" height="1200" loading="lazy"><h3><span lang="de">Zürich</span><span lang="en">Zürich</span><span lang="ru">Цюрих</span></h3><p class="ad">Allmendstrasse 90, 8041 Zürich</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><img src="img/ort-schwyz.webp" alt="Schwyz" width="900" height="1200" loading="lazy"><h3><span lang="de">Schwyz</span><span lang="en">Schwyz</span><span lang="ru">Швиц</span></h3><p class="ad">Herrengasse 16, 6430 Schwyz</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><img src="img/ort-lugano.webp" alt="Lugano" width="900" height="1200" loading="lazy"><h3><span lang="de">Lugano (Savosa)</span><span lang="en">Lugano (Savosa)</span><span lang="ru">Лугано (Савоза)</span></h3><p class="ad">Via Sole 11, 6942 Savosa</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
     </div>
     <div class="mapgrid reveal">
-      <div class="mapwrap"><div id="map" aria-label="Karte" data-a-de="Karte" data-a-en="Map"></div><a class="gmap" id="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">In Google Maps öffnen</span><span lang="en">Open in Google Maps</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      <figure class="studio"><img src="img/studio.webp" alt="Behandlungsraum von Marina Beauty" data-alt-de="Behandlungsraum von Marina Beauty" data-alt-en="Treatment room at Marina Beauty" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span></figcaption></figure>
+      <div class="mapwrap"><div id="map" aria-label="Karte" data-a-de="Karte" data-a-en="Map" data-a-ru="Карта"></div><a class="gmap" id="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">In Google Maps öffnen</span><span lang="en">Open in Google Maps</span><span lang="ru">Открыть в Google Maps</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <figure class="studio"><img src="img/studio.webp" alt="Behandlungsraum von Marina Beauty" data-alt-de="Behandlungsraum von Marina Beauty" data-alt-en="Treatment room at Marina Beauty" data-alt-ru="Кабинет Marina Beauty" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span><span lang="ru">Студия изнутри</span></figcaption></figure>
     </div>
     <div class="book reveal">
-      <p><b><span lang="de">Termine nach Vereinbarung</span><span lang="en">By appointment only</span></b><span lang="de">Schreiben oder rufen Sie an: <span class="nw">+41 76 540 70 37</span></span><span lang="en">Message or call: <span class="nw">+41 76 540 70 37</span></span></p>
+      <p><b><span lang="de">Termine nach Vereinbarung</span><span lang="en">By appointment only</span><span lang="ru">Только по записи</span></b><span lang="de">Schreiben oder rufen Sie an: <span class="nw">+41 76 540 70 37</span></span><span lang="en">Message or call: <span class="nw">+41 76 540 70 37</span></span><span lang="ru">Напишите или позвоните: <span class="nw">+41 76 540 70 37</span></span></p>
       <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn ghost" href="tel:+41765407037"><span lang="de">Anrufen</span><span lang="en">Call</span></a>
+      <a class="btn ghost" href="tel:+41765407037"><span lang="de">Anrufen</span><span lang="en">Call</span><span lang="ru">Позвонить</span></a>
     </div>
   </div>
 </section>
@@ -679,7 +694,7 @@ html.fx .nofx-only{display:none!important}
       <a href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/p/Beauty-by-Maryna-CH-61565594343445/" target="_blank" rel="noopener">Facebook</a>
     </div>
-    <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a>. <span lang="de">Karte</span><span lang="en">Map</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span><span lang="ru">Черновик сайта от</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a>. <span lang="de">Karte</span><span lang="en">Map</span><span lang="ru">Карта</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
   </div>
 </footer>
 
@@ -688,18 +703,19 @@ html.fx .nofx-only{display:none!important}
 (function(){
 var root=document.documentElement;
 function L_(){return root.dataset.l}
-function setLang(l){root.dataset.l=l;root.lang=l;document.title=l==='de'?'Marina Beauty – Permanent-Make-up in Zürich, Schwyz und Lugano':'Marina Beauty – Permanent Make-up in Zürich, Schwyz and Lugano';var md=document.querySelector('meta[name=description]');if(md)md.content=l==='de'?'Permanent-Make-up, Laminierung und Gesichtsbehandlungen bei Marina in Zürich, Schwyz und Lugano.':'Permanent make-up, lamination and facial treatments with Marina in Zürich, Schwyz and Lugano.';document.querySelectorAll('[data-a-'+l+']').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-a-'+l))});document.querySelectorAll('[data-alt-'+l+']').forEach(function(e){e.alt=e.getAttribute('data-alt-'+l)});document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('mb_lang',l)}catch(e){}renderBA();renderRev();renderHeal();renderWax();updateWa();if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
+function T3(de,en,ru){var l=L_();return l==='ru'?ru:(l==='en'?en:de)}
+function setLang(l){root.dataset.l=l;root.lang=l;document.title=T3('Marina Beauty – Permanent-Make-up in Zürich, Schwyz und Lugano','Marina Beauty – Permanent Make-up in Zürich, Schwyz and Lugano','Marina Beauty – перманентный макияж в Цюрихе, Швице и Лугано');var md=document.querySelector('meta[name=description]');if(md)md.content=T3('Permanent-Make-up, Laminierung und Gesichtsbehandlungen bei Marina in Zürich, Schwyz und Lugano.','Permanent make-up, lamination and facial treatments with Marina in Zürich, Schwyz and Lugano.','Перманентный макияж, ламинирование и уход за лицом у Марины в Цюрихе, Швице и Лугано.');document.querySelectorAll('[data-a-'+l+']').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-a-'+l))});document.querySelectorAll('[data-alt-'+l+']').forEach(function(e){e.alt=e.getAttribute('data-alt-'+l)});document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('mb_lang',l)}catch(e){}renderBA();renderRev();renderHeal();renderWax();updateWa();if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
 var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('mb_lang')}catch(e){}
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 
 function gmUrl(k){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CITY[k].q)}
 function gmOpen(k){window.open(gmUrl(k),'_blank','noopener')}
-var CITY={zh:{de:'Zürich',en:'Zürich',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90',q:'Allmendstrasse 90, 8041 Zürich'},sz:{de:'Schwyz',en:'Schwyz',ll:[47.0221349,8.6522027],sub:'Herrengasse 16',q:'Herrengasse 16, 6430 Schwyz'},lu:{de:'Lugano',en:'Lugano',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa',q:'Via Sole 11, 6942 Savosa'}};
+var CITY={zh:{de:'Zürich',en:'Zürich',ru:'Цюрих',ruIn:'Цюрихе',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90',q:'Allmendstrasse 90, 8041 Zürich'},sz:{de:'Schwyz',en:'Schwyz',ru:'Швиц',ruIn:'Швице',ll:[47.0221349,8.6522027],sub:'Herrengasse 16',q:'Herrengasse 16, 6430 Schwyz'},lu:{de:'Lugano',en:'Lugano',ru:'Лугано',ruIn:'Лугано',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa',q:'Via Sole 11, 6942 Savosa'}};
 var city='zh';try{var c=localStorage.getItem('mb_city');if(CITY[c])city=c}catch(e){}
 function updateWa(){var l=L_(),n=CITY[city][l];
-  var msg=l==='de'?'Hallo Marina, ich möchte gerne einen Termin in '+n+' vereinbaren.':'Hello Marina, I would like to book an appointment in '+n+'.';
+  var ni=CITY[city].ruIn;var msg=T3('Hallo Marina, ich möchte gerne einen Termin in '+n+' vereinbaren.','Hello Marina, I would like to book an appointment in '+n+'.','Здравствуйте, Марина! Хочу записаться в '+ni+'.');
   document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/41765407037?text='+encodeURIComponent(msg)});
-  document.querySelectorAll('.wa-lab').forEach(function(s){s.textContent=l==='de'?'Termin in '+n+' anfragen':'Book in '+n});
+  document.querySelectorAll('.wa-lab').forEach(function(s){s.textContent=T3('Termin in '+n+' anfragen','Book in '+n,'Записаться в '+ni)});
 }
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setCity(c,fly){city=c;try{localStorage.setItem('mb_city',c)}catch(e){}
@@ -711,26 +727,31 @@ document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('clic
 var BA={
  lips:{imgs:[['lippen-1'],['lippen-2']],
   de:{st:["Beratung: Farbton passend zu Ihren Wünschen und Ihrer Lippenfarbe","Behandlung mit Pigmenten von Swiss Color oder Perma Blend","Heilung: Die Farbe wird sanfter und wirkt natürlich"],h:'Lippen',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['CHF 400','3 Zonen statt CHF 450']]},
-  en:{st:["Consultation: a shade chosen to match your preferences and natural lip colour","Treatment with Swiss Color or Perma Blend pigments","Healing: the colour softens and looks natural"],h:'Lips',p:'Aquarelle or full lips: the shade is always chosen just for you, to match your preferences and your natural lip colour.',m:[['CHF 200','per zone'],['CHF 400','3 zones instead of CHF 450']]}},
- brows:{imgs:[['brauen']],
+  en:{st:["Consultation: a shade chosen to match your preferences and natural lip colour","Treatment with Swiss Color or Perma Blend pigments","Healing: the colour softens and looks natural"],h:'Lips',p:'Aquarelle or full lips: the shade is always chosen just for you, to match your preferences and your natural lip colour.',m:[['CHF 200','per zone'],['CHF 400','3 zones instead of CHF 450']]},
+  ru:{st:["Консультация: оттенок под ваши пожелания и естественный цвет губ","Работа пигментами Swiss Color или Perma Blend","Заживление: цвет становится мягче и выглядит естественно"],h:'Губы',p:'Акварель или сплошное заполнение: оттенок всегда подбирается индивидуально, под ваши пожелания и естественный цвет губ.',m:[['CHF 200','за зону'],['CHF 400','3 зоны вместо CHF 450']]}},
+ brows:{imgs:[['brauen-hd']],
   de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an","Technik: Powder oder Ombré, weich schattiert","Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an.<br>Kein Nachzeichnen am Morgen – die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
-  en:{st:["Shape: I design the brows to suit your face","Technique: powder or ombré, softly shaded","Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to suit your face.<br>No more pencilling them in every morning – they\'re simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
+  en:{st:["Shape: I design the brows to suit your face","Technique: powder or ombré, softly shaded","Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to suit your face.<br>No more pencilling them in every morning – they\'re simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]},
+  ru:{st:["Форма: подбираю брови под ваше лицо","Техника: пудровое или омбре, мягкая растушёвка","Результат: утром всё готово, без карандаша"],h:'Брови',p:'Пудровое напыление или омбре: я подбираю форму под ваше лицо.<br>Не нужно рисовать брови по утрам — они просто есть.',m:[['CHF 200','пудровые / омбре'],['CHF 80','ламинирование']]}},
  skin:{imgs:[['haut-1'],['haut-2'],['haut-3'],'ba-haut-4'],
   de:{st:["Reinigung bereitet die Haut optimal vor","Peeling oder Microneedling erneuert das Hautbild","Eine Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
-  en:{st:["Cleansing prepares the skin","A peel or microneedling renews the skin","A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}},
+  en:{st:["Cleansing prepares the skin","A peel or microneedling renews the skin","A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]},
+  ru:{st:["Чистка подготавливает кожу","Пилинг или микронидлинг обновляет кожу","Маска увлажняет и успокаивает"],h:'Кожа',p:'Высыпания, расширенные поры, тусклый цвет лица: чистка, пилинги и микронидлинг делают кожу заметно ровнее и свежее.',m:[['CHF 120','глубокая чистка'],['CHF 160','микронидлинг + пилинг']]}},
  liner:{imgs:[['lidstrich'],'ba-lidstrich-2','ba-lidstrich-3'],
   de:{st:["Feiner Strich direkt im Wimpernkranz","Wimpern wirken dichter, der Blick offener","Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick – ganz ohne verschmierten Kajal.',m:[['ab CHF 200','Wimpernkranz'],['CHF 100','Wimpernlaminierung']]},
-  en:{st:["A fine line drawn right along the lash line","Lashes look fuller, eyes look more open","No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes – and no more smudged mascara.',m:[['from CHF 200','lash line'],['CHF 100','lash lamination']]}},
+  en:{st:["A fine line drawn right along the lash line","Lashes look fuller, eyes look more open","No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes – and no more smudged mascara.',m:[['from CHF 200','lash line'],['CHF 100','lash lamination']]},
+  ru:{st:["Тонкая линия прямо между ресницами","Ресницы выглядят гуще, взгляд открытее","Больше никакой размазанной подводки"],h:'Межресничка',p:'Тонкая линия между ресницами делает их визуально гуще и открывает взгляд — без размазанного карандаша.',m:[['от CHF 200','межресничка'],['CHF 100','ламинирование ресниц']]}},
  lami:{imgs:['lami-wimpern-1','lami-wimpern-2'],
   de:{st:["Die Härchen werden sanft vorbereitet","Lifting und Fixierung in der gewünschten Form","Die Laminierung hält im Schnitt 6–8 Wochen"],h:'Laminierung',p:'Ihre eigenen Wimpern und Brauen werden in Form gebracht und wirken länger, dichter und gepflegt.',m:[['CHF 100','Wimpern'],['CHF 80','Brauen']]},
-  en:{st:["The hairs are gently prepared","Lifted and set in the shape you want","Lamination lasts 6–8 weeks on average"],h:'Lamination',p:'Your own lashes and brows are shaped so they look longer, fuller and well groomed.',m:[['CHF 100','lashes'],['CHF 80','brows']]}}
+  en:{st:["The hairs are gently prepared","Lifted and set in the shape you want","Lamination lasts 6–8 weeks on average"],h:'Lamination',p:'Your own lashes and brows are shaped so they look longer, fuller and well groomed.',m:[['CHF 100','lashes'],['CHF 80','brows']]},
+  ru:{st:["Волоски бережно подготавливаются","Подъём и фиксация в нужной форме","Ламинирование держится в среднем 6–8 недель"],h:'Ламинирование',p:'Ваши собственные ресницы и брови получают красивую форму и выглядят длиннее, гуще и ухоженнее.',m:[['CHF 100','ресницы'],['CHF 80','брови']]}}
 };
 var baK='brows',baI=0,bpic=document.getElementById('baPic');
 function renderBA(){var d=BA[baK],t=d[L_()];
-  document.getElementById('baTxt').innerHTML='<div><h3>'+t.h+'</h3><p>'+t.p+'</p></div><ul class="steps">'+t.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+(L_()==='de'?'Beratung anfragen':'Book a consultation')+'</a></div>';
-  var it=d.imgs[baI],de=L_()==='de';
-  if(typeof it==='string'){bpic.className='pic';bpic.innerHTML='<figure><img src="img/'+it+'.webp" alt="'+t.h+(de?', Ergebnis':', result')+'"></figure>'}
-  else{bpic.className='pic pair';bpic.innerHTML='<figure><img src="img/pair/'+it[0]+'-v.webp" alt="'+t.h+(de?' vorher':' before')+'" width="480" height="600"><span class="pl">'+(de?'Vorher':'Before')+'</span></figure><figure><img src="img/pair/'+it[0]+'-n.webp" alt="'+t.h+(de?' nachher':' after')+'" width="480" height="600"><span class="pl">'+(de?'Nachher':'After')+'</span></figure>'}
+  document.getElementById('baTxt').innerHTML='<div><h3>'+t.h+'</h3><p>'+t.p+'</p></div><ul class="steps">'+t.st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+T3('Beratung anfragen','Book a consultation','Записаться на консультацию')+'</a></div>';
+  var it=d.imgs[baI];
+  if(typeof it==='string'){bpic.className='pic';bpic.innerHTML='<figure><img src="img/'+it+'.webp" alt="'+t.h+T3(', Ergebnis',', result',', результат')+'"></figure>'}
+  else{bpic.className='pic pair';bpic.innerHTML='<figure><img src="img/pair/'+it[0]+'-v.webp" alt="'+t.h+T3(' vorher',' before',' до')+'" width="480" height="600"><span class="pl">'+T3('Vorher','Before','До')+'</span></figure><figure><img src="img/pair/'+it[0]+'-n.webp" alt="'+t.h+T3(' nachher',' after',' после')+'" width="480" height="600"><span class="pl">'+T3('Nachher','After','После')+'</span></figure>'}
   document.getElementById('baCount').textContent=(baI+1)+' / '+d.imgs.length;
   document.getElementById('baPrev').disabled=baI===0;document.getElementById('baNext').disabled=baI===d.imgs.length-1;
   document.querySelector('.pnav').style.display=d.imgs.length>1?'flex':'none';
@@ -741,37 +762,38 @@ document.getElementById('baPrev').onclick=function(){if(baI>0){baI--;renderBA()}
 document.getElementById('baNext').onclick=function(){if(baI<BA[baK].imgs.length-1){baI++;renderBA()}};
 Object.keys(BA).forEach(function(k){BA[k].imgs.forEach(function(s){if(typeof s==='string'){new Image().src='img/'+s+'.webp'}else{new Image().src='img/pair/'+s[0]+'-v.webp';new Image().src='img/pair/'+s[0]+'-n.webp'}})});
 
-var WAX=[['ol','Oberlippe','Upper lip',15],['ki','Kinn','Chin',15],['ge','Gesicht komplett','Full face',35],['ac','Achseln','Underarms',30],['ua','Unterarme','Forearms',35],['ar','Arme komplett','Full arms',45],['us','Unterschenkel','Lower legs',45],['be','Beine komplett','Full legs',75],['bk','Bikinizone klassisch','Classic bikini',45],['br','Brazilian Waxing','Brazilian',65]];
+var WAX=[['ol','Oberlippe','Upper lip',15,'Верхняя губа'],['ki','Kinn','Chin',15,'Подбородок'],['ge','Gesicht komplett','Full face',35,'Всё лицо'],['ac','Achseln','Underarms',30,'Подмышки'],['ua','Unterarme','Forearms',35,'Предплечья'],['ar','Arme komplett','Full arms',45,'Руки полностью'],['us','Unterschenkel','Lower legs',45,'Голени'],['be','Beine komplett','Full legs',75,'Ноги полностью'],['bk','Bikinizone klassisch','Classic bikini',45,'Классическое бикини'],['br','Brazilian Waxing','Brazilian',65,'Глубокое бикини']];
 var sel={br:true,ac:true},wbox=document.getElementById('wax');
 WAX.forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=w[0];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){sel[w[0]]=!sel[w[0]];
   if(sel[w[0]]){if(w[0]==='be')sel.us=false;if(w[0]==='us')sel.be=false;if(w[0]==='ar')sel.ua=false;if(w[0]==='ua')sel.ar=false;if(w[0]==='br')sel.bk=false;if(w[0]==='bk')sel.br=false;if(w[0]==='ge'){sel.ol=false;sel.ki=false}if(w[0]==='ol'||w[0]==='ki')sel.ge=false}
   renderWax()});wbox.appendChild(b)});
 function renderWax(){var l=L_(),sum=0,price=0,combo='';
-  WAX.forEach(function(w){var b=wbox.querySelector('[data-k='+w[0]+']');b.innerHTML=(l==='de'?w[1]:w[2])+' <em>'+w[3]+'</em>';b.setAttribute('aria-pressed',!!sel[w[0]]);if(sel[w[0]])sum+=w[3]});
+  WAX.forEach(function(w){var b=wbox.querySelector('[data-k='+w[0]+']');b.innerHTML=T3(w[1],w[2],w[4])+' <em>'+w[3]+'</em>';b.setAttribute('aria-pressed',!!sel[w[0]]);if(sel[w[0]])sum+=w[3]});
   price=sum;
-  if(sel.be&&sel.br&&sel.ac){price=sum-75-65-30+150;combo=l==='de'?'Kombi: Beine komplett, Brazilian und Achseln':'Combo: full legs, Brazilian and underarms'}
-  else if(sel.be&&sel.br){price=sum-75-65+130;combo=l==='de'?'Kombi: Beine komplett und Brazilian':'Combo: full legs and Brazilian'}
-  else if(sel.br&&sel.ac){price=sum-65-30+90;combo=l==='de'?'Kombi: Brazilian und Achseln':'Combo: Brazilian and underarms'}
-  document.getElementById('waxTotal').textContent=sum?'CHF '+price:(l==='de'?'Zonen antippen':'Tap an area');document.getElementById('waxTotal').style.fontSize=sum?'':'32px';
+  if(sel.be&&sel.br&&sel.ac){price=sum-75-65-30+150;combo=T3('Kombi: Beine komplett, Brazilian und Achseln','Combo: full legs, Brazilian and underarms','Комплект: ноги полностью, глубокое бикини и подмышки')}
+  else if(sel.be&&sel.br){price=sum-75-65+130;combo=T3('Kombi: Beine komplett und Brazilian','Combo: full legs and Brazilian','Комплект: ноги полностью и глубокое бикини')}
+  else if(sel.br&&sel.ac){price=sum-65-30+90;combo=T3('Kombi: Brazilian und Achseln','Combo: Brazilian and underarms','Комплект: глубокое бикини и подмышки')}
+  document.getElementById('waxTotal').textContent=sum?'CHF '+price:T3('Zonen antippen','Tap an area','Выберите зоны');document.getElementById('waxTotal').style.fontSize=sum?'':'32px';
   document.getElementById('waxWas').innerHTML=combo?combo+', <s>CHF '+sum+'</s>':'';
-  document.getElementById('waxSave').textContent=sum-price>0?(l==='de'?'Sie sparen CHF ':'You save CHF ')+(sum-price):'';
-  var h='';if(!sum)h=l==='de'?'Tipp: Brazilian und Achseln zusammen kosten nur CHF 90.':'Tip: Brazilian and underarms together cost only CHF 90.';
-  else if(sel.br&&!sel.ac&&!sel.be)h=l==='de'?'Mit Achseln dazu: nur CHF 25 mehr.':'Add underarms for only CHF 25 more.';
-  else if(sel.be&&sel.br&&!sel.ac)h=l==='de'?'Mit Achseln dazu: nur CHF 20 mehr.':'Add underarms for only CHF 20 more.';
+  document.getElementById('waxSave').textContent=sum-price>0?T3('Sie sparen CHF ','You save CHF ','Экономия CHF ')+(sum-price):'';
+  var h='';if(!sum)h=T3('Tipp: Brazilian und Achseln zusammen kosten nur CHF 90.','Tip: Brazilian and underarms together cost only CHF 90.','Совет: глубокое бикини и подмышки вместе стоят всего CHF 90.');
+  else if(sel.br&&!sel.ac&&!sel.be)h=T3('Mit Achseln dazu: nur CHF 25 mehr.','Add underarms for only CHF 25 more.','С подмышками всего на CHF 25 больше.');
+  else if(sel.be&&sel.br&&!sel.ac)h=T3('Mit Achseln dazu: nur CHF 20 mehr.','Add underarms for only CHF 20 more.','С подмышками всего на CHF 20 больше.');
   document.getElementById('waxHint').textContent=h;
 }
 
 var HEAL={de:[['Direkt danach','Die Farbe wirkt kräftig und intensiver als das Endergebnis.<br>Das ist normal.'],['Während der Heilung','Die Farbe wird Tag für Tag sanfter.<br>Bitte nicht kratzen und die Pflegehinweise beachten.'],['Abgeheilt','Ein natürlicher, frischer Farbton, der zu Ihnen passt, jeden Morgen ohne Lippenstift.']],
- en:[['Right after','The colour looks bold and more intense than the final result.<br>That is normal.'],['While healing','The colour softens day by day.<br>Please don\'t pick at it, and follow the aftercare advice.'],['Healed','A natural, fresh shade that suits you – no lipstick needed, every single morning.']]};
+ en:[['Right after','The colour looks bold and more intense than the final result.<br>That is normal.'],['While healing','The colour softens day by day.<br>Please don\'t pick at it, and follow the aftercare advice.'],['Healed','A natural, fresh shade that suits you – no lipstick needed, every single morning.']],
+ ru:[['Сразу после','Цвет выглядит ярче и насыщеннее, чем итоговый результат.<br>Это нормально.'],['Во время заживления','Цвет с каждым днём становится мягче.<br>Пожалуйста, не сдирайте корочки и следуйте рекомендациям по уходу.'],['Зажило','Естественный свежий оттенок, который вам идёт, — каждое утро без помады.']]};
 var hr=document.getElementById('heal');
 function renderHeal(){var t=HEAL[L_()][+hr.value];document.querySelectorAll('.heal .hs').forEach(function(im,i){im.classList.toggle('on',i===+hr.value)});document.getElementById('healBox').innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p>'}
 hr.addEventListener('input',renderHeal);
 
-var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sagen kann.\nDeine Arbeit ist einfach unglaublich wunderschön.\nDu hast mir die Lippen gemacht.\nDiesen Wow-Effekt kann ich nicht beschreiben.\nMarina ist ein Profi und ich kann sie auf jeden Fall weiterempfehlen.',en:'Hello my dear Marina, I\'m writing to say thank you.\nYour work is simply stunning.\nYou did my lips, and I can\'t put that wow effect into words.\nMarina is a true professional and I can definitely recommend her.',w:['Kundin, Lippen-Permanent-Make-up','Client, permanent lip make-up']},
- {de:'Vielen, vielen Dank.\nIch bin froh, dass ich mich an Sie gewandt habe.\nIch bin mit dem Ergebnis sehr zufrieden.\nDie Haut ist nach allen Behandlungen weich und geschmeidig.\nSie sind eine wunderbare Kosmetikerin.',en:'Thank you so much.\nI\'m glad I came to you.\nI\'m very happy with the result.\nMy skin is soft and supple after every treatment.\nYou are a wonderful beautician.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments']},
- {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great …\nI\'m so happy.',w:['Kundin, per WhatsApp','Client, via WhatsApp']}];
+var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sagen kann.\nDeine Arbeit ist einfach unglaublich wunderschön.\nDu hast mir die Lippen gemacht.\nDiesen Wow-Effekt kann ich nicht beschreiben.\nMarina ist ein Profi und ich kann sie auf jeden Fall weiterempfehlen.',en:'Hello my dear Marina, I\'m writing to say thank you.\nYour work is simply stunning.\nYou did my lips, and I can\'t put that wow effect into words.\nMarina is a true professional and I can definitely recommend her.',ru:'Здравствуйте, моя дорогая Марина, пишу, чтобы сказать вам спасибо.\nВаша работа просто невероятно красивая.\nВы делали мне губы.\nЭтот вау-эффект не описать словами.\nМарина — профессионал, и я однозначно её рекомендую.',w:['Kundin, Lippen-Permanent-Make-up','Client, permanent lip make-up','Клиентка, перманентный макияж губ']},
+ {de:'Vielen, vielen Dank.\nIch bin froh, dass ich mich an Sie gewandt habe.\nIch bin mit dem Ergebnis sehr zufrieden.\nDie Haut ist nach allen Behandlungen weich und geschmeidig.\nSie sind eine wunderbare Kosmetikerin.',en:'Thank you so much.\nI\'m glad I came to you.\nI\'m very happy with the result.\nMy skin is soft and supple after every treatment.\nYou are a wonderful beautician.',ru:'Огромное спасибо.\nЯ рада, что обратилась к вам.\nЯ очень довольна результатом.\nПосле всех процедур кожа мягкая и бархатистая.\nВы замечательный косметолог.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments','Клиентка, уход за лицом']},
+ {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great …\nI\'m so happy.',ru:'Добрый день, дорогая Марина, всё получилось отлично …\nЯ очень рада.',w:['Kundin, per WhatsApp','Client, via WhatsApp','Клиентка, в WhatsApp']}];
 var ri=0;
-function renderRev(){var r=REV[ri],l=L_();document.getElementById('revQ').textContent=r[l];document.getElementById('revWho').textContent=r.w[l==='de'?0:1];document.getElementById('revCount').textContent=(ri+1)+' / '+REV.length;document.getElementById('revPrev').disabled=ri===0;document.getElementById('revNext').disabled=ri===REV.length-1}
+function renderRev(){var r=REV[ri],l=L_();document.getElementById('revQ').textContent=r[l];document.getElementById('revWho').textContent=r.w[{de:0,en:1,ru:2}[l]];document.getElementById('revCount').textContent=(ri+1)+' / '+REV.length;document.getElementById('revPrev').disabled=ri===0;document.getElementById('revNext').disabled=ri===REV.length-1}
 document.getElementById('revPrev').onclick=function(){if(ri>0){ri--;renderRev()}};
 document.getElementById('revNext').onclick=function(){if(ri<REV.length-1){ri++;renderRev()}};
 
@@ -806,7 +828,7 @@ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.c
 /* effects: brow draws with scroll, lips take colour, shade drops, switch */
 var fxBtn=document.getElementById('fxBtn'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxOn(){return root.classList.contains('fx')}
-function paintFx(){fxBtn.setAttribute('aria-pressed',fxOn());fxBtn.querySelector('[lang=de]').textContent='Effekte: '+(fxOn()?'an':'aus');fxBtn.querySelector('[lang=en]').textContent='Effects: '+(fxOn()?'on':'off');tick()}
+function paintFx(){fxBtn.setAttribute('aria-pressed',fxOn());fxBtn.querySelector('[lang=de]').textContent='Effekte: '+(fxOn()?'an':'aus');fxBtn.querySelector('[lang=en]').textContent='Effects: '+(fxOn()?'on':'off');fxBtn.querySelector('[lang=ru]').textContent='Эффекты: '+(fxOn()?'вкл.':'выкл.');tick()}
 fxBtn.addEventListener('click',function(){root.classList.toggle('fx');try{localStorage.setItem('mb_fx',fxOn()?'1':'0')}catch(e){}paintFx()});
 var brow=document.getElementById('brow'),hairs=[];
 (function(){var n=130,ns='http://www.w3.org/2000/svg';function rnd(k){var x=Math.sin(k*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
@@ -826,7 +848,7 @@ document.querySelectorAll('.drop').forEach(function(b){b.addEventListener('click
 ['rose','berry','coral','nude'].forEach(function(k){new Image().src='img/lips/'+k+'.webp'});
 paintFx();
 var fab=document.querySelector('.fab');addEventListener('scroll',function(){fab.classList.toggle('on',scrollY>700)},{passive:true});
-setLang(q==='en'||q==='de'?q:(saved||'de'));
+setLang(q==='en'||q==='de'||q==='ru'?q:(saved==='en'||saved==='de'||saved==='ru'?saved:'de'));
 setCity(city,false);
 })();
 document.addEventListener('touchstart',function(){},{passive:true});
