@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="de" data-l="de" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<title>Marina Beauty · Zürich · Schwyz · Lugano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+:root{
+  --bg:#f8f1ed; --bg2:#f3e6e1; --card:#fffaf7; --ink:#2b1f25; --muted:#6f5e65; --line:#e6d5cf;
+  --berry:#9b2f4f; --berry-d:#7c2340; --rose:#efd9d6; --nude:#e7c9bd; --plum:#3b2630;
+  --r:22px; --shadow:0 18px 40px -22px rgba(80,30,45,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+html[data-l=de] [lang=en], html[data-l=en] [lang=de]{display:none!important}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4.4vw,54px)}
+h3{font-size:26px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.kick{font:600 13px/1 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--berry)}
+.lead{font-size:19px;color:var(--muted);max-width:56ch}
+b,strong{font-weight:700;color:var(--ink)}
+section{padding:92px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;border:2px solid var(--berry);cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn.solid{background:var(--berry);color:#fff}
+.btn.solid:hover{background:var(--berry-d);border-color:var(--berry-d);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--berry)}
+.btn.ghost:hover{background:var(--rose);transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* draft bar */
+.draft{background:var(--plum);color:#f5e7ea;font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
+.draft a{color:#fff}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(248,241,237,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+header.top.hide{transform:translateY(-100%)}
+header.top.shadow{box-shadow:0 8px 24px -18px rgba(60,20,35,.5)}
+.hbar{display:flex;align-items:center;gap:22px;height:74px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:400 27px/1 Gloock,serif;font-weight:400}
+.logo small{font:600 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+nav.main{display:flex;gap:22px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:500;color:var(--muted);position:relative;padding:6px 0}
+nav.main a:hover{color:var(--berry)}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--berry);transform:scaleX(0);transition:transform .25s}
+nav.main a:hover::after{transform:scaleX(1)}
+.ig{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:background .2s,transform .2s}
+.ig:hover{background:var(--rose);transform:translateY(-1px)}
+.ig svg{width:20px;height:20px;color:var(--berry)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langs button{border:0;background:transparent;font:600 13px/1 Figtree,system-ui,sans-serif;padding:10px 12px;cursor:pointer;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hbar .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{padding:56px 0 84px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,80px);margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--berry)}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+.cities span.l{width:100%;font-weight:600;font-size:15px;color:var(--muted)}
+.city{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 16px/1 Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
+.city:hover{border-color:var(--berry);transform:translateY(-1px)}
+.city[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.city i{font-style:normal;font-weight:500;opacity:.7;font-size:14px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:400 32px/1 Gloock,serif}
+.facts span{font-size:14px;color:var(--muted);margin-top:4px}
+.hpic{position:relative;justify-self:end;width:min(470px,100%)}
+.hpic .ph{border-radius:240px 240px var(--r) var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:762/1016;background:var(--nude)}
+.hpic .ph img{width:100%;height:100%;object-fit:cover}
+.offer{position:absolute;left:-46px;bottom:38px;background:var(--card);border-radius:18px;padding:16px 18px 16px 18px;box-shadow:var(--shadow);max-width:270px;transition:transform .25s}
+.offer:hover{transform:translateY(-4px) rotate(-1deg)}
+.offer .tag{display:inline-block;font:700 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--berry);padding:6px 9px;border-radius:999px}
+.offer p{margin:9px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
+.offer p b{font:400 24px/1.1 Gloock,serif;color:var(--ink);display:block}
+.offer s{color:var(--muted)}
+
+/* before after */
+.ba .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 15px/1 Figtree,system-ui,sans-serif;cursor:pointer;color:var(--ink);transition:all .2s}
+.tab:hover{border-color:var(--berry)}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ba .stage{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;align-items:stretch}
+.ba .txt{display:flex;flex-direction:column;justify-content:center}
+.ba .txt h3{font-size:clamp(30px,3vw,40px);margin:10px 0 16px}
+.ba .txt p{color:var(--muted);margin:0 0 14px}
+.ba .meta{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 22px}
+.ba .meta span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--muted)}
+.ba .meta b{display:block;font:400 22px/1.1 Gloock,serif}
+.ba .pic{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--nude);aspect-ratio:4/5}
+.ba .pic img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.ba .nav{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;align-items:center}
+.ba .nav button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,250,247,.94);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transition:transform .2s}
+.ba .nav button:hover{transform:scale(1.07)}
+.ba .nav button:disabled{opacity:.4;cursor:default;transform:none}
+.ba .nav .count{background:rgba(255,250,247,.94);border-radius:999px;padding:8px 12px;font:600 14px/1 Figtree,system-ui,sans-serif}
+
+/* prices */
+.prices{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.pcard{background:var(--card);border-radius:var(--r);padding:28px 26px;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pcard h3{margin-bottom:6px}
+.pcard .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.row:last-child{border-bottom:0}
+.row span{color:var(--ink)}
+.row span small{display:block;color:var(--muted);font-size:14px}
+.row b{white-space:nowrap;font-weight:700;color:var(--berry)}
+.row.hl{background:var(--rose);margin:4px -12px;padding:11px 12px;border-radius:12px;border-bottom:0}
+.row.hl b s{color:var(--muted);font-weight:500;margin-right:6px}
+.pcard .note{margin-top:auto;padding-top:16px;font-size:14px;color:var(--muted)}
+
+.wax{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:22px}
+.wax .pcard{padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:500 16px/1.1 Figtree,system-ui,sans-serif;cursor:pointer;color:var(--ink);transition:all .18s}
+.chip em{font-style:normal;color:var(--muted);font-size:14px}
+.chip:hover{border-color:var(--berry)}
+.chip[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.chip[aria-pressed=true] em{color:#f7dbe2}
+.sum{display:flex;flex-direction:column;justify-content:center;background:var(--plum);color:#f6e9ec;border:0}
+.sum .kick{color:#f2b8c7}
+.sum .total{font:400 64px/1 Gloock,serif;color:#fff;margin:14px 0 6px}
+.sum .was{font-size:16px;min-height:24px;color:#e6c9d0}
+.sum .save{display:inline-block;margin-top:10px;background:#f2b8c7;color:var(--plum);font-weight:700;border-radius:999px;padding:7px 14px;font-size:15px;opacity:0;transform:translateY(6px);transition:all .3s}
+.sum .save.on{opacity:1;transform:none}
+.sum .hint{font-size:14px;color:#d9bfc6;margin-top:18px}
+.more{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.more p{margin:0;flex:1 1 380px;color:var(--muted)}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:stretch}
+.about .ph{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);min-height:100%}
+.about .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.about .txt{display:flex;flex-direction:column;justify-content:center}
+.about blockquote{margin:22px 0;font:400 clamp(26px,2.6vw,34px)/1.25 Gloock,serif;color:var(--ink)}
+.about blockquote::before{content:"“";color:var(--berry)}
+.about blockquote::after{content:"”";color:var(--berry)}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.ticks div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:transform .2s}
+.ticks div:hover{transform:translateY(-3px)}
+.ticks b{display:block;font:400 20px/1.2 Gloock,serif;margin-bottom:4px}
+.ticks span{font-size:15px;color:var(--muted)}
+
+/* healing */
+.heal{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.heal .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
+.heal .ph{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.heal .ph img{width:100%;height:100%;object-fit:cover;transition:filter .4s}
+.heal .txt{display:flex;flex-direction:column;justify-content:center}
+.slider{margin:26px 0 8px}
+.slider input{width:100%;accent-color:var(--berry);height:30px;cursor:pointer}
+.slider .marks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px;min-height:118px}
+.stagebox b{font:400 22px/1.2 Gloock,serif;display:block;margin-bottom:6px}
+.stagebox p{margin:0;color:var(--muted)}
+
+/* reviews */
+.rev .box{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:44px 48px}
+.rev q{display:block;font:400 clamp(24px,2.4vw,32px)/1.32 Gloock,serif;quotes:"„" "“"}
+html[data-l=en] .rev q{quotes:"“" "”"}
+.rev .who{margin-top:18px;color:var(--muted);font-weight:600}
+.rev .ctrl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.rev .ctrl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+.rev .ctrl button:hover{border-color:var(--berry);transform:scale(1.05)}
+.rev .ctrl button:disabled{opacity:.35;cursor:default;transform:none}
+.rev .ctrl span{font:600 14px/1 Figtree,system-ui,sans-serif;color:var(--muted)}
+.rev .orig{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* locations */
+.loc .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:40px;align-items:stretch}
+.lcards{display:flex;flex-direction:column;gap:14px}
+.lcard{flex:1;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px 22px;cursor:pointer;font:inherit;color:inherit;transition:all .22s;display:flex;gap:16px;align-items:center}
+.lcard:hover{border-color:var(--berry);transform:translateX(3px)}
+.lcard[aria-pressed=true]{border-color:var(--berry);box-shadow:var(--shadow);background:#fff}
+.lcard .n{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font:400 20px/1 Gloock,serif;background:var(--rose);color:var(--berry)}
+.lcard[aria-pressed=true] .n{background:var(--berry);color:#fff}
+.lcard b{font:400 24px/1.1 Gloock,serif;display:block}
+.lcard span{color:var(--muted);font-size:15px}
+.lcard .go{margin-left:auto;font-weight:600;font-size:14px;color:var(--berry);text-decoration:none;white-space:nowrap;padding:8px 0}
+.lcard .go:hover{text-decoration:underline}
+#map{border-radius:var(--r);overflow:hidden;min-height:440px;box-shadow:var(--shadow);background:var(--rose);z-index:1}
+#map .leaflet-tile-pane{filter:grayscale(.85) sepia(.28) hue-rotate(-28deg) saturate(1.5) brightness(1.06) contrast(.88)}
+.pin{position:relative;width:0;height:0}
+.pin .dot{position:absolute;left:-14px;top:-36px;width:28px;height:36px}
+.pin .lab{position:absolute;left:18px;top:-34px;background:#fff;border-radius:10px;padding:6px 10px;font:600 14px/1.15 Figtree,system-ui,sans-serif;color:var(--ink);white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.pin .lab small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.pin.dim .lab{opacity:.75}
+.book{margin-top:28px;background:var(--plum);color:#f6e9ec;border-radius:var(--r);padding:30px 34px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.book p{margin:0;flex:1 1 360px;font-size:18px}
+.book p b{color:#fff;font:400 26px/1.2 Gloock,serif;display:block}
+.book .btn.solid{background:#f2b8c7;border-color:#f2b8c7;color:var(--plum)}
+.book .btn.solid:hover{background:#fff;border-color:#fff}
+.book .btn.ghost{border-color:#f2b8c7;color:#f6e9ec}
+.book .btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+footer{background:var(--plum);color:#e7d2d8;padding:44px 0 36px;font-size:15px}
+footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer b{color:#fff;font:400 24px/1 Gloock,serif}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:6px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1040px){
+  nav.main{display:none}
+  .hbar .ig{margin-left:auto}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .pgrid .pcard:last-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  section{padding:70px 0}
+  .hero .grid,.ba .stage,.about .grid,.heal .grid,.loc .grid,.wax{grid-template-columns:1fr}
+  .hpic{justify-self:center;width:min(420px,100%)}
+  .offer{left:-6px;bottom:22px}
+  .ba .stage{gap:28px}
+  .about .ph{aspect-ratio:4/5;min-height:0}
+  .heal .ph{aspect-ratio:4/5}
+  #map{min-height:380px}
+  .rev .box{grid-template-columns:1fr;padding:32px 26px}
+  .rev .ctrl{flex-direction:row;justify-content:flex-start}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .hbar{height:64px;gap:10px}
+  .logo b{font-size:23px}
+  .logo small{display:none}
+  .ig .n{display:none}
+  .ig{padding:9px}
+  .hbar .btn.solid{display:none}
+  .langs button{padding:9px 10px}
+  .pgrid{grid-template-columns:1fr}
+  .ticks{grid-template-columns:1fr}
+  .hero{padding-top:34px}
+  .facts{gap:20px}
+  .lcard{padding:16px}
+  .lcard .go{display:none}
+  .book{padding:26px 22px}
+  .sum .total{font-size:54px}
+}
+</style>
+</head>
+<body>
+<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We put it online under your own address.</span></div>
+
+<header class="top" id="top">
+  <div class="wrap hbar">
+    <a class="logo" href="#start"><b>Marina Beauty</b><small>Zürich · Schwyz · Lugano</small></a>
+    <nav class="main" aria-label="Menü">
+      <a href="#ergebnisse"><span lang="de">Ergebnisse</span><span lang="en">Results</span></a>
+      <a href="#preise"><span lang="de">Preise</span><span lang="en">Prices</span></a>
+      <a href="#marina"><span lang="de">Über mich</span><span lang="en">About me</span></a>
+      <a href="#standorte"><span lang="de">Standorte</span><span lang="en">Locations</span></a>
+    </nav>
+    <a class="ig" href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener" aria-label="Instagram marina_beauty_ch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="n">4.2K</span>
+    </a>
+    <div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin</span><span lang="en">Book</span></a>
+  </div>
+</header>
+
+<main id="start">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="kick"><span lang="de">Permanent Make-up · Laminierung · Kosmetik</span><span lang="en">Permanent make-up · Lamination · Skin care</span></div>
+      <h1><span lang="de">Aufwachen und <em>schön</em> sein.</span><span lang="en">Wake up <em>beautiful</em>.</span></h1>
+      <p class="lead"><span lang="de">Ich bin Marina. Ich betone mit Permanent Make-up, Laminierung und Gesichtsbehandlungen Ihre <b>natürliche Schönheit</b>, in drei Studios in der Schweiz.</span><span lang="en">I'm Marina. With permanent make-up, lamination and facial treatments I bring out your <b>natural beauty</b>, in three studios across Switzerland.</span></p>
+      <div class="cities" role="group" aria-label="Studio">
+        <span class="l"><span lang="de">Mein Studio in der Nähe:</span><span lang="en">My studio near you:</span></span>
+        <button type="button" class="city" data-city="zh" aria-pressed="true">Zürich <i>Wollishofen</i></button>
+        <button type="button" class="city" data-city="sz" aria-pressed="false">Schwyz <i>Ibach</i></button>
+        <button type="button" class="city" data-city="lu" aria-pressed="false">Lugano <i>Savosa</i></button>
+      </div>
+      <div class="cta">
+        <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span class="wa-lab"><span lang="de">Termin in Zürich anfragen</span><span lang="en">Book in Zürich</span></span></a>
+        <a class="btn ghost" href="#preise"><span lang="de">Preise ansehen</span><span lang="en">See prices</span></a>
+      </div>
+      <div class="facts">
+        <div><b>3</b><span><span lang="de">Studios</span><span lang="en">studios</span></span></div>
+        <div><b>3</b><span><span lang="de">PMU-Zonen</span><span lang="en">PMU zones</span></span></div>
+        <div><b>6–8</b><span><span lang="de">Wochen Wimpernlifting</span><span lang="en">weeks of lash lift</span></span></div>
+      </div>
+    </div>
+    <div class="hpic">
+      <div class="ph"><img src="img/kundin-brauen-lippen.webp" alt="Kundin mit Permanent Make-up an Brauen und Lippen" width="762" height="1016"></div>
+      <a class="offer" href="#preise" style="text-decoration:none">
+        <span class="tag"><span lang="de">Weihnachtsaktion</span><span lang="en">Christmas offer</span></span>
+        <p><b><span lang="de">PMU 3 Zonen</span><span lang="en">PMU, 3 zones</span> · 400 CHF</b><span lang="de">Brauen, Wimpernkranz und Lippen, statt <s>450 CHF</s></span><span lang="en">Brows, lash line and lips, instead of <s>450 CHF</s></span></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="ba" id="ergebnisse">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="kick"><span lang="de">Vorher · Nachher</span><span lang="en">Before · after</span></div>
+        <h2 style="margin-top:14px"><span lang="de">Echte Kundinnen, echte Ergebnisse</span><span lang="en">Real clients, real results</span></h2>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-ba="lips" aria-selected="true"><span lang="de">Lippen</span><span lang="en">Lips</span></button>
+        <button class="tab" role="tab" data-ba="brows" aria-selected="false"><span lang="de">Brauen</span><span lang="en">Brows</span></button>
+        <button class="tab" role="tab" data-ba="liner" aria-selected="false"><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span></button>
+        <button class="tab" role="tab" data-ba="skin" aria-selected="false"><span lang="de">Haut</span><span lang="en">Skin</span></button>
+      </div>
+    </div>
+    <div class="stage reveal">
+      <div class="txt" id="baTxt"></div>
+      <div class="pic">
+        <img id="baImg" src="img/ba-lippen-1.webp" alt="" width="900" height="1128">
+        <div class="nav"><button type="button" id="baPrev" aria-label="zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><span class="count" id="baCount">1 / 3</span><button type="button" id="baNext" aria-label="weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="preise">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><span lang="de">Preisliste</span><span lang="en">Price list</span></div>
+      <h2 style="margin-top:14px"><span lang="de">Klare Preise, ohne Überraschung</span><span lang="en">Clear prices, no surprises</span></h2>
+    </div>
+    <div class="pgrid reveal">
+      <div class="pcard">
+        <h3>Permanent Make-up</h3>
+        <p class="sub"><span lang="de">Pigmente von Swiss Color und Perma Blend</span><span lang="en">Pigments by Swiss Color and Perma Blend</span></p>
+        <div class="row"><span><span lang="de">Augenbrauen</span><span lang="en">Eyebrows</span><small>Powder / Ombré</small></span><b>CHF 200</b></div>
+        <div class="row"><span><span lang="de">Lippen</span><span lang="en">Lips</span><small>Aquarell / Full Lips</small></span><b>CHF 200</b></div>
+        <div class="row"><span>Eyeliner</span><b><span lang="de">ab</span><span lang="en">from</span> CHF 200</b></div>
+        <div class="row hl"><span><span lang="de">3 Zonen</span><span lang="en">3 zones</span><small><span lang="de">Lippen, Eyeliner, Brauen · Weihnachtsaktion</span><span lang="en">Lips, eyeliner, brows · Christmas offer</span></small></span><b><s>450</s>CHF 400</b></div>
+      </div>
+      <div class="pcard">
+        <h3><span lang="de">Gesicht</span><span lang="en">Face</span></h3>
+        <p class="sub"><span lang="de">Reinigung, Peelings, Microneedling</span><span lang="en">Cleansing, peels, microneedling</span></p>
+        <div class="row"><span><span lang="de">Tiefenreinigung</span><span lang="en">Deep cleansing</span></span><b>CHF 120</b></div>
+        <div class="row"><span><span lang="de">Chemisches Peeling</span><span lang="en">Chemical peel</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">PRX Peeling</span><span lang="en">PRX peel</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">Peeling + Reinigung + Maske</span><span lang="en">Peel + cleansing + mask</span></span><b>CHF 140</b></div>
+        <div class="row"><span><span lang="de">Microneedling + Peeling</span><span lang="en">Microneedling + peel</span></span><b>CHF 160</b></div>
+        <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
+        <div class="row hl"><span>Winter-Glow<small><span lang="de">Reinigung, BioRePeel, Maske · Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask · winter offer</span></small></span><b>CHF 110</b></div>
+      </div>
+      <div class="pcard">
+        <h3><span lang="de">Blick</span><span lang="en">Eyes &amp; brows</span></h3>
+        <p class="sub"><span lang="de">Laminierung und Styling</span><span lang="en">Lamination and styling</span></p>
+        <div class="row"><span><span lang="de">Wimpernlaminierung</span><span lang="en">Lash lamination</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">Augenbrauenlaminierung</span><span lang="en">Brow lamination</span></span><b>CHF 80</b></div>
+        <div class="row"><span>Brow Styling</span><b>CHF 50</b></div>
+        <p class="note"><span lang="de">Das Wimpernlifting hält im Schnitt <b>6–8 Wochen</b>, je nach Wachstumszyklus Ihrer Wimpern.</span><span lang="en">A lash lift lasts <b>6–8 weeks</b> on average, depending on your lashes' growth cycle.</span></p>
+      </div>
+    </div>
+
+    <div class="wax reveal">
+      <div class="pcard">
+        <div class="kick">Waxing</div>
+        <h3 style="margin:10px 0 6px"><span lang="de">Stellen Sie Ihr Waxing zusammen</span><span lang="en">Build your waxing</span></h3>
+        <p class="sub"><span lang="de">Tippen Sie die Zonen an. Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the zones. Combo prices are applied automatically.</span></p>
+        <div class="chips" id="wax"></div>
+      </div>
+      <div class="pcard sum" aria-live="polite">
+        <div class="kick"><span lang="de">Ihr Preis</span><span lang="en">Your price</span></div>
+        <div class="total" id="waxTotal">CHF 0</div>
+        <div class="was" id="waxWas"></div>
+        <div><span class="save" id="waxSave"></span></div>
+        <div class="hint" id="waxHint"></div>
+      </div>
+    </div>
+
+    <div class="more reveal">
+      <p><span lang="de"><b>Ausserdem:</b> Sugaring, Entfernung von Permanent Make-up (Remover), Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause. Preis gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, permanent make-up removal (remover), brow and lash tinting, carboxytherapy and professional KART home care. Just ask for a price on WhatsApp.</span></p>
+      <a class="btn ghost wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Ask for a price</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="marina">
+  <div class="wrap grid">
+    <div class="ph reveal"><img src="img/marina.webp" alt="Marina" width="900" height="1126" loading="lazy"></div>
+    <div class="txt reveal">
+      <div class="kick"><span lang="de">Über mich</span><span lang="en">About me</span></div>
+      <h2 style="margin-top:14px"><span lang="de">Mit viel Liebe zum Detail</span><span lang="en">With love for every detail</span></h2>
+      <blockquote><span lang="de">Mir ist es wichtig, dass sich jede Frau schön, gepflegt und selbstbewusst fühlt.</span><span lang="en">It matters to me that every woman feels beautiful, cared for and confident.</span></blockquote>
+      <p class="lead" style="margin:0 0 22px"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen. So entsteht ein <b>harmonischer Look</b>, der lange hält.</span><span lang="en">We choose shape and colour together, to suit your features. The result is a <b>harmonious look</b> that lasts.</span></p>
+      <div class="ticks">
+        <div><b><span lang="de">Hochwertige Pigmente</span><span lang="en">Quality pigments</span></b><span lang="de">Swiss Color und Perma Blend, für ein sicheres und langanhaltendes Ergebnis.</span><span lang="en">Swiss Color and Perma Blend, for a safe and long-lasting result.</span></div>
+        <div><b><span lang="de">Farbe nach Mass</span><span lang="en">Made-to-measure colour</span></b><span lang="de">Abgestimmt auf Ihre Wünsche und Ihre natürliche Lippenfarbe.</span><span lang="en">Matched to your wishes and your natural lip colour.</span></div>
+        <div><b><span lang="de">Pflege für zu Hause</span><span lang="en">Care at home</span></b><span lang="de">Professionelle KART-Kosmetik, ausgewählt für Ihren Hauttyp.</span><span lang="en">Professional KART cosmetics, chosen for your skin type.</span></div>
+        <div><b><span lang="de">Termin per WhatsApp</span><span lang="en">Book on WhatsApp</span></b><span lang="de">Kurz schreiben, ich melde mich mit einem passenden Termin.</span><span lang="en">Send a short message and I'll reply with a time that suits you.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="heal">
+  <div class="wrap grid">
+    <div class="txt reveal">
+      <div class="kick"><span lang="de">Lippen-PMU</span><span lang="en">Lip PMU</span></div>
+      <h2 style="margin-top:14px"><span lang="de">Keine Sorge, wenn es zuerst kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span></h2>
+      <p class="lead" style="margin-top:16px"><span lang="de">Direkt nach der Behandlung wirkt die Farbe intensiver. Während der Heilung wird sie sanfter und ganz natürlich. Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the colour looks more intense. As it heals, it softens and looks completely natural. Move the slider:</span></p>
+      <div class="slider">
+        <input type="range" min="0" max="2" step="1" value="0" id="heal" aria-label="Heilung">
+        <div class="marks"><span><span lang="de">Direkt danach</span><span lang="en">Right after</span></span><span><span lang="de">Heilung</span><span lang="en">Healing</span></span><span><span lang="de">Abgeheilt</span><span lang="en">Healed</span></span></div>
+      </div>
+      <div class="stagebox" id="healBox"></div>
+    </div>
+    <div class="ph reveal"><img id="healImg" src="img/lippen-ergebnis.webp" alt="Lippen nach Permanent Make-up" width="900" height="1126" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><span lang="de">Bewertungen</span><span lang="en">Reviews</span></div>
+      <h2 style="margin-top:14px"><span lang="de">Was Kundinnen mir schreiben</span><span lang="en">What clients write to me</span></h2>
+    </div>
+    <div class="box reveal">
+      <div><q id="revQ"></q><div class="who" id="revWho"></div><div class="orig" lang="en">Translated from German.</div></div>
+      <div class="ctrl"><button type="button" id="revPrev" aria-label="zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><span id="revCount">1 / 3</span><button type="button" id="revNext" aria-label="weiter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="loc" id="standorte">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><span lang="de">Drei Standorte</span><span lang="en">Three locations</span></div>
+      <h2 style="margin-top:14px"><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span></h2>
+    </div>
+    <div class="grid reveal">
+      <div class="lcards">
+        <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><span class="n">1</span><span><b>Zürich</b><span>Allmendstrasse 90, 8041 Zürich</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
+        <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><span class="n">2</span><span><b>Schwyz</b><span>Herrengasse 16, 6430 Schwyz</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
+        <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><span class="n">3</span><span><b>Lugano</b><span>Via Sole 11, 6942 Savosa</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
+      </div>
+      <div id="map" aria-label="Karte"></div>
+    </div>
+    <div class="book reveal">
+      <p><b><span lang="de">Termine nach Vereinbarung</span><span lang="en">Appointments by arrangement</span></b><span lang="de">Schreiben oder rufen Sie an: +41 76 540 70 37</span><span lang="en">Message or call: +41 76 540 70 37</span></p>
+      <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="tel:+41765407037"><span lang="de">Anrufen</span><span lang="en">Call</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Marina Beauty</b></div>
+    <div class="links">
+      <a href="tel:+41765407037">+41 76 540 70 37</a>
+      <a href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/search/top?q=Beauty%20by%20Maryna%20CH" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span lang="de">Karte</span><span lang="en">Map</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+  </div>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+(function(){
+var root=document.documentElement;
+function L_(){return root.dataset.l}
+/* language */
+function setLang(l){root.dataset.l=l;root.lang=l;document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('mb_lang',l)}catch(e){}renderBA();renderRev();renderHeal();renderWax();updateWa();if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
+var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('mb_lang')}catch(e){}
+document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+
+/* header slides up smoothly */
+var hd=document.getElementById('top'),ly=window.scrollY;
+window.addEventListener('scroll',function(){var y=window.scrollY;hd.classList.toggle('shadow',y>10);if(y>ly&&y>260)hd.classList.add('hide');else hd.classList.remove('hide');ly=y},{passive:true});
+
+/* city */
+var CITY={zh:{de:'Zürich',en:'Zürich',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90'},sz:{de:'Schwyz',en:'Schwyz',ll:[47.0221349,8.6522027],sub:'Herrengasse 16'},lu:{de:'Lugano',en:'Lugano',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa'}};
+var city='zh';try{var c=localStorage.getItem('mb_city');if(CITY[c])city=c}catch(e){}
+function updateWa(){var l=L_(),n=CITY[city][l];
+  var msg=l==='de'?'Hallo Marina, ich möchte gerne einen Termin in '+n+' vereinbaren.':'Hello Marina, I would like to book an appointment in '+n+'.';
+  document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/41765407037?text='+encodeURIComponent(msg)});
+  document.querySelectorAll('.wa-lab').forEach(function(s){s.innerHTML=l==='de'?'Termin in '+n+' anfragen':'Book in '+n});
+}
+function setCity(c,fly){city=c;try{localStorage.setItem('mb_city',c)}catch(e){}
+  document.querySelectorAll('[data-city]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.city===c)});
+  updateWa();if(window._map&&fly){_map.flyTo(CITY[c].ll,15,{duration:1.2})}if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
+document.querySelectorAll('.city').forEach(function(b){b.addEventListener('click',function(){setCity(b.dataset.city,true)})});
+document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('.go'))return;setCity(b.dataset.city,true)});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setCity(b.dataset.city,true)}})});
+
+/* before / after */
+var BA={
+ lips:{imgs:['ba-lippen-1','ba-lippen-2','ba-lippen-3'],
+  de:{h:'Lippen-PMU',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['3 Zonen','CHF 400 statt 450']]},
+  en:{h:'Lip PMU',p:'Aquarelle or full lips: the shade is always chosen individually, to suit your wishes and your natural lip colour.',m:[['CHF 200','per zone'],['3 zones','CHF 400 instead of 450']]}},
+ brows:{imgs:['ba-brauen'],
+  de:{h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
+  en:{h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
+ liner:{imgs:['ba-lidstrich'],
+  de:{h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
+  en:{h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
+ skin:{imgs:['ba-haut-1','ba-haut-2','ba-haut-3'],
+  de:{h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
+  en:{h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}}
+};
+var baK='lips',baI=0,bimg=document.getElementById('baImg');
+function renderBA(){var d=BA[baK],t=d[L_()];
+  document.getElementById('baTxt').innerHTML='<div class="kick">'+(L_()==='de'?'Vorher · Nachher':'Before · after')+'</div><h3>'+t.h+'</h3><p>'+t.p+'</p><div class="meta">'+t.m.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('')+'</div><div><a class="btn solid wa" target="_blank" rel="noopener" href="https://wa.me/41765407037">'+(L_()==='de'?'Beratung anfragen':'Ask for advice')+'</a></div>';
+  bimg.alt=t.h+(L_()==='de'?' vorher und nachher':' before and after');
+  bimg.src='img/'+d.imgs[baI]+'.webp';
+  document.getElementById('baCount').textContent=(baI+1)+' / '+d.imgs.length;
+  document.getElementById('baPrev').disabled=baI===0;document.getElementById('baNext').disabled=baI===d.imgs.length-1;
+  document.querySelector('.ba .nav').style.display=d.imgs.length>1?'flex':'none';
+  updateWa();
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){baK=b.dataset.ba;baI=0;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});renderBA()})});
+document.getElementById('baPrev').onclick=function(){if(baI>0){baI--;renderBA()}};
+document.getElementById('baNext').onclick=function(){if(baI<BA[baK].imgs.length-1){baI++;renderBA()}};
+Object.keys(BA).forEach(function(k){BA[k].imgs.forEach(function(s){var i=new Image();i.src='img/'+s+'.webp'})});
+
+/* waxing */
+var WAX=[['ol','Oberlippe','Upper lip',15],['ki','Kinn','Chin',15],['ge','Gesicht komplett','Full face',35],['ac','Achseln','Underarms',30],['ua','Unterarme','Forearms',35],['ar','Arme komplett','Full arms',45],['us','Unterschenkel','Lower legs',45],['be','Beine komplett','Full legs',75],['bk','Bikini klassisch','Classic bikini',45],['br','Brazilian Bikini','Brazilian bikini',65]];
+var sel={};
+var wbox=document.getElementById('wax');
+WAX.forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=w[0];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){sel[w[0]]=!sel[w[0]];
+  if(sel[w[0]]){if(w[0]==='be')sel.us=false;if(w[0]==='us')sel.be=false;if(w[0]==='ar')sel.ua=false;if(w[0]==='ua')sel.ar=false;if(w[0]==='br')sel.bk=false;if(w[0]==='bk')sel.br=false;if(w[0]==='ge'){sel.ol=false;sel.ki=false}if(w[0]==='ol'||w[0]==='ki')sel.ge=false}
+  renderWax()});wbox.appendChild(b)});
+function renderWax(){var l=L_(),sum=0,price=0,combo='';
+  WAX.forEach(function(w){var b=wbox.querySelector('[data-k='+w[0]+']');b.innerHTML=(l==='de'?w[1]:w[2])+' <em>'+w[3]+'</em>';b.setAttribute('aria-pressed',!!sel[w[0]]);if(sel[w[0]])sum+=w[3]});
+  price=sum;
+  if(sel.be&&sel.br&&sel.ac){price=sum-75-65-30+150;combo=l==='de'?'Kombi: Beine komplett + Brazilian + Achseln':'Combo: full legs + Brazilian + underarms'}
+  else if(sel.be&&sel.br){price=sum-75-65+130;combo=l==='de'?'Kombi: Beine komplett + Brazilian':'Combo: full legs + Brazilian'}
+  else if(sel.br&&sel.ac){price=sum-65-30+90;combo=l==='de'?'Kombi: Brazilian + Achseln':'Combo: Brazilian + underarms'}
+  document.getElementById('waxTotal').textContent='CHF '+price;
+  document.getElementById('waxWas').innerHTML=combo?combo+' · <s>CHF '+sum+'</s>':'';
+  var s=document.getElementById('waxSave');s.textContent=sum-price>0?(l==='de'?'Sie sparen CHF ':'You save CHF ')+(sum-price):'';s.classList.toggle('on',sum-price>0);
+  var h='';if(!sum)h=l==='de'?'Tipp: Brazilian + Achseln zusammen kosten nur CHF 90.':'Tip: Brazilian + underarms together cost only CHF 90.';
+  else if(sel.br&&!sel.ac&&!sel.be)h=l==='de'?'Mit Achseln dazu: nur CHF 25 mehr.':'Add underarms for only CHF 25 more.';
+  else if(sel.be&&sel.br&&!sel.ac)h=l==='de'?'Mit Achseln dazu: nur CHF 20 mehr.':'Add underarms for only CHF 20 more.';
+  document.getElementById('waxHint').textContent=h;
+}
+
+/* healing */
+var HEAL={de:[['Direkt danach','Die Farbe wirkt kräftig und intensiver als das Endergebnis. Das ist normal.'],['Während der Heilung','Die Farbe wird Tag für Tag sanfter. Bitte nicht kratzen und die Pflegehinweise beachten.'],['Abgeheilt','Ein natürlicher, frischer Farbton, der zu Ihnen passt, jeden Morgen ohne Lippenstift.']],
+ en:[['Right after','The colour looks bold and more intense than the final result. That is normal.'],['While healing','The colour gets softer day by day. Please don\'t pick, and follow the aftercare advice.'],['Healed','A natural, fresh shade that suits you, every morning without lipstick.']]};
+var hr=document.getElementById('heal'),himg=document.getElementById('healImg');
+function renderHeal(){var v=+hr.value,t=HEAL[L_()][v];document.getElementById('healBox').innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p>';
+}
+hr.addEventListener('input',renderHeal);
+
+/* reviews */
+var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sagen kann. Deine Arbeit ist einfach unglaublich wunderschön. Du hast mir die Lippen gemacht. Diesen Wow-Effekt kann ich nicht beschreiben. Marina ist Profi und ich kann sie auf jeden Fall weiterempfehlen.',en:'Hello my dear Marina, I\'m writing to say thank you. Your work is simply incredibly beautiful. You did my lips. I can\'t describe that wow effect. Marina is a professional and I can definitely recommend her.',w:['Kundin, Lippen-PMU','Client, lip PMU']},
+ {de:'Vielen, vielen Dank. Ich bin froh, dass ich mich an Sie gewandt habe. Ich bin mit dem Ergebnis sehr zufrieden. Die Haut ist nach allen Behandlungen weich und geschmeidig. Sie sind eine wunderbare Kosmetikerin.',en:'Thank you so much. I\'m glad I came to you. I\'m very happy with the result. My skin is soft and supple after every treatment. You are a wonderful beautician.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments']},
+ {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great … I\'m so happy.',w:['Kundin, per WhatsApp','Client, via WhatsApp']}];
+var ri=0;
+function renderRev(){var r=REV[ri],l=L_();document.getElementById('revQ').textContent=r[l];document.getElementById('revWho').textContent=r.w[l==='de'?0:1];document.getElementById('revCount').textContent=(ri+1)+' / '+REV.length;document.getElementById('revPrev').disabled=ri===0;document.getElementById('revNext').disabled=ri===REV.length-1}
+document.getElementById('revPrev').onclick=function(){if(ri>0){ri--;renderRev()}};
+document.getElementById('revNext').onclick=function(){if(ri<REV.length-1){ri++;renderRev()}};
+
+/* map */
+try{
+  var map=L.map('map',{scrollWheelZoom:false,dragging:!matchMedia('(pointer:coarse)').matches,tap:false,zoomControl:true,attributionControl:true});
+  window._map=map;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  window._pins=Object.keys(CITY).map(function(k,i){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
+    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" fill="'+(on?'#9b2f4f':'#3b2630')+'"/><circle cx="14" cy="14" r="5" fill="#f8f1ed"/></svg><div class="lab">'+(i+1)+' · '+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
+    m.setIcon(m._mk());m.on('click',function(){setCity(k,true)});m.addTo(map);return m});
+  map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{padding:[60,60]});
+}catch(e){}
+
+/* reveal */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+
+setLang(q==='en'||q==='de'?q:(saved||'de'));
+setCity(city,false);
+})();
+</script>
+</body>
+</html>
