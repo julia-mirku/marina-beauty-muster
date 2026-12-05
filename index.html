@@ -201,6 +201,9 @@ html[data-l=en] .rev q{quotes:"“" "”"}
 .lcard span{color:var(--muted);font-size:15px}
 .lcard .go{margin-left:auto;font-weight:600;font-size:14px;color:var(--berry);text-decoration:none;white-space:nowrap;padding:8px 0}
 .lcard .go:hover{text-decoration:underline}
+.studio{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;box-shadow:var(--shadow);flex:none}
+.studio img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.studio figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,250,247,.92);color:var(--ink);font-size:14px;font-weight:600;border-radius:999px;padding:7px 14px}
 #map{border-radius:var(--r);overflow:hidden;min-height:440px;box-shadow:var(--shadow);background:var(--rose);z-index:1}
 #map .leaflet-tile-pane{filter:grayscale(.85) sepia(.28) hue-rotate(-28deg) saturate(1.5) brightness(1.06) contrast(.88)}
 .pin{position:relative;width:0;height:0}
@@ -337,6 +340,7 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
         <button class="tab" role="tab" data-ba="brows" aria-selected="false"><span lang="de">Brauen</span><span lang="en">Brows</span></button>
         <button class="tab" role="tab" data-ba="liner" aria-selected="false"><span lang="de">Wimpernkranz</span><span lang="en">Lash line</span></button>
         <button class="tab" role="tab" data-ba="skin" aria-selected="false"><span lang="de">Haut</span><span lang="en">Skin</span></button>
+        <button class="tab" role="tab" data-ba="lami" aria-selected="false"><span lang="de">Laminierung</span><span lang="en">Lamination</span></button>
       </div>
     </div>
     <div class="stage reveal">
@@ -374,6 +378,7 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
         <div class="row"><span><span lang="de">Microneedling + Peeling</span><span lang="en">Microneedling + peel</span></span><b>CHF 160</b></div>
         <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
         <div class="row hl"><span>Winter-Glow<small><span lang="de">Reinigung, BioRePeel, Maske · Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask · winter offer</span></small></span><b>CHF 110</b></div>
+        <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span></p>
       </div>
       <div class="pcard">
         <h3><span lang="de">Blick</span><span lang="en">Eyes &amp; brows</span></h3>
@@ -463,9 +468,10 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
     </div>
     <div class="grid reveal">
       <div class="lcards">
-        <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><span class="n">1</span><span><b>Zürich</b><span>Allmendstrasse 90, 8041 Zürich</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
+        <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><span class="n">1</span><span><b>Zürich</b><span>Allmendstrasse 90, 8041 Zürich<br><span lang="de">8 Min. zu Fuss ab Bahnhof Manegg</span><span lang="en">8 min walk from Manegg station</span></span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
         <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><span class="n">2</span><span><b>Schwyz</b><span>Herrengasse 16, 6430 Schwyz</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
         <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><span class="n">3</span><span><b>Lugano</b><span>Via Sole 11, 6942 Savosa</span></span><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route</span><span lang="en">Directions</span> →</a></div>
+        <figure class="studio"><img src="img/studio.webp" alt="" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span></figcaption></figure>
       </div>
       <div id="map" aria-label="Karte"></div>
     </div>
@@ -484,7 +490,7 @@ footer .small{width:100%;font-size:13px;color:#c9adb5;border-top:1px solid rgba(
     <div class="links">
       <a href="tel:+41765407037">+41 76 540 70 37</a>
       <a href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/search/top?q=Beauty%20by%20Maryna%20CH" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.facebook.com/p/Beauty-by-Maryna-CH-61565594343445/" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span lang="de">Karte</span><span lang="en">Map</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
   </div>
@@ -523,15 +529,18 @@ var BA={
  lips:{imgs:['ba-lippen-1','ba-lippen-2','ba-lippen-3'],
   de:{st:["Beratung: Farbton passend zu Ihren Wünschen und Ihrer Lippenfarbe", "Behandlung mit Pigmenten von Swiss Color oder Perma Blend", "Heilung: Die Farbe wird sanfter und wirkt natürlich"],h:'Lippen-PMU',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['3 Zonen','CHF 400 statt 450']]},
   en:{st:["Consultation: a shade that suits your wishes and lip colour", "Treatment with Swiss Color or Perma Blend pigments", "Healing: the colour softens and looks natural"],h:'Lip PMU',p:'Aquarelle or full lips: the shade is always chosen individually, to suit your wishes and your natural lip colour.',m:[['CHF 200','per zone'],['3 zones','CHF 400 instead of 450']]}},
- brows:{imgs:['ba-brauen'],
+ brows:{imgs:['ba-brauen','ba-brauen-2'],
   de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an", "Technik: Powder oder Ombré, weich schattiert", "Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Morgens nichts nachzeichnen, die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
   en:{st:["Shape: I fit the brows to your face", "Technique: powder or ombré, softly shaded", "Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to your face. No more pencilling in every morning, they are simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
- liner:{imgs:['ba-lidstrich'],
+ liner:{imgs:['ba-lidstrich','ba-lidstrich-2','ba-lidstrich-3'],
   de:{st:["Feiner Strich direkt im Wimpernkranz", "Wimpern wirken dichter, der Blick offener", "Kein verschmierter Lidstrich mehr"],h:'Wimpernkranz',p:'Ein feiner Strich zwischen den Wimpern lässt sie dichter wirken und öffnet den Blick, ganz ohne Mascara-Spuren.',m:[['ab CHF 200','Eyeliner'],['CHF 100','Wimpernlaminierung']]},
   en:{st:["A fine line right in the lash line", "Lashes look fuller, eyes look more open", "No more smudged eyeliner"],h:'Lash line',p:'A fine line between the lashes makes them look fuller and opens up the eyes, with no smudged mascara.',m:[['from CHF 200','eyeliner'],['CHF 100','lash lamination']]}},
- skin:{imgs:['ba-haut-1','ba-haut-2','ba-haut-3'],
+ skin:{imgs:['ba-haut-1','ba-haut-2','ba-haut-3','ba-haut-4'],
   de:{st:["Reinigung bereitet die Haut optimal vor", "Peeling oder Microneedling erneuert das Hautbild", "Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
-  en:{st:["Cleansing prepares the skin", "A peel or microneedling renews the skin", "A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}}
+  en:{st:["Cleansing prepares the skin", "A peel or microneedling renews the skin", "A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}},
+ lami:{imgs:['lami-wimpern-1','lami-wimpern-2'],
+  de:{st:["Die Härchen werden sanft vorbereitet", "Lifting und Fixierung in der gewünschten Form", "Das Wimpernlifting hält im Schnitt 6–8 Wochen"],h:'Laminierung',p:'Ihre eigenen Wimpern und Brauen werden in Form gebracht und wirken länger, dichter und gepflegt.',m:[['CHF 100','Wimpern'],['CHF 80','Brauen']]},
+  en:{st:["The hairs are gently prepared", "Lifted and set in the shape you want", "A lash lift lasts 6–8 weeks on average"],h:'Lamination',p:'Your own lashes and brows are shaped so they look longer, fuller and well groomed.',m:[['CHF 100','lashes'],['CHF 80','brows']]}}
 };
 var baK='lips',baI=0,bimg=document.getElementById('baImg');
 function renderBA(){var d=BA[baK],t=d[L_()];
