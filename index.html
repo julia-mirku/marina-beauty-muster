@@ -212,7 +212,6 @@ section{scroll-margin-top:80px}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl);align-items:stretch}
 .ph{border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2)}
 .ph img{width:100%;height:100%;object-fit:cover}
-.about{background:#173539}
 .about .ph{background:#EADBD3;padding:14px;border-radius:22px;box-shadow:var(--shadow-card)}
 .about .ph img{border-radius:12px}
 .about .txt{display:flex;flex-direction:column;justify-content:center}
@@ -396,6 +395,43 @@ html.fx .nofx-only{display:none!important}
   .rev .box{min-height:400px}
   .chip{padding:0 12px;font-size:14.5px}
 }
+
+/* hover / tap: everything reacts softly (05.12 Julia) */
+.pcard,.offer,.book,.stagebox,.also,.ticks>div,.lcard,.pnav,.sum{transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
+.also:hover,.also:active,.pcard:hover,.pcard:active,.book:hover,.book:active,.stagebox:hover,.stagebox:active{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.offer:hover,.offer:active{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.row{border-radius:8px;transition:background-color var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out)}
+.row:not(.hl):hover,.row:not(.hl):active{background:oklch(0.955 0.018 78 / 0.05);box-shadow:0 0 0 8px oklch(0.955 0.018 78 / 0.05)}
+.row:hover b,.row:active b{color:var(--color-accent)}
+.steps li{transition:color var(--dur-short) var(--ease-out)}
+.steps li::before{transition:width var(--dur-short) var(--ease-out)}
+.steps li:hover,.steps li:active{color:var(--color-ink)}
+.steps li:hover::before,.steps li:active::before{width:16px}
+.ticks>div{border-radius:12px;padding:10px 12px;margin:-10px -12px}
+.ticks>div:hover,.ticks>div:active{background:oklch(0.955 0.018 78 / 0.05);transform:translateY(-2px)}
+.meta span{transition:transform var(--dur-short) var(--ease-out)}
+.meta span:hover,.meta span:active{transform:translateY(-2px)}
+.meta span:hover b,.meta span:active b{color:var(--color-accent)}
+.lcard:hover,.lcard:active{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.lcard:not([aria-pressed=true]):hover{border-color:rgba(226,173,163,.5)}
+.lcard img,.ph img,.studio img,.hero__ph img{transition:transform .6s var(--ease-out)}
+.lcard:hover img,.studio:hover img,.hero__ph:hover img,.about .ph:hover img{transform:scale(1.03)}
+.about .ph{transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out)}
+.about .ph:hover{transform:translateY(-3px)}
+.marks span{transition:color var(--dur-short) var(--ease-out)}
+.marks span:hover{color:var(--color-ink)}
+.rev .box q{transition:color var(--dur-short) var(--ease-out)}
+#map{cursor:pointer}
+#map .leaflet-container,#map.leaflet-container{cursor:pointer}
+.gmap{position:absolute;right:12px;bottom:12px;z-index:500;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--radius-pill);background:var(--color-paper);color:var(--color-ink);font-size:14px;text-decoration:none;box-shadow:var(--shadow-card);transition:background-color var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
+.gmap:hover,.gmap:active{background:var(--color-paper-3);transform:translateY(-2px)}
+.mapwrap{position:relative}
+.pin .dot,.pin .lab{transition:transform var(--dur-short) var(--ease-out)}
+.pin:hover .dot,.pin:hover .lab{transform:translateY(-3px)}
+/* soft transitions between neighbouring blocks of one palette */
+.about{background:linear-gradient(to bottom,var(--color-paper) 0,#173539 160px)}
+.heal{background:linear-gradient(to bottom,oklch(0.295 0.04 210) 0,oklch(0.295 0.04 210) calc(100% - 180px),var(--color-paper) 100%)}
+@media (prefers-reduced-motion:reduce){.pcard,.offer,.book,.stagebox,.ticks>div,.lcard,.meta span,.about .ph,.gmap,.pin .dot,.pin .lab,.lcard img,.ph img,.studio img,.hero__ph img{transition:none}.lcard:hover img,.studio:hover img,.hero__ph:hover img,.about .ph:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -622,7 +658,7 @@ html.fx .nofx-only{display:none!important}
       <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><img src="img/ort-lugano.webp" alt="Lugano" width="900" height="1200" loading="lazy"><h3>Lugano (Savosa)</h3><p class="ad">Via Sole 11, 6942 Savosa</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
     </div>
     <div class="mapgrid reveal">
-      <div id="map" aria-label="Karte" data-a-de="Karte" data-a-en="Map"></div>
+      <div class="mapwrap"><div id="map" aria-label="Karte" data-a-de="Karte" data-a-en="Map"></div><a class="gmap" id="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">In Google Maps öffnen</span><span lang="en">Open in Google Maps</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       <figure class="studio"><img src="img/studio.webp" alt="Behandlungsraum von Marina Beauty" data-alt-de="Behandlungsraum von Marina Beauty" data-alt-en="Treatment room at Marina Beauty" width="900" height="854" loading="lazy"><figcaption><span lang="de">Ein Blick ins Studio</span><span lang="en">A look inside the studio</span></figcaption></figure>
     </div>
     <div class="book reveal">
@@ -656,7 +692,9 @@ function setLang(l){root.dataset.l=l;root.lang=l;document.title=l==='de'?'Marina
 var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('mb_lang')}catch(e){}
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 
-var CITY={zh:{de:'Zürich',en:'Zürich',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90'},sz:{de:'Schwyz',en:'Schwyz',ll:[47.0221349,8.6522027],sub:'Herrengasse 16'},lu:{de:'Lugano',en:'Lugano',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa'}};
+function gmUrl(k){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CITY[k].q)}
+function gmOpen(k){window.open(gmUrl(k),'_blank','noopener')}
+var CITY={zh:{de:'Zürich',en:'Zürich',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90',q:'Allmendstrasse 90, 8041 Zürich'},sz:{de:'Schwyz',en:'Schwyz',ll:[47.0221349,8.6522027],sub:'Herrengasse 16',q:'Herrengasse 16, 6430 Schwyz'},lu:{de:'Lugano',en:'Lugano',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa',q:'Via Sole 11, 6942 Savosa'}};
 var city='zh';try{var c=localStorage.getItem('mb_city');if(CITY[c])city=c}catch(e){}
 function updateWa(){var l=L_(),n=CITY[city][l];
   var msg=l==='de'?'Hallo Marina, ich möchte gerne einen Termin in '+n+' vereinbaren.':'Hello Marina, I would like to book an appointment in '+n+'.';
@@ -666,7 +704,7 @@ function updateWa(){var l=L_(),n=CITY[city][l];
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setCity(c,fly){city=c;try{localStorage.setItem('mb_city',c)}catch(e){}
   document.querySelectorAll('[data-city]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.city===c)});
-  updateWa();if(window._map&&fly){reduce?_map.setView(CITY[c].ll,15):_map.flyTo(CITY[c].ll,15,{duration:1.2})}if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
+  updateWa();var gl=document.getElementById('gmap');if(gl)gl.href=gmUrl(c);if(window._map&&fly){reduce?_map.setView(CITY[c].ll,15):_map.flyTo(CITY[c].ll,15,{duration:1.2})}if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
 document.querySelectorAll('.city').forEach(function(b){b.addEventListener('click',function(){setCity(b.dataset.city,true)})});
 document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('.go'))return;setCity(b.dataset.city,true)});b.addEventListener('keydown',function(e){if(e.target!==b)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setCity(b.dataset.city,true)}})});
 
@@ -744,7 +782,8 @@ try{
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   window._pins=Object.keys(CITY).map(function(k){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
     m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+''+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+(on?ACC:OFF)+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
-    m.setIcon(m._mk());m.on('click',function(){setCity(k,true)});m.addTo(map);return m});
+    m.setIcon(m._mk());m.on('click',function(e){setCity(k,false);gmOpen(k);if(e.originalEvent)L.DomEvent.stop(e.originalEvent)});m.addTo(map);return m});
+  map.on('click',function(){gmOpen(city)});
   map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{paddingTopLeft:[20,80],paddingBottomRight:[150,20]});
 }catch(e){}
 
@@ -790,6 +829,7 @@ var fab=document.querySelector('.fab');addEventListener('scroll',function(){fab.
 setLang(q==='en'||q==='de'?q:(saved||'de'));
 setCity(city,false);
 })();
+document.addEventListener('touchstart',function(){},{passive:true});
 </script>
 </body>
 </html>
