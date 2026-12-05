@@ -16,9 +16,9 @@
 /* Hallmark · custom direction "Morgen am See": deep lake-teal ground, first-light ink, one apricot dawn accent · Melodrama + Switzer · photos lead */
 /* Critique: the last draft was powder paper + serif + white cards, the AI template; this one is built from her promise (wake up beautiful) and her three lakeside studios, scenes carry the colour */
 :root{
-  --color-paper:oklch(0.975 0.008 190);
-  --color-paper-2:oklch(0.95 0.014 195);
-  --color-paper-3:oklch(0.915 0.02 198);
+  --color-paper:#F6F0E8;
+  --color-paper-2:#EFE7DC;
+  --color-paper-3:#E6DBCD;
   --color-ink:oklch(0.27 0.036 212);
   --color-ink-2:oklch(0.38 0.034 212);
   --color-muted:oklch(0.5 0.026 210);
@@ -26,6 +26,8 @@
   --color-accent:#E2ADA3;
   --color-accent-hover:#ECC0B7;
   --color-accent-strong:#B0645A;
+  --color-brass:#A8865A;
+  --color-brass-ink:#7A5F3E;
   --color-accent-ink:oklch(0.25 0.04 212);
   --color-on-ink:oklch(0.975 0.008 80);
   --color-focus:oklch(0.55 0.12 30);
@@ -225,7 +227,7 @@ section{scroll-margin-top:80px}
 /* reviews: scene behind */
 .rev{position:relative;isolation:isolate;padding-block:96px}
 .rev__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.rev::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,oklch(0.975 0.008 190 / 0.9),oklch(0.975 0.008 190 / 0.72) 60%,oklch(0.975 0.008 190 / 0.5))}
+.rev::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(246,240,232,.92),rgba(246,240,232,.74) 60%,rgba(246,240,232,.5))}
 .rev .box{max-width:640px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .rev q{display:block;font:400 clamp(18px,1.6vw,22px)/1.6 var(--font-body);quotes:"„" "“"}
 html[data-l=en] .rev q{quotes:"“" "”"}
@@ -435,20 +437,19 @@ html.fx .nofx-only{display:none!important}
 @media (prefers-reduced-motion:reduce){.pcard,.offer,.book,.stagebox,.ticks>div,.lcard,.meta span,.about .ph,.gmap,.pin .dot,.pin .lab,.lcard img,.ph img,.studio img,.hero__ph img{transition:none}.lcard:hover img,.studio:hover img,.hero__ph:hover img,.about .ph:hover img{transform:none}}
 
 /* fog backdrop (Higgsfield, atmosphere only) + soft varying veils per block (05.12 Julia: lighter, not one flat background) */
-html{background:#EEF3F2}
+html{background:#F6F0E8}
 body{background:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#EEF3F2 url(img/bg-nebel.webp) center/cover no-repeat}
-@media (max-width:760px){body::before{background-image:url(img/bg-nebel-s.webp)}}
-.draft{background:rgba(232,240,239,.94)}
-.top{background:rgba(247,250,249,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.hero{background:linear-gradient(to bottom,rgba(247,250,249,.34),rgba(247,250,249,.62))}
-.ba{background:linear-gradient(to bottom,rgba(247,250,249,.62),rgba(236,245,246,.55) 50%,rgba(247,250,249,.62))}
-.lipfx{background:linear-gradient(to bottom,rgba(247,250,249,.62),rgba(250,238,235,.6) 50%,rgba(247,250,249,.62))}
-.prices{background:linear-gradient(to bottom,rgba(247,250,249,.62),rgba(247,250,249,.74) 50%,rgba(247,250,249,.62))}
-.about{background:linear-gradient(to bottom,rgba(247,250,249,.62),rgba(248,242,236,.6) 50%,rgba(247,250,249,.62))}
-.heal{background:linear-gradient(to bottom,rgba(247,250,249,.62),rgba(250,238,235,.6) 50%,rgba(247,250,249,.62))}
-.loc{background:linear-gradient(to bottom,rgba(247,250,249,.62),rgba(240,246,246,.7) 60%,rgba(236,243,243,.78))}
-footer{background:rgba(232,240,239,.86)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#F6F0E8 url(img/leinen.webp) 0 0/688px 384px repeat}
+.draft{background:rgba(236,227,215,.95)}
+.top{background:rgba(246,240,232,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+.ba{background:linear-gradient(to bottom,rgba(246,240,232,.5),rgba(222,233,229,.55) 50%,rgba(246,240,232,.5))}
+.lipfx{background:linear-gradient(to bottom,rgba(246,240,232,.5),rgba(243,224,217,.55) 50%,rgba(246,240,232,.5))}
+.prices{background:linear-gradient(to bottom,rgba(246,240,232,.5),rgba(236,226,212,.55) 50%,rgba(246,240,232,.5))}
+.about{background:linear-gradient(to bottom,rgba(246,240,232,.5),rgba(240,229,215,.55) 50%,rgba(246,240,232,.5))}
+.heal{background:linear-gradient(to bottom,rgba(246,240,232,.5),rgba(243,224,217,.55) 50%,rgba(246,240,232,.5))}
+.loc{background:linear-gradient(to bottom,rgba(246,240,232,.5),rgba(222,233,229,.6) 60%,rgba(232,236,230,.75))}
+footer{background:rgba(236,227,215,.92)}
 
 /* 05.12 abends: kompakter Kartenblock, schmaler Footer */
 .mapgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
@@ -542,6 +543,43 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
 @media (max-width:900px){.cmpgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-l)}}
 @media (max-width:620px){.pcard{padding:24px 20px}.pcard h3{font-size:26px}html[data-l=ru] h2{font-size:30px}}
 @media (max-width:380px){.pcard h3{font-size:23px}}
+
+/* v17 (05.12 Julia: premium like Icon Nails) - one atmospheric Higgsfield scene across the hero, palette from it, linen texture */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(640px,calc(100svh - 122px),860px);padding-block:var(--space-xl)}
+.hero__bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(246,240,232,.9) 0%,rgba(246,240,232,.72) 32%,rgba(246,240,232,.22) 52%,rgba(246,240,232,0) 64%),linear-gradient(to bottom,rgba(246,240,232,0) 72%,rgba(246,240,232,.85) 100%)}
+.eyebrow{display:flex;align-items:center;gap:14px;white-space:nowrap;margin:0 0 var(--space-l);font:500 13px/1.2 var(--font-body);letter-spacing:.32em;text-transform:uppercase;color:var(--color-brass-ink)}
+.eyebrow .ln{flex:none;width:44px;height:1px;background:var(--color-brass)}
+.eyebrow .sep{display:inline-block;width:1px;height:1em;background:currentColor;opacity:.45;margin:0 .7em;vertical-align:-.15em}
+.hero__ph{justify-self:end;width:min(100%,360px);aspect-ratio:4/5;min-height:0;max-height:none;padding:8px;background:rgba(246,240,232,.5);border:1px solid rgba(168,134,90,.6);border-radius:24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 34px 60px -34px rgba(36,48,46,.55)}
+.hero__ph img{border-radius:16px}
+.hero__ph figcaption{left:20px;bottom:20px}
+.hero .offer{border:1px solid rgba(168,134,90,.35)}
+.hero .offer .t{color:var(--color-brass-ink);letter-spacing:.04em}
+.ainote{position:absolute;right:16px;bottom:12px;margin:0;font-size:12px;line-height:1.2;color:rgba(36,48,46,.6);background:rgba(246,240,232,.6);padding:4px 10px;border-radius:var(--radius-pill)}
+@media (max-width:900px){
+ .hero{display:block;min-height:0;padding-top:0}
+ .hero__bg{position:relative;inset:auto;z-index:auto;display:block;height:320px;object-position:58% 50%;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+ .hero::before{background:linear-gradient(to bottom,rgba(246,240,232,0) 240px,rgba(246,240,232,.7) 340px,rgba(246,240,232,.6) 100%)}
+ .hero__in{margin-top:-28px;position:relative}
+ .hero__ph{justify-self:center;width:min(100%,420px)}
+ .ainote{top:12px;bottom:auto}
+ .eyebrow .ebn{display:none}
+}
+@media (max-width:620px){
+ .hero{padding:0 0 var(--space-l)}
+ .hero__bg{height:300px}
+ .hero::before{background:linear-gradient(to bottom,rgba(246,240,232,0) 220px,rgba(246,240,232,.7) 300px,rgba(246,240,232,.6) 100%)}
+ .hero__in{margin-top:-8px}
+ .eyebrow{order:0;margin:0 20px;font-size:12px;letter-spacing:.26em;gap:12px}
+ .eyebrow .ln{width:28px}
+ .eyebrow .ebn{display:none}
+ .hero h1{margin-top:var(--space-s)}
+ .hero__ph{order:6;justify-self:auto;align-self:center;width:calc(100% - 40px);max-width:420px;height:auto;aspect-ratio:4/5;margin:var(--space-l) 20px 0;padding:6px;border-radius:22px}
+ .hero__ph img{border-radius:16px;object-position:50% 45%}
+ .ainote{top:10px;right:10px;font-size:11px}
+}
+@media (max-width:380px){.prices .row small{font-size:12.5px}html[data-l=ru] h2{font-size:27px}html[data-l=ru] .cmp-side h3{font-size:30px}}
 </style>
 </head>
 <body>
@@ -567,8 +605,10 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
 
 <main id="start">
 <section class="hero">
+  <picture><source media="(max-width:900px)" srcset="img/hero-szene-s.webp"><img class="hero__bg" src="img/hero-szene.webp" alt="" width="2400" height="1340" fetchpriority="high" decoding="async"></picture>
   <div class="wrap hero__in">
     <div class="hero__txt">
+      <p class="eyebrow"><span class="ln" aria-hidden="true"></span><span><span class="ebn">Marina Beauty<span class="sep" aria-hidden="true"></span></span><span lang="de">Permanent Make-up</span><span lang="en">Permanent make-up</span><span lang="ru">Перманентный макияж</span></span></p>
       <h1><span lang="de">Schon beim Aufwachen schön</span><span lang="en">Wake up beautiful</span><span lang="ru">Красивая уже с утра</span></h1>
       <p class="lead"><span lang="de">Mit Permanent-Make-up, Laminierung und Gesichtsbehandlungen unterstreiche ich Ihre natürliche Schönheit – in meinen drei Studios in Zürich, Schwyz und Lugano.</span><span lang="en">I bring out your natural beauty with permanent make-up, lamination and facial treatments at my three studios across Switzerland.</span><span lang="ru">С помощью перманентного макияжа, ламинирования и ухода за лицом я подчёркиваю вашу естественную красоту — в трёх моих студиях: в Цюрихе, Швице и Лугано.</span></p>
       <div class="cities" role="group" aria-label="Studio wählen" data-a-de="Studio wählen" data-a-en="Choose a studio" data-a-ru="Выберите студию">
@@ -589,6 +629,7 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
     </div>
     <figure class="hero__ph"><img src="img/hero-arbeit.webp" alt="Augenbrauen und Lippen, Arbeit von Marina Beauty" data-alt-de="Augenbrauen und Lippen, Arbeit von Marina Beauty" data-alt-en="Brows and lips, work by Marina Beauty" data-alt-ru="Брови и губы, работа Marina Beauty" width="784" height="981" fetchpriority="high"><figcaption><span lang="de">Brauen und Lippen aus dem Studio</span><span lang="en">Brows and lips from the studio</span><span lang="ru">Брови и губы — работы студии</span></figcaption></figure>
   </div>
+  <p class="ainote"><span lang="de">Stimmungsbild (KI)</span><span lang="en">Mood image (AI)</span><span lang="ru">Атмосферное фото (ИИ)</span></p>
 </section>
 
 <section class="sec ba" id="ergebnisse">
