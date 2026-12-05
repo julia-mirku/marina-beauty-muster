@@ -22,9 +22,9 @@
   --color-ink:oklch(0.955 0.018 78);
   --color-ink-2:oklch(0.87 0.022 78);
   --color-muted:oklch(0.78 0.03 200);
-  --color-rule:oklch(0.955 0.018 78 / 0.12);
-  --color-accent:oklch(0.83 0.105 62);
-  --color-accent-hover:oklch(0.88 0.09 66);
+  --color-rule:oklch(0.8 0.03 60 / 0.18);
+  --color-accent:#E2ADA3;
+  --color-accent-hover:#ECC0B7;
   --color-accent-ink:oklch(0.25 0.04 212);
   --color-focus:oklch(0.9 0.12 80);
   --color-scrim:oklch(0.22 0.035 212 / 0.62);
@@ -194,8 +194,8 @@ section{scroll-margin-top:80px}
 .chip{display:flex;justify-content:space-between;align-items:center;text-align:left;font:500 15px/1.2 var(--font-body);color:var(--color-ink);background:none;border:1px solid var(--color-rule);border-radius:var(--radius-pill);min-height:44px;padding:0 16px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
 .chip em{font-style:normal;color:var(--color-muted);margin-left:6px;font-variant-numeric:tabular-nums}
 .chip:hover{border-color:oklch(0.955 0.018 78 / 0.5)}
-.chip[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
-.chip[aria-pressed=true] em{color:var(--color-accent-ink)}
+.chip[aria-pressed=true]{background:rgba(226,173,163,.16);color:var(--color-ink);border-color:#E2ADA3}
+.chip[aria-pressed=true] em{color:var(--color-ink-2)}
 .sum{justify-content:center}
 .sum .lab{font-size:15px;color:var(--color-muted)}
 .sum .total{font:500 56px/1 var(--font-body);letter-spacing:-0.01em;margin:10px 0;font-variant-numeric:lining-nums tabular-nums}
@@ -212,6 +212,9 @@ section{scroll-margin-top:80px}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl);align-items:stretch}
 .ph{border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2)}
 .ph img{width:100%;height:100%;object-fit:cover}
+.about{background:#173539}
+.about .ph{background:#EADBD3;padding:14px;border-radius:22px;box-shadow:var(--shadow-card)}
+.about .ph img{border-radius:12px}
 .about .txt{display:flex;flex-direction:column;justify-content:center}
 .about blockquote{margin:var(--space-l) 0 var(--space-m);font:500 clamp(26px,2.6vw,34px)/1.2 var(--font-display);color:var(--color-ink)}
 .ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-m) var(--space-l);margin-top:var(--space-l)}
@@ -225,6 +228,9 @@ section{scroll-margin-top:80px}
 .rev .box{max-width:640px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l)}
 .rev q{display:block;font:400 clamp(18px,1.6vw,22px)/1.6 var(--font-body);quotes:"„" "“"}
 html[data-l=en] .rev q{quotes:"“" "”"}
+.dbr{display:none}
+@media (max-width:760px){.dbr{display:inline}}
+#revQ{white-space:pre-line}
 .rev .who{margin-top:var(--space-m);color:var(--color-ink-2)}
 .rev .orig{font-size:14px;color:var(--color-muted);margin-top:4px}
 .ctrl{display:flex;align-items:center;gap:6px}
@@ -294,7 +300,7 @@ footer .small a{text-decoration:underline}
 html:not(.fx) .fx-only{display:none!important}
 html.fx .nofx-only{display:none!important}
 .fxbtn{margin-left:10px;font:500 13px/1 var(--font-body);color:var(--color-ink);background:var(--color-paper-3);border:0;border-radius:var(--radius-pill);min-height:32px;padding:0 14px;cursor:pointer;vertical-align:middle}
-.fxbtn[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink)}
+.fxbtn[aria-pressed=true]{background:rgba(226,173,163,.16);box-shadow:inset 0 0 0 1px #E2ADA3}
 .ba__head:has(.brow){flex-direction:column;align-items:flex-start}
 .brow{display:block;width:min(300px,70vw);height:auto;margin-bottom:var(--space-s);overflow:visible}
 .brow path{fill:none;stroke:var(--color-accent);stroke-linecap:round}
@@ -394,7 +400,7 @@ html.fx .nofx-only{display:none!important}
 </head>
 <body>
 <script>(function(){var d=document.documentElement;d.classList.add('js');var f=new URLSearchParams(location.search).get('fx'),v=null;try{v=localStorage.getItem('mb_fx')}catch(e){}if(f==='0'||f==='1')v=f;if(v!=='0')d.classList.add('fx')})()</script>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We'll put it online under your own domain.</span><button type="button" class="fxbtn" id="fxBtn" aria-pressed="true"><span lang="de">Effekte: an</span><span lang="en">Effects: on</span></button></div>
+<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht.<br class="dbr"> Gefällt er Ihnen?<br class="dbr"> Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only.<br class="dbr"> Like it?<br class="dbr"> We'll put it online under your own domain.</span><button type="button" class="fxbtn" id="fxBtn" aria-pressed="true"><span lang="de">Effekte: an</span><span lang="en">Effects: on</span></button></div>
 
 <header class="top" id="top">
   <div class="wrap hbar">
@@ -456,7 +462,7 @@ html.fx .nofx-only{display:none!important}
       </div>
       <div class="cmp-side">
         <h3><span lang="de">Powder Brows</span><span lang="en">Powder brows</span></h3>
-        <p><span lang="de">Dieselbe Kundin vorher und nachher. Schieben Sie den Regler nach links oder rechts.</span><span lang="en">The same client before and after. Drag the slider left or right.</span></p>
+        <p><span lang="de">Dieselbe Kundin vorher und nachher.<br>Schieben Sie den Regler nach links oder rechts.</span><span lang="en">The same client before and after.<br>Drag the slider left or right.</span></p>
         <div class="meta"><span><b>CHF 200</b><span lang="de">Powder / Ombré</span><span lang="en">powder / ombré</span></span></div>
         <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Termin anfragen</span><span lang="en">Book now</span></a>
       </div>
@@ -484,7 +490,7 @@ html.fx .nofx-only{display:none!important}
   <div class="wrap split">
     <div class="txt reveal">
       <h2><span lang="de">Farbe, die zu Ihnen passt</span><span lang="en">A shade that suits you</span></h2>
-      <p class="lead"><span lang="de">Scrollen Sie weiter, dann bekommen die Lippen Farbe. Tippen Sie auf einen Farbton, um ihn zu sehen.</span><span lang="en">Keep scrolling and the lips take on colour. Tap a shade to see it.</span></p>
+      <p class="lead"><span lang="de">Scrollen Sie weiter, dann bekommen die Lippen Farbe.<br>Tippen Sie auf einen Farbton, um ihn zu sehen.</span><span lang="en">Keep scrolling and the lips take on colour.<br>Tap a shade to see it.</span></p>
       <div class="drops" role="group" aria-label="Farbton" data-a-de="Farbton" data-a-en="Shade">
         <button type="button" class="drop" data-shade="rose" aria-pressed="false"><i style="background:oklch(0.69 0.12 12)"></i>Rosé</button>
         <button type="button" class="drop" data-shade="berry" aria-pressed="false"><i style="background:oklch(0.52 0.14 5)"></i><span lang="de">Beere</span><span lang="en">Berry</span></button>
@@ -534,7 +540,7 @@ html.fx .nofx-only{display:none!important}
         <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
         <div class="row hl"><span><span lang="de">Winter-Glow</span><span lang="en">Winter Glow</span><small><span lang="de">Reinigung, BioRePeel, Maske, Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask, winter offer</span></small></span><b>CHF 110</b></div>
         <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span></p>
-        <div class="also"><p><span lang="de"><b>Ausserdem:</b> Sugaring, Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause. Die Preise nenne ich Ihnen gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, brow and lash tinting, carboxytherapy and professional KART home care. Message me on WhatsApp for a price.</span></p>
+        <div class="also"><p><span lang="de"><b>Ausserdem:</b> Sugaring, Färben von Brauen und Wimpern, Carboxytherapie und professionelle KART-Pflege für zu Hause.<br>Die Preise nenne ich Ihnen gerne per WhatsApp.</span><span lang="en"><b>Also:</b> sugaring, brow and lash tinting, carboxytherapy and professional KART home care.<br>Message me on WhatsApp for a price.</span></p>
           <a class="btn ghost wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Ask for a price</span></a></div>
       </div>
     </div>
@@ -542,7 +548,7 @@ html.fx .nofx-only{display:none!important}
     <div class="wax reveal">
       <div class="pcard">
         <h3><span lang="de">Ihr Waxing, selbst zusammengestellt</span><span lang="en">Build your own waxing package</span></h3>
-        <p class="sub" style="margin-bottom:0"><span lang="de">Tippen Sie die Zonen an. Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the areas you want. Combo prices are applied automatically.</span></p>
+        <p class="sub" style="margin-bottom:0"><span lang="de">Tippen Sie die Zonen an.<br>Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the areas you want.<br>Combo prices are applied automatically.</span></p>
         <div class="chips" id="wax"></div>
       </div>
       <div class="pcard sum" aria-live="polite">
@@ -563,7 +569,7 @@ html.fx .nofx-only{display:none!important}
     <div class="txt reveal">
       <h2><span lang="de">Mit viel Liebe zum Detail</span><span lang="en">Love in every detail</span></h2>
       <blockquote><span lang="de">„Mir ist es wichtig, dass sich jede Frau schön, gepflegt und selbstbewusst fühlt.“</span><span lang="en">“I want every woman to feel beautiful, cared for and confident.”</span></blockquote>
-      <p class="lead"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen. So entsteht ein harmonischer Look, der lange hält.</span><span lang="en">We choose the shape and colour together to suit your features, for a balanced, natural look that lasts.</span></p>
+      <p class="lead"><span lang="de">Form und Farbe wähle ich mit Ihnen gemeinsam, passend zu Ihren Gesichtszügen.<br>So entsteht ein harmonischer Look, der lange hält.</span><span lang="en">We choose the shape and colour together to suit your features, for a balanced, natural look that lasts.</span></p>
       <div class="ticks">
         <div><b><span lang="de">Hochwertige Pigmente</span><span lang="en">High-quality pigments</span></b><span lang="de">Swiss Color und Perma Blend – für ein sicheres und lang anhaltendes Ergebnis.</span><span lang="en">Swiss Color and Perma Blend, for a safe and long-lasting result.</span></div>
         <div><b><span lang="de">Farbe nach Mass</span><span lang="en">Colour matched to you</span></b><span lang="de">Abgestimmt auf Ihre Wünsche und Ihre natürliche Lippenfarbe.</span><span lang="en">Matched to your preferences and your natural lip colour.</span></div>
@@ -593,7 +599,7 @@ html.fx .nofx-only{display:none!important}
   <div class="wrap split">
     <div class="txt reveal">
       <h2><span lang="de">Keine Sorge, wenn die Farbe anfangs kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span></h2>
-      <p class="lead" style="margin-top:var(--space-m)"><span lang="de">Direkt nach der Behandlung wirkt die Farbe der Lippen intensiver. Während der Heilung wird sie sanfter und ganz natürlich. Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the lip colour looks more intense. As it heals, it softens and looks completely natural. Move the slider:</span></p>
+      <p class="lead" style="margin-top:var(--space-m)"><span lang="de">Direkt nach der Behandlung wirkt die Farbe der Lippen intensiver.<br>Während der Heilung wird sie sanfter und ganz natürlich.<br>Ziehen Sie den Regler:</span><span lang="en">Right after the treatment the lip colour looks more intense.<br>As it heals, it softens and looks completely natural.<br>Move the slider:</span></p>
       <div class="slider">
         <input type="range" min="0" max="2" step="1" value="0" id="heal" aria-label="Heilung" data-a-de="Heilung" data-a-en="Healing">
         <div class="marks"><span><span lang="de">Direkt danach</span><span lang="en">Right after</span></span><span><span lang="de">Heilung</span><span lang="en">Healing</span></span><span><span lang="de">Abgeheilt</span><span lang="en">Healed</span></span></div>
@@ -608,7 +614,7 @@ html.fx .nofx-only{display:none!important}
   <div class="wrap">
     <div class="shead reveal">
       <h2><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span></h2>
-      <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp. Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp. Choose the studio closest to you.</span></p>
+      <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp.<br>Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp.<br>Choose the studio closest to you.</span></p>
     </div>
     <div class="lcards reveal">
       <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><img src="img/ort-zuerich.webp" alt="Zürich" width="900" height="1200" loading="lazy"><h3>Zürich</h3><p class="ad">Allmendstrasse 90, 8041 Zürich</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></div>
@@ -669,8 +675,8 @@ var BA={
   de:{st:["Beratung: Farbton passend zu Ihren Wünschen und Ihrer Lippenfarbe","Behandlung mit Pigmenten von Swiss Color oder Perma Blend","Heilung: Die Farbe wird sanfter und wirkt natürlich"],h:'Lippen',p:'Aquarell oder Full Lips: Der Farbton wird immer individuell gewählt, passend zu Ihren Wünschen und Ihrer natürlichen Lippenfarbe.',m:[['CHF 200','pro Zone'],['CHF 400','3 Zonen statt CHF 450']]},
   en:{st:["Consultation: a shade chosen to match your preferences and natural lip colour","Treatment with Swiss Color or Perma Blend pigments","Healing: the colour softens and looks natural"],h:'Lips',p:'Aquarelle or full lips: the shade is always chosen just for you, to match your preferences and your natural lip colour.',m:[['CHF 200','per zone'],['CHF 400','3 zones instead of CHF 450']]}},
  brows:{imgs:[['brauen']],
-  de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an","Technik: Powder oder Ombré, weich schattiert","Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an. Kein Nachzeichnen am Morgen – die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
-  en:{st:["Shape: I design the brows to suit your face","Technique: powder or ombré, softly shaded","Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to suit your face. No more pencilling them in every morning – they\'re simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
+  de:{st:["Form: Ich passe die Brauen Ihrem Gesicht an","Technik: Powder oder Ombré, weich schattiert","Ergebnis: Morgens fertig, ohne Nachzeichnen"],h:'Augenbrauen',p:'Powder oder Ombré: Ich passe die Form Ihrem Gesicht an.<br>Kein Nachzeichnen am Morgen – die Brauen sind einfach da.',m:[['CHF 200','Powder / Ombré'],['CHF 80','Laminierung']]},
+  en:{st:["Shape: I design the brows to suit your face","Technique: powder or ombré, softly shaded","Result: ready every morning, no pencil needed"],h:'Eyebrows',p:'Powder or ombré: I shape the brows to suit your face.<br>No more pencilling them in every morning – they\'re simply there.',m:[['CHF 200','powder / ombré'],['CHF 80','lamination']]}},
  skin:{imgs:[['haut-1'],['haut-2'],['haut-3'],'ba-haut-4'],
   de:{st:["Reinigung bereitet die Haut optimal vor","Peeling oder Microneedling erneuert das Hautbild","Eine Maske versorgt die Haut mit Feuchtigkeit"],h:'Haut',p:'Unreinheiten, grosse Poren, fahler Teint: Mit Reinigung, Peelings und Microneedling wird die Haut sichtbar glatter und frischer.',m:[['CHF 120','Tiefenreinigung'],['CHF 160','Microneedling + Peeling']]},
   en:{st:["Cleansing prepares the skin","A peel or microneedling renews the skin","A mask hydrates and soothes"],h:'Skin',p:'Blemishes, large pores, a dull complexion: cleansing, peels and microneedling make the skin visibly smoother and fresher.',m:[['CHF 120','deep cleansing'],['CHF 160','microneedling + peel']]}},
@@ -717,15 +723,15 @@ function renderWax(){var l=L_(),sum=0,price=0,combo='';
   document.getElementById('waxHint').textContent=h;
 }
 
-var HEAL={de:[['Direkt danach','Die Farbe wirkt kräftig und intensiver als das Endergebnis. Das ist normal.'],['Während der Heilung','Die Farbe wird Tag für Tag sanfter. Bitte nicht kratzen und die Pflegehinweise beachten.'],['Abgeheilt','Ein natürlicher, frischer Farbton, der zu Ihnen passt, jeden Morgen ohne Lippenstift.']],
- en:[['Right after','The colour looks bold and more intense than the final result. That is normal.'],['While healing','The colour softens day by day. Please don\'t pick at it, and follow the aftercare advice.'],['Healed','A natural, fresh shade that suits you – no lipstick needed, every single morning.']]};
+var HEAL={de:[['Direkt danach','Die Farbe wirkt kräftig und intensiver als das Endergebnis.<br>Das ist normal.'],['Während der Heilung','Die Farbe wird Tag für Tag sanfter.<br>Bitte nicht kratzen und die Pflegehinweise beachten.'],['Abgeheilt','Ein natürlicher, frischer Farbton, der zu Ihnen passt, jeden Morgen ohne Lippenstift.']],
+ en:[['Right after','The colour looks bold and more intense than the final result.<br>That is normal.'],['While healing','The colour softens day by day.<br>Please don\'t pick at it, and follow the aftercare advice.'],['Healed','A natural, fresh shade that suits you – no lipstick needed, every single morning.']]};
 var hr=document.getElementById('heal');
 function renderHeal(){var t=HEAL[L_()][+hr.value];document.querySelectorAll('.heal .hs').forEach(function(im,i){im.classList.toggle('on',i===+hr.value)});document.getElementById('healBox').innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p>'}
 hr.addEventListener('input',renderHeal);
 
-var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sagen kann. Deine Arbeit ist einfach unglaublich wunderschön. Du hast mir die Lippen gemacht. Diesen Wow-Effekt kann ich nicht beschreiben. Marina ist ein Profi und ich kann sie auf jeden Fall weiterempfehlen.',en:'Hello my dear Marina, I\'m writing to say thank you. Your work is simply stunning. You did my lips, and I can\'t put that wow effect into words. Marina is a true professional and I can definitely recommend her.',w:['Kundin, Lippen-Permanent-Make-up','Client, permanent lip make-up']},
- {de:'Vielen, vielen Dank. Ich bin froh, dass ich mich an Sie gewandt habe. Ich bin mit dem Ergebnis sehr zufrieden. Die Haut ist nach allen Behandlungen weich und geschmeidig. Sie sind eine wunderbare Kosmetikerin.',en:'Thank you so much. I\'m glad I came to you. I\'m very happy with the result. My skin is soft and supple after every treatment. You are a wonderful beautician.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments']},
- {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great … I\'m so happy.',w:['Kundin, per WhatsApp','Client, via WhatsApp']}];
+var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sagen kann.\nDeine Arbeit ist einfach unglaublich wunderschön.\nDu hast mir die Lippen gemacht.\nDiesen Wow-Effekt kann ich nicht beschreiben.\nMarina ist ein Profi und ich kann sie auf jeden Fall weiterempfehlen.',en:'Hello my dear Marina, I\'m writing to say thank you.\nYour work is simply stunning.\nYou did my lips, and I can\'t put that wow effect into words.\nMarina is a true professional and I can definitely recommend her.',w:['Kundin, Lippen-Permanent-Make-up','Client, permanent lip make-up']},
+ {de:'Vielen, vielen Dank.\nIch bin froh, dass ich mich an Sie gewandt habe.\nIch bin mit dem Ergebnis sehr zufrieden.\nDie Haut ist nach allen Behandlungen weich und geschmeidig.\nSie sind eine wunderbare Kosmetikerin.',en:'Thank you so much.\nI\'m glad I came to you.\nI\'m very happy with the result.\nMy skin is soft and supple after every treatment.\nYou are a wonderful beautician.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments']},
+ {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great …\nI\'m so happy.',w:['Kundin, per WhatsApp','Client, via WhatsApp']}];
 var ri=0;
 function renderRev(){var r=REV[ri],l=L_();document.getElementById('revQ').textContent=r[l];document.getElementById('revWho').textContent=r.w[l==='de'?0:1];document.getElementById('revCount').textContent=(ri+1)+' / '+REV.length;document.getElementById('revPrev').disabled=ri===0;document.getElementById('revNext').disabled=ri===REV.length-1}
 document.getElementById('revPrev').onclick=function(){if(ri>0){ri--;renderRev()}};
