@@ -57,7 +57,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 html[data-l=de] [lang=en],html[data-l=en] [lang=de]{display:none!important}
 h1,h2,h3{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);line-height:1.04;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-h1{font-size:clamp(46px,6.4vw,92px)}
+h1{font-size:clamp(44px,5.6vw,84px)}
 h2{font-size:clamp(36px,4.6vw,62px)}
 h3{font-size:28px;line-height:1.1}
 p{margin:0}
@@ -97,11 +97,11 @@ nav.main a:hover{color:var(--color-ink)}
 .hero{position:relative;min-height:clamp(620px,calc(100svh - 110px),880px);display:flex;align-items:flex-end;isolation:isolate}
 .hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-scrim-soft)}
-.hero__in{padding-block:var(--space-2xl) var(--space-xl);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-xl);align-items:end}
+.hero__in{padding-block:var(--space-xl) var(--space-l);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-xl);align-items:end}
 .hero__txt{max-width:640px}
 .hero h1{text-shadow:0 2px 30px oklch(0.2 0.03 212 / 0.5)}
 .hero .lead{margin-top:var(--space-m);color:var(--color-ink);text-shadow:0 1px 16px oklch(0.2 0.03 212 / 0.6)}
-.cities{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--space-l)}
+.cities{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--space-m)}
 .cities .l{font-size:15px;color:var(--color-ink);margin-right:6px}
 .city{font:500 15px/1 var(--font-body);color:var(--color-ink);background:var(--color-scrim);border:1px solid oklch(0.955 0.018 78 / 0.3);border-radius:var(--radius-pill);min-height:44px;padding:0 18px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
 .city:hover{border-color:var(--color-ink)}
@@ -111,7 +111,7 @@ nav.main a:hover{color:var(--color-ink)}
 .offer{display:block;width:300px;background:var(--color-paper);border-radius:var(--radius-card);padding:22px 24px;text-decoration:none;box-shadow:var(--shadow-card);transition:background-color var(--dur-short) var(--ease-out)}
 .offer:hover{background:var(--color-paper-2)}
 .offer .t{font-size:15px;color:var(--color-accent)}
-.offer .p{font:500 34px/1.05 var(--font-display);margin:8px 0 6px}
+.offer .p{font:500 34px/1.05 var(--font-body);margin:8px 0 6px}
 .offer .p s{font:400 18px var(--font-body);color:var(--color-muted);margin-left:6px}
 .offer .d{font-size:15px;color:var(--color-ink-2);line-height:1.45}
 
@@ -127,17 +127,18 @@ section{scroll-margin-top:80px}
 .tab{font:500 15px/1 var(--font-body);color:var(--color-ink-2);background:none;border:1px solid var(--color-rule);border-radius:var(--radius-pill);min-height:44px;padding:0 18px;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
 .tab:hover{border-color:oklch(0.955 0.018 78 / 0.5);color:var(--color-ink)}
 .tab[aria-selected=true]{background:var(--color-ink);color:var(--color-accent-ink);border-color:var(--color-ink)}
-.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-xl);align-items:stretch}
+.stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-xl);align-items:stretch}
 .stage .txt{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-l);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-xl)}
-.stage .txt h3{font-size:44px}
-.stage .txt p{margin-top:var(--space-s);color:var(--color-ink-2);font-size:18px}
+.stage .txt h3{font-size:52px}
+.stage .txt p{margin-top:var(--space-m);color:var(--color-ink-2);font-size:20px;line-height:1.55}
+.stage .steps li{font-size:18px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .steps li{padding-left:22px;position:relative;color:var(--color-ink-2)}
 .steps li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:1.5px;background:var(--color-accent)}
 .meta{display:flex;gap:var(--space-l);flex-wrap:wrap;margin-bottom:var(--space-m)}
 .meta span{display:flex;flex-direction:column;font-size:14px;color:var(--color-muted)}
-.meta b{font:500 26px/1.1 var(--font-display);color:var(--color-ink);font-variant-numeric:lining-nums tabular-nums}
-.pic{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2);aspect-ratio:900/1128}
+.meta b{font:500 26px/1.1 var(--font-body);color:var(--color-ink);font-variant-numeric:lining-nums tabular-nums}
+.pic{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2);aspect-ratio:4/5}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pnav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--color-paper);border-radius:var(--radius-pill);padding:5px}
 .pnav button{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--color-ink);cursor:pointer;display:grid;place-items:center;transition:background-color var(--dur-short) var(--ease-out)}
@@ -146,7 +147,9 @@ section{scroll-margin-top:80px}
 .pnav .count{font-size:14px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
 
 /* prices */
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-m);align-items:stretch}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-m);align-items:stretch}
+.pcol{display:flex;flex-direction:column;gap:var(--space-m)}
+.pcol .pcard{flex:1}
 .pcard{background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-l);display:flex;flex-direction:column}
 .pcard h3{font-size:32px}
 .pcard .sub{margin:6px 0 var(--space-m);font-size:15px}
@@ -167,7 +170,7 @@ section{scroll-margin-top:80px}
 .chip[aria-pressed=true] em{color:var(--color-accent-ink)}
 .sum{justify-content:center}
 .sum .lab{font-size:15px;color:var(--color-muted)}
-.sum .total{font:500 64px/1 var(--font-display);margin:10px 0;font-variant-numeric:lining-nums tabular-nums}
+.sum .total{font:500 60px/1 var(--font-body);letter-spacing:-0.01em;margin:10px 0;font-variant-numeric:lining-nums tabular-nums}
 .sum .was{font-size:15px;color:var(--color-ink-2);min-height:1.5em}
 .sum .was s{color:var(--color-muted)}
 .sum .save{display:inline-block;margin-top:6px;color:var(--color-accent);font-weight:500;min-height:1.5em}
@@ -229,6 +232,7 @@ html[data-l=en] .rev q{quotes:"“" "”"}
 .pin{position:relative;width:0;height:0}
 .pin .dot{position:absolute;left:-14px;top:-36px;width:28px;height:36px}
 .pin .lab{position:absolute;left:18px;top:-34px;background:var(--color-map-label);color:var(--color-map-ink);border-radius:10px;padding:6px 10px;font:500 14px/1.15 var(--font-body);white-space:nowrap}
+.pin.l .lab{left:auto;right:18px}
 .pin .lab small{display:block;font-size:12px;opacity:.75}
 .pin.dim .lab{opacity:.8}
 .book{display:flex;align-items:center;gap:var(--space-m);flex-wrap:wrap;margin-top:var(--space-xl);background:var(--color-paper-2);border-radius:var(--radius-card);padding:var(--space-l)}
@@ -370,6 +374,7 @@ footer .small a{text-decoration:underline}
       <h2><span lang="de">Klare Preise, ohne Überraschung</span><span lang="en">Clear prices, no surprises</span></h2>
     </div>
     <div class="pgrid reveal">
+      <div class="pcol">
       <div class="pcard">
         <h3>Permanent Make-up</h3>
         <p class="sub"><span lang="de">Pigmente von Swiss Color und Perma Blend</span><span lang="en">Pigments by Swiss Color and Perma Blend</span></p>
@@ -377,6 +382,15 @@ footer .small a{text-decoration:underline}
         <div class="row"><span><span lang="de">Lippen</span><span lang="en">Lips</span><small>Aquarell / Full Lips</small></span><b>CHF 200</b></div>
         <div class="row"><span>Eyeliner</span><b><span lang="de">ab</span><span lang="en">from</span> CHF 200</b></div>
         <div class="row hl"><span><span lang="de">3 Zonen</span><span lang="en">3 zones</span><small><span lang="de">Lippen, Eyeliner, Brauen, Weihnachtsaktion</span><span lang="en">Lips, eyeliner, brows, Christmas offer</span></small></span><b><s>450</s>CHF 400</b></div>
+      </div>
+      <div class="pcard">
+        <h3><span lang="de">Blick</span><span lang="en">Eyes and brows</span></h3>
+        <p class="sub"><span lang="de">Laminierung und Styling</span><span lang="en">Lamination and styling</span></p>
+        <div class="row"><span><span lang="de">Wimpernlaminierung</span><span lang="en">Lash lamination</span></span><b>CHF 100</b></div>
+        <div class="row"><span><span lang="de">Augenbrauenlaminierung</span><span lang="en">Brow lamination</span></span><b>CHF 80</b></div>
+        <div class="row"><span>Brow Styling</span><b>CHF 50</b></div>
+        <p class="note"><span lang="de">Das Wimpernlifting hält im Schnitt <b>6–8 Wochen</b>, je nach Wachstumszyklus Ihrer Wimpern.</span><span lang="en">A lash lift lasts <b>6–8 weeks</b> on average, depending on your lashes' growth cycle.</span></p>
+      </div>
       </div>
       <div class="pcard">
         <h3><span lang="de">Gesicht</span><span lang="en">Face</span></h3>
@@ -389,14 +403,6 @@ footer .small a{text-decoration:underline}
         <div class="row"><span><span lang="de">Microneedling + Exosomen</span><span lang="en">Microneedling + exosomes</span></span><b>CHF 180</b></div>
         <div class="row hl"><span>Winter-Glow<small><span lang="de">Reinigung, BioRePeel, Maske, Winterangebot</span><span lang="en">Cleansing, BioRePeel, mask, winter offer</span></small></span><b>CHF 110</b></div>
         <p class="note"><span lang="de">Peelings nach Hauttyp: <b>PRX-T33</b> für Verjüngung ohne Ausfallzeit, <b>BioRePeel</b> für einen ebenmässigen Teint, <b>Azelaic 22</b> bei unreiner Haut.</span><span lang="en">Peels to suit your skin: <b>PRX-T33</b> to rejuvenate with no downtime, <b>BioRePeel</b> for an even complexion, <b>Azelaic 22</b> for blemished skin.</span></p>
-      </div>
-      <div class="pcard">
-        <h3><span lang="de">Blick</span><span lang="en">Eyes and brows</span></h3>
-        <p class="sub"><span lang="de">Laminierung und Styling</span><span lang="en">Lamination and styling</span></p>
-        <div class="row"><span><span lang="de">Wimpernlaminierung</span><span lang="en">Lash lamination</span></span><b>CHF 100</b></div>
-        <div class="row"><span><span lang="de">Augenbrauenlaminierung</span><span lang="en">Brow lamination</span></span><b>CHF 80</b></div>
-        <div class="row"><span>Brow Styling</span><b>CHF 50</b></div>
-        <p class="note"><span lang="de">Das Wimpernlifting hält im Schnitt <b>6–8 Wochen</b>, je nach Wachstumszyklus Ihrer Wimpern.</span><span lang="en">A lash lift lasts <b>6–8 weeks</b> on average, depending on your lashes' growth cycle.</span></p>
       </div>
     </div>
 
@@ -440,7 +446,7 @@ footer .small a{text-decoration:underline}
 </section>
 
 <section class="rev" aria-label="Bewertungen">
-  <img class="rev__bg" src="img/scene-fenster.webp" alt="" width="1920" height="1072" loading="lazy">
+  <img class="rev__bg" src="img/scene-fenster.webp" alt="" width="1920" height="1072" loading="lazy" style="object-position:30% 50%">
   <div class="wrap">
     <div class="box reveal">
       <div>
@@ -600,7 +606,7 @@ try{
   window._map=map;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   window._pins=Object.keys(CITY).map(function(k){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
-    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+(on?ACC:OFF)+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
+    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+(k==='sz'?' l':'')+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+(on?ACC:OFF)+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
     m.setIcon(m._mk());m.on('click',function(){setCity(k,true)});m.addTo(map);return m});
   map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{padding:[60,60]});
 }catch(e){}
