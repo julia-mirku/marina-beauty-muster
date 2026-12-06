@@ -586,6 +586,20 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
 .loc .book .btn.solid:hover{background:rgba(226,173,163,.18)}
 /* 06.12: Faktura 1 - photos fade softly into the texture, no straight edges or strips */
 .rev__bg,.rev::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%)}
+/* 06.12 Julia: no studio marked in another colour (no pink outline / pink pin), all three look the same */
+.lcard[aria-pressed=true],.lcard:not([aria-pressed=true]):hover{border-color:transparent}
+.srow[aria-pressed=true]{border-color:transparent;background:rgba(255,255,255,.62)}
+.srow[aria-pressed=true] .pinic{background:var(--color-paper-3);color:var(--color-ink-2)}
+.lcard{color:var(--color-on-ink)}
+.lcard .go{color:var(--color-ink)}
+.lcards{margin-bottom:var(--space-m)}
+
+/* 06.12 Julia: Faktura 1 also on header and footer (light, toned to each), seamless with body via fixed attachment */
+.top{background:linear-gradient(rgba(246,240,232,.30),rgba(246,240,232,.30)),#F6F0E8 url(img/bg_putz_marina.webp) 0 0/640px 640px repeat fixed}
+footer{position:relative;isolation:isolate;background:transparent}
+footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(230,219,205,.55),rgba(230,219,205,.55)),#EFE7DC url(img/bg_putz_marina.webp) 0 0/640px 640px repeat fixed;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
+.lcard h3>span{white-space:nowrap}
+@media (max-width:420px){.lcard h3{font-size:38px}}
 </style>
 </head>
 <body>
@@ -814,6 +828,11 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
       <h2><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span><span lang="ru">Цюрих, Швиц или Лугано</span></h2>
       <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp.<br>Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp.<br>Choose the studio closest to you.</span><span lang="ru">Три студии, один номер для записи: WhatsApp.<br>Выберите студию поближе к вам.</span></p>
     </div>
+    <div class="lcards reveal">
+      <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><img src="img/ort-zuerich.webp" alt="Zürich" width="900" height="1200" loading="lazy"><h3><span lang="de">Zürich</span><span lang="en">Zürich</span><span lang="ru">Цюрих</span></h3><p class="ad">Allmendstrasse 90, 8041 Zürich</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="sz" aria-pressed="false"><img src="img/ort-schwyz.webp" alt="Schwyz" width="900" height="1200" loading="lazy"><h3><span lang="de">Schwyz</span><span lang="en">Schwyz</span><span lang="ru">Швиц</span></h3><p class="ad">Herrengasse 16, 6430 Schwyz</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herrengasse+16%2C+6430+Schwyz" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
+      <div role="button" tabindex="0" class="lcard" data-city="lu" aria-pressed="false"><img src="img/ort-lugano.webp" alt="Lugano" width="900" height="1200" loading="lazy"><h3><span lang="de">Lugano (Savosa)</span><span lang="en">Lugano (Savosa)</span><span lang="ru">Лугано (Савоза)</span></h3><p class="ad">Via Sole 11, 6942 Savosa</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Sole+11%2C+Savosa" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
+    </div>
     <div class="locgrid reveal">
       <div class="locside">
         <div class="slist">
@@ -860,17 +879,18 @@ document.querySelectorAll('.langs button').forEach(function(b){b.addEventListene
 function gmUrl(k){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CITY[k].q)}
 function gmOpen(k){window.open(gmUrl(k),'_blank','noopener')}
 var CITY={zh:{de:'Zürich',en:'Zürich',ru:'Цюрих',ruIn:'Цюрихе',ll:[47.3430491,8.5191333],sub:'Allmendstrasse 90',q:'Allmendstrasse 90, 8041 Zürich'},sz:{de:'Schwyz',en:'Schwyz',ru:'Швиц',ruIn:'Швице',ll:[47.0221349,8.6522027],sub:'Herrengasse 16',q:'Herrengasse 16, 6430 Schwyz'},lu:{de:'Lugano',en:'Lugano',ru:'Лугано',ruIn:'Лугано',ll:[46.017371,8.9416593],sub:'Via Sole 11, Savosa',q:'Via Sole 11, 6942 Savosa'}};
-var city='zh';try{var c=localStorage.getItem('mb_city');if(CITY[c])city=c}catch(e){}
+var city='zh';
 function updateWa(){var l=L_(),n=CITY[city][l];
   var ni=CITY[city].ruIn;var msg=T3('Hallo Marina, ich möchte gerne einen Termin in '+n+' vereinbaren.','Hello Marina, I would like to book an appointment in '+n+'.','Здравствуйте, Марина! Хочу записаться в '+ni+'.');
   document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/41765407037?text='+encodeURIComponent(msg)});
   document.querySelectorAll('.wa-lab').forEach(function(s){s.textContent=T3('Termin in '+n+' anfragen','Book in '+n,'Записаться в '+ni)});
 }
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setCity(c,fly){city=c;try{localStorage.setItem('mb_city',c)}catch(e){}
+function setCity(c,fly){city=c;
   document.querySelectorAll('[data-city]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.city===c)});
   updateWa();var gl=document.getElementById('gmap');if(gl)gl.href=gmUrl(c);if(window._map&&fly){reduce?_map.setView(CITY[c].ll,15):_map.flyTo(CITY[c].ll,15,{duration:1.2})}if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
 document.querySelectorAll('.city').forEach(function(b){b.addEventListener('click',function(){setCity(b.dataset.city,true)})});
+document.querySelectorAll('.lcard').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('.go'))return;setCity(b.dataset.city,true)});b.addEventListener('keydown',function(e){if(e.target!==b)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setCity(b.dataset.city,true)}})});
 document.querySelectorAll('.srow').forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('.go'))return;setCity(b.dataset.city,true)});b.addEventListener('keydown',function(e){if(e.target!==b)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setCity(b.dataset.city,true)}})});
 
 var BA={
@@ -952,7 +972,7 @@ try{
   window._map=map;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   window._pins=Object.keys(CITY).map(function(k){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
-    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin'+(on?'':' dim')+''+'"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+(on?ACC:OFF)+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
+    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+OFF+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
     m.setIcon(m._mk());m.on('click',function(e){setCity(k,false);gmOpen(k);if(e.originalEvent)L.DomEvent.stop(e.originalEvent)});m.addTo(map);return m});
   map.on('click',function(){gmOpen(city)});
   map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{paddingTopLeft:[20,70],paddingBottomRight:[150,66]});
