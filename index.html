@@ -604,6 +604,13 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
 
 /* 06.12 Julia: two short sentences on one line where they fit; otherwise each sentence starts its own line (no sentence tail) */
 .snt{display:inline-block}
+
+/* 06.12 Julia: reviews block must not jump in width while paging - card column fixed at 640px (phone: full width) */
+.revrow{grid-template-columns:48px minmax(0,1fr) 48px;max-width:calc(640px + 96px + 2 * var(--space-l))}
+@media (max-width:620px){.revrow{grid-template-columns:34px minmax(0,1fr) 34px;max-width:none}}
+.rev .box{justify-content:flex-start}
+.rev .box>div{flex:1;display:flex;flex-direction:column}
+.rev .box .count{margin-top:auto;padding-top:var(--space-m)}
 </style>
 </head>
 <body>
@@ -633,7 +640,7 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
   <div class="wrap hero__in">
     <div class="hero__txt">
       <p class="eyebrow"><span class="ln" aria-hidden="true"></span><span><span class="ebn">Marina Beauty<span class="sep" aria-hidden="true"></span></span><span lang="de">Permanent Make-up</span><span lang="en">Permanent make-up</span><span lang="ru">Перманентный макияж</span></span></p>
-      <h1><span lang="de">Schon beim Aufwachen schön</span><span lang="en">Wake up beautiful</span><span lang="ru">Красивая уже с утра</span></h1>
+      <h1><span lang="de">Schon beim Aufwachen schön</span><span lang="en">Wake up beautiful</span><span lang="ru">Просыпайтесь красивой</span></h1>
       <p class="lead"><span lang="de">Mit Permanent-Make-up, Laminierung und Gesichtsbehandlungen unterstreiche ich Ihre natürliche Schönheit – in meinen drei Studios in Zürich, Schwyz und Lugano.</span><span lang="en">I bring out your natural beauty with permanent make-up, lamination and facial treatments at my three studios across Switzerland.</span><span lang="ru">С помощью перманентного макияжа, ламинирования и ухода за лицом я подчёркиваю вашу естественную красоту — в трёх моих студиях: в Цюрихе, Швице и Лугано.</span></p>
       <div class="cities" role="group" aria-label="Studio wählen" data-a-de="Studio wählen" data-a-en="Choose a studio" data-a-ru="Выберите студию">
         <span class="l"><span lang="de">Mein Studio in Ihrer Nähe:</span><span lang="en">Choose your nearest studio:</span><span lang="ru">Студия рядом с вами:</span></span>
@@ -966,9 +973,11 @@ var REV=[{de:'Hallo meine liebe Marina, ich melde mich, damit ich dir Danke sage
  {de:'Vielen, vielen Dank.\nIch bin froh, dass ich mich an Sie gewandt habe.\nIch bin mit dem Ergebnis sehr zufrieden.\nDie Haut ist nach allen Behandlungen weich und geschmeidig.\nSie sind eine wunderbare Kosmetikerin.',en:'Thank you so much.\nI\'m glad I came to you.\nI\'m very happy with the result.\nMy skin is soft and supple after every treatment.\nYou are a wonderful beautician.',ru:'Огромное спасибо.\nЯ рада, что обратилась к вам.\nЯ очень довольна результатом.\nПосле всех процедур кожа мягкая и бархатистая.\nВы замечательный косметолог.',w:['Kundin, Gesichtsbehandlungen','Client, facial treatments','Клиентка, уход за лицом']},
  {de:'Guten Tag, liebe Marina, alles super geworden … ich habe grosse Freude.',en:'Hello dear Marina, everything turned out great …\nI\'m so happy.',ru:'Добрый день, дорогая Марина, всё получилось отлично …\nЯ очень рада.',w:['Kundin, per WhatsApp','Client, via WhatsApp','Клиентка, в WhatsApp']}];
 var ri=0;
-function renderRev(){var r=REV[ri],l=L_();document.getElementById('revQ').textContent=r[l];document.getElementById('revWho').textContent=r.w[{de:0,en:1,ru:2}[l]];document.getElementById('revCount').textContent=(ri+1)+' / '+REV.length;document.getElementById('revPrev').disabled=ri===0;document.getElementById('revNext').disabled=ri===REV.length-1}
+function revFix(){/* 06.12 Julia: review card keeps one size while paging = size of the longest review */var b=document.querySelector('.rev .box'),q=document.getElementById('revQ'),w=document.getElementById('revWho'),l=L_(),m=0,k=['de','en','ru'].indexOf(l);if(!b)return;b.style.minHeight='';for(var i=0;i<REV.length;i++){q.textContent=REV[i][l];w.textContent=REV[i].w[k];m=Math.max(m,b.offsetHeight)}b.style.minHeight=m+'px'}
+function renderRev(){revFix();var r=REV[ri],l=L_();document.getElementById('revQ').textContent=r[l];document.getElementById('revWho').textContent=r.w[{de:0,en:1,ru:2}[l]];document.getElementById('revCount').textContent=(ri+1)+' / '+REV.length;document.getElementById('revPrev').disabled=ri===0;document.getElementById('revNext').disabled=ri===REV.length-1}
 document.getElementById('revPrev').onclick=function(){if(ri>0){ri--;renderRev()}};
 document.getElementById('revNext').onclick=function(){if(ri<REV.length-1){ri++;renderRev()}};
+addEventListener('resize',renderRev);if(document.fonts)document.fonts.ready.then(renderRev);
 
 try{
   var cs=getComputedStyle(root),ACC=cs.getPropertyValue('--color-accent').trim(),OFF=cs.getPropertyValue('--color-pin-off').trim(),DOT=cs.getPropertyValue('--color-map-label').trim();
