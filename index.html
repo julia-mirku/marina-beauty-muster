@@ -7,9 +7,9 @@
 <meta name="google" content="notranslate">
 <title>Marina Beauty – Permanent-Make-up in Zürich, Schwyz und Lugano</title>
 <meta name="description" content="Permanent-Make-up, Laminierung und Gesichtsbehandlungen bei Marina in Zürich, Schwyz und Lugano.">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=melodrama@500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-arbeit.webp" fetchpriority="high">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
@@ -36,8 +36,8 @@
   --color-pin-off:oklch(0.36 0.045 208);
   --color-map-label:oklch(0.98 0.01 80);
   --color-map-ink:oklch(0.27 0.036 212);
-  --font-display:"Melodrama",ui-serif,Georgia,serif;
-  --font-body:"Switzer",ui-sans-serif,system-ui,sans-serif;
+  --font-display:"Oranienbaum",ui-serif,Georgia,serif;
+  --font-body:"Commissioner",ui-sans-serif,system-ui,sans-serif;
   --radius-card:18px;
   --radius-ctl:12px;
   --radius-pill:999px;
@@ -611,6 +611,9 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
 .rev .box{justify-content:flex-start}
 .rev .box>div{flex:1;display:flex;flex-direction:column}
 .rev .box .count{margin-top:auto;padding-top:var(--space-m)}
+
+/* 06.12 Julia: one font family for DE/EN/RU (Cyrillic): Oranienbaum (single weight, no faux bold) + Commissioner */
+:root{font-synthesis-weight:none}
 </style>
 </head>
 <body>
