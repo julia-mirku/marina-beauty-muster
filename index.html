@@ -601,6 +601,9 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
 .lcard h3>span{white-space:nowrap}
 @media (max-width:420px){.lcard h3{font-size:38px}}
 
+
+/* 06.12 Julia: two short sentences on one line where they fit; otherwise each sentence starts its own line (no sentence tail) */
+.snt{display:inline-block}
 </style>
 </head>
 <body>
@@ -757,7 +760,7 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
     <div class="wax reveal">
       <div class="pcard">
         <h3><span lang="de">Ihr Waxing, selbst zusammengestellt</span><span lang="en">Build your own waxing package</span><span lang="ru">Ваксинг: соберите свой комплект</span></h3>
-        <p class="sub" style="margin-bottom:0"><span lang="de">Tippen Sie die Zonen an.<br>Kombi-Preise werden automatisch berechnet.</span><span lang="en">Tap the areas you want.<br>Combo prices are applied automatically.</span><span lang="ru">Отметьте нужные зоны.<br>Цена комплекта считается автоматически.</span></p>
+        <p class="sub" style="margin-bottom:0"><span lang="de"><span class="snt">Tippen Sie die Zonen an.</span> <span class="snt">Kombi-Preise werden automatisch berechnet.</span></span><span lang="en"><span class="snt">Tap the areas you want.</span> <span class="snt">Combo prices are applied automatically.</span></span><span lang="ru"><span class="snt">Отметьте нужные зоны.</span> <span class="snt">Цена комплекта считается автоматически.</span></span></p>
         <div class="chips" id="wax"></div>
       </div>
       <div class="pcard sum" aria-live="polite">
@@ -827,7 +830,7 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
   <div class="wrap">
     <div class="shead reveal">
       <h2><span lang="de">Zürich, Schwyz oder Lugano</span><span lang="en">Zürich, Schwyz or Lugano</span><span lang="ru">Цюрих, Швиц или Лугано</span></h2>
-      <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp.<br>Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp.<br>Choose the studio closest to you.</span><span lang="ru">Три студии, один номер для записи: WhatsApp.<br>Выберите студию поближе к вам.</span></p>
+      <p><span lang="de">Drei Studios, eine Nummer für alle Termine: WhatsApp.<br>Wählen Sie das Studio, das Ihnen am nächsten liegt.</span><span lang="en">Three studios, one number for every appointment: WhatsApp.<br>Choose the studio closest to you.</span><span lang="ru"><span class="snt">Три студии, один номер для записи: WhatsApp.</span> <span class="snt">Выберите студию поближе к вам.</span></span></p>
     </div>
     <div class="lcards reveal">
       <div role="button" tabindex="0" class="lcard" data-city="zh" aria-pressed="true"><img src="img/ort-zuerich.webp" alt="Zürich" width="900" height="1200" loading="lazy"><h3><span lang="de">Zürich</span><span lang="en">Zürich</span><span lang="ru">Цюрих</span></h3><p class="ad">Allmendstrasse 90, 8041 Zürich</p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allmendstrasse+90%2C+8041+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span><span lang="ru">Проложить маршрут</span></a></div>
