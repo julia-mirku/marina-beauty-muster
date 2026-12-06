@@ -600,6 +600,7 @@ footer{position:relative;isolation:isolate;background:transparent}
 footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(230,219,205,.55),rgba(230,219,205,.55)),#EFE7DC url(img/bg_putz_marina.webp) 0 0/640px 640px repeat fixed;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
 .lcard h3>span{white-space:nowrap}
 @media (max-width:420px){.lcard h3{font-size:38px}}
+
 </style>
 </head>
 <body>
@@ -1054,5 +1055,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
 addEventListener('load',later);later();
 })();
 </script>
+<script>/* 06.12 Julia: desktop - right hero card fully inside the window (bottom visible), any window height from 600px */
+(function(){var ph=document.querySelector('.hero__ph'),g=document.querySelector('.hero__in');if(!ph||!g)return;
+function fit(){ph.style.alignSelf='';ph.style.marginTop='';ph.style.width='';if(innerWidth<=900)return;
+var r=ph.getBoundingClientRect(),y=scrollY,lim=innerHeight-24,gt=g.getBoundingClientRect().top+y;if(r.bottom+y<=lim)return;
+var h=r.height,w=r.width;if(gt+h>lim){h=Math.max(260,lim-gt);w=(h-18)*.8+18;ph.style.width=Math.round(w)+'px'}
+ph.style.alignSelf='start';ph.style.marginTop=Math.max(0,Math.round(lim-h-gt))+'px'}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit)})();</script>
 </body>
 </html>
